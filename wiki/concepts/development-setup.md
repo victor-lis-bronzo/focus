@@ -53,6 +53,8 @@ The signed file is `app/build/outputs/apk/release/app-release.apk`. Install it w
 Installing over the previous version keeps the data, as long as the signing key is the same.
 
 ## Emulator
+- To match an S25 Ultra: `wm size 1080x2340` and `wm density 450`.
+- `pm install --package-source 4` installs like a file opened on the phone, so accessibility starts restricted. The way out is App info, three dots, Allow restricted settings; it appears only after the denied notice.
 - Image `system-images;android-37.2;default;x86_64`. On this computer it needs `-gpu software`; the other renderer crashed.
 - `fakeapp/` stands in for the official apps. Always choose the emulator with `adb -s`; never install it on a phone.
 - `uiautomator dump` turns accessibility services off while it runs, so it cannot be used to check Focus. Use screenshots.

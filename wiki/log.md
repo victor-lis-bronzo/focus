@@ -94,3 +94,7 @@ type: log
 - Created: [[first-version]]
 - Updated: [[architecture]], [[screen-detection]], [[local-database]], [[development-setup]], [[overview]], README.md and every task page except [[lock-focus-as-device-owner]]
 - Not validated on the real Instagram and YouTube
+
+## [2026-12-25] fix | Layout on the phone, denied access and cover loop
+- Updated: [[first-version]], [[development-setup]]
+- Reported on an S25 Ultra, version 0.1.0; fixed in 0.1.1

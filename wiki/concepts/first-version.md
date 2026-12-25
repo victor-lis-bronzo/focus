@@ -28,7 +28,8 @@ What was built in the night of 2026-12-25, how it was proven and what is still a
 | Unit tests with a fake clock | Limits, 18:00 reserve, pause, weekly cut, day change, sleep, waking at 06:30 and 10:30, waits, 24 h requests, date and zone changes, reboot |
 | Image comparison | The seven Brasa screens against the approved images, each under 4% different pixels |
 | Simulated structures with Room and the blocking screen | Detector, rules, database and cover together |
-| Emulator, Android 17, fake apps | Blocking, wait, redirect to direct and search, next Reel, incoming call, stories pause, warning, sleep, browser sites, capture, date change, reboot |
+| Screen sizes | Today and Settings at 320, 360, 384 and 412 dp, with normal and large font: no broken numbers, nothing cut or overlapping |
+| Emulator, Android 17, size of the S25 Ultra (384 × 832 dp), fake apps | Install from a file, denied access and its release, update keeping the permission, blocking, wait, redirect to direct and search, next Reel, incoming call, stories pause, warning, sleep, browser sites, capture, date change, reboot |
 
 ## Not confirmed
 - Every element name of Instagram, YouTube, Chrome and Samsung Internet.
@@ -40,7 +41,8 @@ What was built in the night of 2026-12-25, how it was proven and what is still a
 ## Decisions taken without the user
 | Subject | Choice |
 |---|---|
-| Entering Instagram or YouTube | "Entrar mesmo assim" leads to direct or to search, since the apps open on a blocked screen |
+| Entering Instagram or YouTube | "Entrar mesmo assim" leads to direct or to search, since the apps open on a blocked screen, or reopen on Reels or Shorts. There are 5 s to leave that screen |
+| Phones narrower than the approved images | Everything shrinks together to keep the proportions |
 | Attempt already in progress | Up to 60 s in another app is the same entry; the phone home always ends it; calls and alarms never do |
 | Blocked screens and the attempt count | Counted apart, per screen; they do not make the wait longer |
 | Limit reached | Uses the blocked layout, with "Agora é pausa.", "O resto é da noite." or "Acabou por hoje." |
@@ -50,7 +52,7 @@ What was built in the night of 2026-12-25, how it was proven and what is still a
 | Unanswered request | Lapses 24 h after it could be confirmed |
 | Weekly cut | Counted from the first day of use; editing a rule does not move it |
 | Notices | A strip drawn by the service, because Android drops toasts from apps without the notification permission |
-| Capture mode | In version 0.1.0 through `focus.captureMode` in `gradle.properties`, off until turned on in Ajustes. It stops blocking for 20 s per capture |
+| Capture mode | Since version 0.1.0, through `focus.captureMode` in `gradle.properties`, off until turned on in Ajustes. It stops blocking for 20 s per capture |
 | Extra pages | "Ajustes" link on Rules leads to permissions, history, backup and capture |
 
 ## Known gaps
