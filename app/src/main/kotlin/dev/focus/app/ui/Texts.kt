@@ -107,6 +107,7 @@ object Texts {
     }
 
     fun gaveUpOf(gaveUp: Int, attempts: Int): String {
+        if (attempts == 0) return "tentativas hoje"
         val first = if (gaveUp == 1) "desistência" else "desistências"
         return if (attempts == 1) "$first na única tentativa de hoje" else "$first nas $attempts tentativas de hoje"
     }
@@ -137,7 +138,8 @@ object Texts {
         DayOfWeek.SUNDAY -> "Dom"
     }
 
-    fun attempts(count: AttemptCount) = "${count.left} desistências, ${count.entered} entradas"
+    fun attempts(count: AttemptCount) = 
+        "${count.left} ${if (count.left == 1) "desistência" else "desistências"}, ${count.entered} ${if (count.entered == 1) "entrada" else "entradas"}"
 
     fun rule(key: RuleKey) = when (key) {
         RuleKey.YOUTUBE_DAILY -> "YouTube por dia"

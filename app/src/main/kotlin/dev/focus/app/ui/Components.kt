@@ -133,7 +133,7 @@ fun FocusCard(
         .clip(RoundedCornerShape(cardShape))
         .background(Brasa.surface)
         .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-        .padding(18.dp),
+        .padding(cardPadding),
     verticalArrangement = Arrangement.spacedBy(gap),
     content = content,
 )

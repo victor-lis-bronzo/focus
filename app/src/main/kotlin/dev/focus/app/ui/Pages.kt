@@ -37,8 +37,9 @@ private fun Page(title: String, onBack: () -> Unit, bottom: @Composable ColumnSc
     val insets = WindowInsets.safeDrawing.asPaddingValues()
     Column(Modifier.fillMaxSize().background(Brasa.ground), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(
-            Modifier.weight(1f).verticalScroll(rememberScrollState()).widthIn(max = 640.dp).fillMaxWidth()
-                .padding(start = 20.dp, end = 20.dp, top = maxOf(36.dp, insets.calculateTopPadding() + 8.dp), bottom = 20.dp),
+            Modifier.weight(1f).padding(top = insets.calculateTopPadding()).verticalScroll(rememberScrollState())
+                .widthIn(max = 640.dp).fillMaxWidth()
+                .padding(start = 20.dp, end = 20.dp, top = maxOf(36.dp - insets.calculateTopPadding(), 8.dp), bottom = 20.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             Heading(title, archivo(40.sp, 900, 1f, 88, (-1.5).sp))
@@ -70,7 +71,7 @@ fun RuleEditorScreen(ui: RuleEditorUi, onChange: (RuleKey, Int) -> Unit, onBack:
                 val looser = key.isLooser(value, than = current)
                 Label(
                     if (looser) "Afrouxar leva 24h e precisa de uma segunda confirmação." else "Apertar vale na hora. Para voltar atrás, são 24h.",
-                    Type.note,
+                    Type.note, Modifier.padding(top = 12.dp),
                 )
                 MainButton(if (looser) "Pedir a mudança" else "Apertar agora", { onChange(key, value) }, small = true)
             }
@@ -112,6 +113,7 @@ data class SettingsUi(
 fun SettingsScreen(
     ui: SettingsUi,
     onAccessibility: () -> Unit,
+    onAppInfo: () -> Unit,
     onBattery: () -> Unit,
     onHistory: () -> Unit,
     onBackup: () -> Unit,
@@ -140,6 +142,17 @@ fun SettingsScreen(
             },
             Type.note, Modifier.padding(top = 12.dp), color = Brasa.muted,
         )
+    }
+    if (!ui.serviceOn) {
+        FocusCard(gap = 6.dp) {
+            Label("O acesso foi negado?", Type.section, color = Brasa.accentText)
+            Label(
+                "O Android trava apps instalados por arquivo. Depois de ver o aviso de acesso negado, abra as informações do app, " +
+                    "toque nos três pontos no alto e escolha Permitir configurações restritas. Então ligue a Acessibilidade.",
+                Type.note,
+            )
+            QuietButton("Abrir informações do app", onAppInfo)
+        }
     }
     if (ui.unknown.isNotEmpty()) {
         FocusCard(gap = 6.dp) {

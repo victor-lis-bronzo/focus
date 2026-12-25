@@ -2,6 +2,8 @@
 
 package dev.focus.app.ui
 
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
@@ -83,9 +85,23 @@ fun Dp.fixedSp(): TextUnit = with(LocalDensity.current) { this@fixedSp.toSp() }
 
 val LocalInk = staticCompositionLocalOf { Brasa.ink }
 
-/** The theme is always dark; the phone's light mode changes nothing. */
+/** Width of the approved images. */
+private const val DESIGN_WIDTH = 390f
+
+/**
+ * The theme is always dark; the phone's light mode changes nothing. On a phone narrower than the approved images,
+ * everything shrinks together, so the proportions stay as approved. The font size of the system still counts.
+ */
 @Composable
-fun BrasaTheme(content: @Composable () -> Unit) = CompositionLocalProvider(LocalInk provides Brasa.ink, content = content)
+fun BrasaTheme(content: @Composable () -> Unit) {
+    val base = LocalDensity.current
+    val scale = (LocalConfiguration.current.screenWidthDp / DESIGN_WIDTH).coerceIn(0.85f, 1f)
+    CompositionLocalProvider(
+        LocalInk provides Brasa.ink,
+        LocalDensity provides Density(base.density * scale, base.fontScale),
+        content = content,
+    )
+}
 
 object Type {
     val heading = archivo(20.sp, 600, 1.3f)
@@ -98,6 +114,7 @@ object Type {
 }
 
 internal val cardShape = 16.dp
+internal val cardPadding = 18.dp
 internal val buttonShape = 12.dp
 
 /** Light icons in the status bar even when the phone is in light mode. */

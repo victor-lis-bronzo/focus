@@ -1,5 +1,9 @@
 package dev.focus.app.ui
 
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -73,8 +77,10 @@ internal fun TabbedPage(
     val insets = WindowInsets.safeDrawing.asPaddingValues()
     Column(Modifier.fillMaxSize().background(Brasa.ground), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(
-            Modifier.weight(1f).verticalScroll(rememberScrollState()).widthIn(max = 640.dp).fillMaxWidth()
-                .padding(start = side, end = side, top = maxOf(top, insets.calculateTopPadding() + 8.dp), bottom = 12.dp),
+            // The status bar stays outside the scroll, so nothing passes behind the clock.
+            Modifier.weight(1f).padding(top = insets.calculateTopPadding()).verticalScroll(rememberScrollState())
+                .widthIn(max = 640.dp).fillMaxWidth()
+                .padding(start = side, end = side, top = maxOf(top - insets.calculateTopPadding(), 8.dp), bottom = 12.dp),
             verticalArrangement = Arrangement.spacedBy(gap),
             content = content,
         )
@@ -108,9 +114,13 @@ fun TodayScreen(ui: TodayUi, onTab: (Tab) -> Unit, onWarning: () -> Unit = {}, o
         FocusCard(onClick = onWarning) { Label(it, Type.text, color = Brasa.accentText) }
     }
     YouTubeCard(ui)
-    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), Arrangement.spacedBy(12.dp)) {
-        NumberCard(ui.friendsLeft, "restam para stories e Reels de amigos", Modifier.weight(1f))
-        NumberCard("${ui.gaveUp}", Texts.gaveUpOf(ui.gaveUp, ui.attempts), Modifier.weight(1f))
+    BoxWithConstraints {
+        val inside = (maxWidth - 12.dp) / 2 - cardPadding * 2
+        val size = numberSize(listOf(ui.friendsLeft, "${ui.gaveUp}"), inside)
+        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), Arrangement.spacedBy(12.dp)) {
+            NumberCard(ui.friendsLeft, size, "restam para stories e Reels de amigos", Modifier.weight(1f))
+            NumberCard("${ui.gaveUp}", size, Texts.gaveUpOf(ui.gaveUp, ui.attempts), Modifier.weight(1f))
+        }
     }
     AttemptsCard(ui.week, onHistory)
 }
@@ -135,9 +145,23 @@ private fun Fact(name: String, value: String) = Row(Modifier.fillMaxWidth(), Arr
 }
 
 @Composable
-private fun NumberCard(number: String, caption: String, modifier: Modifier) =
+private fun numberStyle(size: Dp) = archivo(size.fixedSp(), 900, 1f, spacing = (-1).sp)
+
+/** The largest size, up to the approved one, in which every number fits in one line of its card. */
+@Composable
+private fun numberSize(numbers: List<String>, width: Dp): Dp {
+    val measurer = rememberTextMeasurer()
+    val style = numberStyle(40.dp)
+    val widest = numbers.maxOf { measurer.measure(it, style, softWrap = false, maxLines = 1).size.width }
+    val space = with(LocalDensity.current) { width.toPx() }
+    // A little less than the exact size, because letters do not shrink in a perfectly even way.
+    return if (widest <= space) 40.dp else 40.dp * (space / widest * 0.98f)
+}
+
+@Composable
+private fun NumberCard(number: String, size: Dp, caption: String, modifier: Modifier) =
     FocusCard(modifier.fillMaxHeight().semantics(mergeDescendants = true) { }, gap = 6.dp) {
-        Label(number, archivo(40.dp.fixedSp(), 900, 1f, spacing = (-1).sp), Modifier.lineOf(40.dp))
+        Label(number, numberStyle(size), Modifier.lineOf(40.dp))
         Label(caption, archivo(15.sp, 500, 1.35f), color = Brasa.muted)
     }
 
@@ -152,9 +176,11 @@ fun AttemptsCard(bars: List<TodayUi.Bar>, onClick: (() -> Unit)? = null) = Focus
     }
     val most = maxOf(bars.maxOfOrNull { it.left + it.entered } ?: 0, 10)
     val perAttempt = 106.6.dp / most
-    val small = archivo(14.sp, 400, 1.25f).copy(textAlign = TextAlign.Center)
+    // Seven names share the width, so with a very large system font they stop growing before breaking in two lines.
+    val labelSize = with(LocalDensity.current) { minOf(14.sp.toDp(), 16.dp) }.fixedSp()
+    val small = archivo(labelSize, 400, 1.25f).copy(textAlign = TextAlign.Center)
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 156.dp).clearAndSetSemantics { contentDescription = Texts.chart(bars) },
+        Modifier.fillMaxWidth().heightIn(min = if (bars.all { it.left + it.entered == 0 }) 0.dp else 156.dp).clearAndSetSemantics { contentDescription = Texts.chart(bars) },
         Arrangement.spacedBy(if (bars.size > 7) 2.dp else 8.dp),
         Alignment.Bottom,
     ) {
@@ -163,7 +189,7 @@ fun AttemptsCard(bars: List<TodayUi.Bar>, onClick: (() -> Unit)? = null) = Focus
                 Label(if (bar.incomplete) "${bar.left + bar.entered}*" else "${bar.left + bar.entered}", small.copy(fontWeight = androidx.compose.ui.text.font.FontWeight(700)), Modifier.fillMaxWidth())
                 Segment(perAttempt * bar.left, Brasa.givenUp)
                 Segment(perAttempt * bar.entered, Brasa.accent)
-                Label(bar.label, small, Modifier.fillMaxWidth())
+                BasicText(bar.label, Modifier.fillMaxWidth(), small.copy(color = LocalInk.current), softWrap = false, maxLines = 1)
             }
         }
     }

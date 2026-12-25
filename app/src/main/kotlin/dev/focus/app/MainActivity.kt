@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.os.PowerManager
 import android.provider.Settings
@@ -67,9 +68,24 @@ class MainActivity : ComponentActivity() {
         setContent { BrasaTheme { FocusPages(focus, visits.intValue) } }
     }
 
+    override fun onStart() {
+        super.onStart()
+        started++
+    }
+
+    override fun onStop() {
+        started--
+        super.onStop()
+    }
+
     override fun onResume() {
         super.onResume()
         visits.intValue++
+    }
+
+    companion object {
+        @Volatile private var started = 0
+        val showing get() = started > 0
     }
 }
 
@@ -164,6 +180,7 @@ private fun FocusPages(focus: Focus, visit: Int) {
             SettingsScreen(
                 settings.copy(unknown = unknown.orEmpty()),
                 onAccessibility = { context.openSettings(Settings.ACTION_ACCESSIBILITY_SETTINGS) },
+                onAppInfo = { context.openSettings(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)) },
                 onBattery = { context.openSettings(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS) },
                 onHistory = { open(Page.History) },
                 onBackup = { open(Page.Backup) },
@@ -243,9 +260,9 @@ private fun settingsNow(context: Context, running: Boolean): SettingsUi {
     )
 }
 
-private fun Context.openSettings(action: String) {
+private fun Context.openSettings(action: String, data: Uri? = null) {
     try {
-        startActivity(Intent(action))
+        startActivity(Intent(action, data))
     } catch (_: ActivityNotFoundException) {
         startActivity(Intent(Settings.ACTION_SETTINGS))
     }
