@@ -138,3 +138,7 @@ type: log
 ## [2026-12-25] fix | Home pages allowed in the Firefox extension
 - Updated: [[allow-youtube-home-in-firefox]], [[add-basic-firefox-blocking]], [[blocking-rules]], [[first-version]], README.md
 - Extension 0.2.0, loaded in Firefox for the first time
+
+## [2026-12-25] docs | MIT license
+- Created outside the wiki: LICENSE
+- Updated: README.md

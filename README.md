@@ -94,4 +94,4 @@ Se o Instagram ou o YouTube mudar e o bloqueio parar, o lugar a corrigir é um s
 
 ## Licença
 
-O código ainda não tem licença definida. A fonte [Archivo](app/src/main/res/raw/archivo_license.txt) usa a SIL Open Font License 1.1. O Focus não tem ligação com Instagram, YouTube, TikTok ou Threads.
+O código usa a [licença MIT](LICENSE). A fonte [Archivo](app/src/main/res/raw/archivo_license.txt) usa a SIL Open Font License 1.1. O Focus não tem ligação com Instagram, YouTube, TikTok ou Threads.
