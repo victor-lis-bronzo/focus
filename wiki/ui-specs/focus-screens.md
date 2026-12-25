@@ -17,6 +17,8 @@ Approved by the user on 2026-12-25. Visual reference: [Telas do Focus](https://c
 
 Images, HTML and source: [[src-brasa-theme]].
 
+Images of the built app, with sample data, are in `docs/imagens/`. They come from the emulator at 384 × 832 dp, without the status bar.
+
 ## Theme
 60/30/10: black ground, graphite surfaces, red only where it matters. Blocking screens may exceed the 10% on purpose.
 

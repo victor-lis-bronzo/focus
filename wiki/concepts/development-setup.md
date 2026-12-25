@@ -11,15 +11,15 @@ updated: 2026-12-25
 
 # Development setup
 
-How to prepare a Linux computer to build Focus and install it by cable.
+How this computer was prepared to build Focus and install it by cable. The general guide is [installation](../../docs/instalacao.md).
 
 ## Proven versions
-A throwaway app with Compose, Room and one unit test was built with this set on 2026-12-25. It was not installed on the phone.
+A throwaway app with Compose, Room and one unit test was built with this set on 2026-12-25.
 
 | Tool | Version | Place |
 |---|---|---|
 | JDK (Eclipse Temurin) | 21.0.13.1 | `~/.local/opt/jdk-21` |
-| Gradle | 9.9.4 | `~/.local/opt/gradle-9.9.4`; the project will carry its own wrapper |
+| Gradle | 9.9.4 | `~/.local/opt/gradle-9.9.4`; the project has its own wrapper |
 | Android SDK platform | 37.2 | `~/Android/Sdk` |
 | Android build tools | 36.0.0 (fetched by the plugin) and 37.0.0 | `~/Android/Sdk` |
 | Android Gradle Plugin | 9.5.3 | project |

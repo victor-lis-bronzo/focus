@@ -103,3 +103,8 @@ type: log
 - Created: [[show-visit-timer]] (issue #18, vertical: ui)
 - Updated: [[focus-screens]], [[first-version]]
 - Requested by the user after trying 0.1.1; built in 0.2.0
+
+## [2026-12-25] docs | Public README, guides and screenshots
+- Created outside the wiki: docs/instalacao.md, docs/privacidade.md, docs/imagens/
+- Updated: [[overview]], [[focus-screens]], [[development-setup]], README.md
+- Matches version 0.2.0
