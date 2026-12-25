@@ -30,4 +30,4 @@ The user could not stay on the first screen of either app, and friends' stories 
 - [x] App that reopens on Reels or Shorts still leads to direct or search
 
 ## Progress
-@@1
+2026-12-25: Built in 0.4.0. On the emulator with fake apps, both home screens stay open after entering, a story opens from the feed, and Reels and Shorts are blocked from there. The boxes wait for the real apps.

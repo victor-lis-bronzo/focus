@@ -126,3 +126,8 @@ type: log
 - Updated: [[focus-screens]]
 - The attempt and sleep screens now show the eye; seen on the emulator with fake apps
 - Images of the README made again
+
+## [2026-12-25] fix | Home screens allowed and short videos blocked only when open
+- Created: [[2026-12-25-allow-home-screens]], [[allow-home-screens]] (issue #23), [[avoid-false-short-video-blocks]] (issue #24), [[allow-youtube-home-in-firefox]] (issue #25, planned)
+- Updated: [[blocking-rules]], [[screen-detection]], [[first-version]], [[2026-12-25-cold-cut-and-taper]], [[block-short-videos-and-feeds]], README.md
+- Requested by the user after using 0.2.1 on the real apps; built in 0.4.0

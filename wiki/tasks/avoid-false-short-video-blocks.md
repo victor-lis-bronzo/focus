@@ -29,4 +29,4 @@ Scrolling down under a long video ended in the Shorts block. The detector accept
 - [x] Shorts opened from the home, with the home tab still selected
 
 ## Progress
-@@2
+2026-12-25: On the emulator with fake apps, 0.2.1 blocked a long video with a row of Shorts under it, as the user reported; 0.4.0 does not, nor the same row on the home or a Reel inside the feed. An open Short and an open Reel are still blocked. The size limits and the names are guesses until the real screens are captured in [[recognise-instagram-and-youtube-screens]]; captures now include sizes. The boxes wait for the real apps.

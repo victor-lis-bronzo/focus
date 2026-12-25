@@ -1,4 +1,4 @@
-![Focus: bloqueia Reels, Shorts e feeds, e o direct continua aberto](docs/imagens/capa.png)
+![Focus: bloqueia Reels e Shorts, e o direct continua aberto](docs/imagens/capa.png)
 
 # Focus
 
