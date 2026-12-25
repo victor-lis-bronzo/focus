@@ -31,3 +31,6 @@ See [[blocking-rules]], [[2026-12-25-native-android-app]].
 - [ ] Same checks in DeX
 - [ ] Portuguese interface; no dependence on visible text where avoidable
 - [ ] No message or story content is stored in logs
+
+## Progress
+2026-12-25: Not started; it needs the user and the phone. The capture mode in Ajustes saves the structure of each screen without texts, so the names in `ElementNames.kt` can be checked. Details in [[first-version]].

@@ -29,6 +29,12 @@ Screens to tell apart: Instagram feed, Reels tab, Explore, direct, profile, stor
 - Message, story and video content is never stored or logged.
 - Test captures keep only element names and structure, and are checked before entering the repository.
 
+## In the code
+- Element names are only in `core/src/main/kotlin/dev/focus/core/ElementNames.kt`, each one a hypothesis.
+- `NodeReader` copies names, classes and selection. It has no place for text, and a test proves it.
+- A screen is reported as unknown after 5 s, once per app version.
+- In browsers the address bar is read, compared with the blocked sites and forgotten.
+
 ## Uncertainties
 - Element names are not public and can change in any app update.
 - Allowing unknown screens is the reading of the user's answer; revisit it if gaps are abused.

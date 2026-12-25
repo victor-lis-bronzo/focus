@@ -89,3 +89,8 @@ type: log
 - Source: raw/2026-12-25-grill-updates-and-setup.md
 - Created: [[architecture]], [[screen-detection]], [[local-database]], [[development-setup]]
 - Updated: [[overview]], README.md
+
+## [2026-12-25] implement | First version of the app
+- Created: [[first-version]]
+- Updated: [[architecture]], [[screen-detection]], [[local-database]], [[development-setup]], [[overview]], README.md and every task page except [[lock-focus-as-device-owner]]
+- Not validated on the real Instagram and YouTube

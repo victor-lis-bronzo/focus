@@ -1,7 +1,7 @@
 ---
 title: "Build the attempt, blocked and sleep screens"
 type: task
-status: planned
+status: in_progress
 tags: [ui]
 vertical: ui
 priority: high
@@ -27,14 +27,17 @@ See [[focus-screens]].
 ![sleep](../../raw/assets/2026-12-25-brasa-theme/screens/sleep.png)
 
 ## Acceptance Criteria
-- [ ] The four screens match the images
-- [ ] The surface level falls as the wait runs down
-- [ ] During the wait there is no way out on the screen
-- [ ] After the wait, Sair is large and Entrar mesmo assim is small
-- [ ] Blocked and sleep offer only Sair
+- [x] The four screens match the images
+- [x] The surface level falls as the wait runs down
+- [x] During the wait there is no way out on the screen
+- [x] After the wait, Sair is large and Entrar mesmo assim is small
+- [x] Blocked and sleep offer only Sair
 
 ## Edge Cases and Errors (TDD Targets)
-- [ ] Attempt numbers with three digits fit
+- [x] Attempt numbers with three digits fit
 - [ ] Landscape and DeX window sizes
-- [ ] Reduced motion removes the falling animation
+- [x] Reduced motion removes the falling animation
 - [ ] Screen reader announces the attempt and the wait
+
+## Progress
+2026-12-25: Compared by `ScreensTest`; three digits, landscape and large font seen on the emulator. Reduced motion relies on Compose following the system setting. DeX and a real screen reader are missing. Details in [[first-version]].

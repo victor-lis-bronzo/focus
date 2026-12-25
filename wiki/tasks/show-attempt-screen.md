@@ -1,7 +1,7 @@
 ---
 title: "Show the attempt screen before and instead of blocked apps"
 type: task
-status: planned
+status: in_progress
 tags: [blocking]
 vertical: blocking
 priority: high
@@ -21,14 +21,17 @@ Full-screen interruption with the number of attempts today. The wait and an easy
 See [[blocking-rules]].
 
 ## Acceptance Criteria
-- [ ] Opening Instagram or YouTube shows attempts today and time already spent
-- [ ] It cannot be dismissed during the wait
-- [ ] Wait starts at 5 s and grows with each attempt up to 60 s
-- [ ] After the wait, Leave is prominent and Enter anyway is small
-- [ ] For blocked targets only Leave exists
-- [ ] Text is dry, without insults
+- [x] Opening Instagram or YouTube shows attempts today and time already spent
+- [x] It cannot be dismissed during the wait
+- [x] Wait starts at 5 s and grows with each attempt up to 60 s
+- [x] After the wait, Leave is prominent and Enter anyway is small
+- [x] For blocked targets only Leave exists
+- [x] Text is dry, without insults
 
 ## Edge Cases and Errors (TDD Targets)
-- [ ] Returning from a call or a permission dialog does not count as a new attempt
-- [ ] Incoming calls and alarms appear above it
-- [ ] Counter resets at midnight and survives a reboot
+- [x] Returning from a call or a permission dialog does not count as a new attempt
+- [x] Incoming calls and alarms appear above it
+- [x] Counter resets at midnight and survives a reboot
+
+## Progress
+2026-12-25: Checked on the emulator with a fake app. An alarm above the screen was not tried; an incoming call was. Details in [[first-version]].

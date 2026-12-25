@@ -6,7 +6,7 @@ updated: 2026-12-25
 
 # Index
 
-> Last updated: 2026-12-25 · 34 pages · 7 sources
+> Last updated: 2026-12-25 · 35 pages · 7 sources
 
 ## Overview
 - [[overview]] — What Focus is and its initial goals.
@@ -16,6 +16,7 @@ updated: 2026-12-25
 
 ## Concepts
 - [[architecture]] — Parts of the app, how they talk and the order of work.
+- [[first-version]] — What was built, how it was proven and what is still a guess.
 - [[screen-detection]] — How screens are recognised and what happens when they are not.
 - [[development-setup]] — Proven tool versions, build, install and signing.
 - [[blocking-rules]] — What stays reachable and what never opens.
@@ -33,21 +34,21 @@ updated: 2026-12-25
 
 ## Implementation Tasks
 - [[recognise-instagram-and-youtube-screens]] — Prove that Instagram and YouTube screens can be recognised. · vertical: detection · status: planned · issue: #1
-- [[create-android-app-base]] — Create the Android app base and permission setup. · vertical: core · status: planned · issue: #2
-- [[block-short-videos-and-feeds]] — Block Reels, Shorts, feeds, TikTok and Threads. · vertical: blocking · status: planned · issue: #3
-- [[show-attempt-screen]] — Show the attempt screen before and instead of blocked apps. · vertical: blocking · status: planned · issue: #4
-- [[enforce-time-budgets]] — Enforce daily, per-time and reserved limits. · vertical: limits · status: planned · issue: #5
-- [[enforce-sleep-window]] — Block social media during sleep and after waking. · vertical: limits · status: planned · issue: #6
-- [[block-sites-in-phone-browsers]] — Block the same sites in the phone browsers. · vertical: blocking · status: planned · issue: #7
-- [[delay-rule-loosening]] — Delay loosening a rule by 24 hours. · vertical: lock · status: planned · issue: #8
-- [[build-settings-and-charts]] — Build the settings and usage charts. · vertical: ui · status: planned · issue: #9
-- [[add-basic-firefox-blocking]] — Add basic blocking to Firefox on the notebook. · vertical: desktop · status: planned · issue: #10
+- [[create-android-app-base]] — Create the Android app base and permission setup. · vertical: core · status: in_progress · issue: #2
+- [[block-short-videos-and-feeds]] — Block Reels, Shorts, feeds, TikTok and Threads. · vertical: blocking · status: in_progress · issue: #3
+- [[show-attempt-screen]] — Show the attempt screen before and instead of blocked apps. · vertical: blocking · status: in_progress · issue: #4
+- [[enforce-time-budgets]] — Enforce daily, per-time and reserved limits. · vertical: limits · status: in_progress · issue: #5
+- [[enforce-sleep-window]] — Block social media during sleep and after waking. · vertical: limits · status: in_progress · issue: #6
+- [[block-sites-in-phone-browsers]] — Block the same sites in the phone browsers. · vertical: blocking · status: in_progress · issue: #7
+- [[delay-rule-loosening]] — Delay loosening a rule by 24 hours. · vertical: lock · status: in_progress · issue: #8
+- [[build-settings-and-charts]] — Build the settings and usage charts. · vertical: ui · status: in_progress · issue: #9
+- [[add-basic-firefox-blocking]] — Add basic blocking to Firefox on the notebook. · vertical: desktop · status: in_progress · issue: #10
 - [[lock-focus-as-device-owner]] — Lock Focus as device owner after the test week. · vertical: lock · status: planned · issue: #11
-- [[build-brasa-theme-and-components]] — Build the Brasa theme and shared UI components. · vertical: ui · status: planned · issue: #12
-- [[build-blocking-screens]] — Build the attempt, blocked and sleep screens. · vertical: ui · status: planned · issue: #13
-- [[build-today-screen]] — Build the Today screen. · vertical: ui · status: planned · issue: #14
-- [[build-rules-and-request-screens]] — Build the Rules and loosening request screens. · vertical: ui · status: planned · issue: #15
-- [[export-and-restore-backup]] — Export and restore a backup of Focus data. · vertical: core · status: planned · issue: #16
+- [[build-brasa-theme-and-components]] — Build the Brasa theme and shared UI components. · vertical: ui · status: in_progress · issue: #12
+- [[build-blocking-screens]] — Build the attempt, blocked and sleep screens. · vertical: ui · status: in_progress · issue: #13
+- [[build-today-screen]] — Build the Today screen. · vertical: ui · status: in_progress · issue: #14
+- [[build-rules-and-request-screens]] — Build the Rules and loosening request screens. · vertical: ui · status: in_progress · issue: #15
+- [[export-and-restore-backup]] — Export and restore a backup of Focus data. · vertical: core · status: in_progress · issue: #16
 
 ## Syntheses
 - [[intervention-options]] — Means to reduce use, with evidence and caveats. · sources: 2

@@ -1,7 +1,7 @@
 ---
 title: "Block Reels, Shorts, feeds, TikTok and Threads"
 type: task
-status: planned
+status: in_progress
 tags: [blocking]
 vertical: blocking
 priority: high
@@ -29,6 +29,9 @@ See [[blocking-rules]].
 - [ ] Direct and profiles keep working
 
 ## Edge Cases and Errors (TDD Targets)
-- [ ] Unknown screen after an app update is reported to the user, not silently ignored
+- [x] Unknown screen after an app update is reported to the user, not silently ignored
 - [ ] Picture-in-picture and split screen
 - [ ] DeX
+
+## Progress
+2026-12-25: The rules and the blocking work with a fake app. No box about the real apps can be ticked before [[recognise-instagram-and-youtube-screens]]. Details in [[first-version]].
