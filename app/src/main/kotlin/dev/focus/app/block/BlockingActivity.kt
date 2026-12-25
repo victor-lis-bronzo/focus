@@ -50,11 +50,11 @@ class BlockingActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        showing = true
+        started++
     }
 
     override fun onStop() {
-        showing = false
+        started--
         super.onStop()
     }
 
@@ -112,9 +112,11 @@ class BlockingActivity : ComponentActivity() {
     }
 
     companion object {
+        /** Changed only on the main thread. When one cover replaces another, the new one starts before the old one stops. */
+        @Volatile private var started = 0
+
         /** Read by the service to tell this screen from the rest of Focus. */
-        @Volatile var showing = false
-            private set
+        val showing get() = started > 0
 
         fun intent(context: Context) = Intent(context, BlockingActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)

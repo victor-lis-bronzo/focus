@@ -162,6 +162,26 @@ class FocusEngineTest {
         assertEquals(Cover.Never(Screen.INSTAGRAM_FEED, 1), engine.cover)
     }
 
+    @Test fun `an app that reopens on Reels or Shorts still leads to direct or search`() {
+        listOf(Screen.INSTAGRAM_REELS, Screen.INSTAGRAM_EXPLORE, Screen.YOUTUBE_SHORTS).forEach { screen ->
+            show(screen)
+            assertEquals(listOf(Effect.SkipLanding(screen.app)), waitAndEnter())
+            assertTrue(show(screen).isEmpty())
+            assertNull("time to leave $screen", engine.cover)
+            clock.pass(seconds(6))
+            show(screen)
+            assertEquals(Cover.Never(screen, 1), engine.cover)
+            goHome()
+        }
+    }
+
+    @Test fun `the time to leave does not open other blocked screens`() {
+        show(Screen.INSTAGRAM_FEED)
+        waitAndEnter()
+        show(Screen.INSTAGRAM_REELS)
+        assertEquals(Cover.Never(Screen.INSTAGRAM_REELS, 1), engine.cover)
+    }
+
     @Test fun `a video is warned two minutes before, then stopped`() {
         open(Screen.YOUTUBE_VIDEO)
         assertTrue(use(17).isEmpty())

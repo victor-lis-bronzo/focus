@@ -26,6 +26,8 @@ public class FakeActivity extends Activity {
     private void show(Intent intent) {
         String screen = intent.getStringExtra("screen");
         boolean youtube = getPackageName().contains("youtube");
+        // Links stand for the ones Focus opens: direct and search.
+        if (intent.getData() != null) screen = youtube ? "search" : "direct";
         show(screen != null ? screen : youtube ? "home" : "feed");
     }
 

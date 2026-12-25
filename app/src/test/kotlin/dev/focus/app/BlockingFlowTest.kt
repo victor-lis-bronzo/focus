@@ -22,7 +22,9 @@ import dev.focus.core.UiNode
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.robolectric.Robolectric
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -138,6 +140,17 @@ class BlockingFlowTest {
         cover()
         compose.waitUntil(5_000) { compose.onAllNodesWithText("Agora é pausa.").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Você usou um bloco inteiro. O próximo abre às 10h05.").assertIsDisplayed()
+    }
+
+    @Test fun `one cover replacing another keeps counting as a cover`() {
+        appShows(feed)
+        val old = Robolectric.buildActivity(BlockingActivity::class.java).setup()
+        val new = Robolectric.buildActivity(BlockingActivity::class.java).setup()
+        // Android stops the old one only after the new one has started.
+        old.pause().stop()
+        assertTrue(BlockingActivity.showing)
+        new.pause().stop()
+        assertFalse(BlockingActivity.showing)
     }
 
     @Test fun `at night only the sleep screen appears`() {

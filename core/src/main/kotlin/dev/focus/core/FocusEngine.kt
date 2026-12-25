@@ -38,7 +38,7 @@ sealed interface Cover {
 sealed interface Effect {
     data class Warn(val screen: Screen, val secondsLeft: Long) : Effect
 
-    /** Leave the feed or home the app opens on, for direct or search. */
+    /** Leave the blocked screen the app opened on, for direct or search. */
     data class SkipLanding(val app: TargetApp) : Effect
     data object PauseMedia : Effect
     data object GoHome : Effect
@@ -113,7 +113,8 @@ class FocusEngine(private val store: FocusStore) {
         session.enteredAt = now
         session.lastSeen = now
         cover = null
-        if (!session.screen.isLanding) return emptyList()
+        // The apps reopen where they were, even on Reels or Shorts. Entering always leads somewhere allowed.
+        if (session.screen.access != Screen.Access.NEVER) return emptyList()
         session.landingSkipped = true
         return listOf(Effect.SkipLanding(attempt.screen.app))
     }
@@ -179,7 +180,7 @@ class FocusEngine(private val store: FocusStore) {
         when (screen.access) {
             Screen.Access.NEVER -> {
                 val justEntered = Duration.between(session.enteredAt, now) < LANDING_GRACE
-                if (screen.isLanding && justEntered) {
+                if (justEntered && (screen.isLanding || screen == session.screen)) {
                     if (!session.landingSkipped) effects += Effect.SkipLanding(app)
                     session.landingSkipped = true
                     count(setOf(appUsage(app)), now)
@@ -319,7 +320,7 @@ class FocusEngine(private val store: FocusStore) {
         /** Coming back this soon from another app is still the same entry. The launcher always ends it. */
         val RETURN_GRACE: Duration = Duration.ofSeconds(60)
 
-        /** Time for the app to leave the feed or home it opens on. */
+        /** Time for the app to leave the blocked screen it opened on. */
         val LANDING_GRACE: Duration = Duration.ofSeconds(5)
         private val LEAVING: Duration = Duration.ofMillis(1500)
         const val WARNING_SECONDS = 120L

@@ -13,6 +13,8 @@ import android.os.PowerManager
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
+import dev.focus.core.Screen
+import dev.focus.app.MainActivity
 import dev.focus.app.BuildConfig
 import dev.focus.app.Focus
 import dev.focus.app.block.BlockingActivity
@@ -31,7 +33,10 @@ import java.time.Instant
  */
 class FocusService : AccessibilityService() {
     private lateinit var focus: Focus
-    private val reader by lazy { WindowReader(this) { BlockingActivity.showing } }
+    private val reader by lazy { WindowReader(this) {
+            // The window of a cover can outlive its screen for an instant; that is not the user opening Focus.
+            BlockingActivity.showing || !MainActivity.showing
+        } }
     private val power by lazy { getSystemService(PowerManager::class.java) }
     private val keyguard by lazy { getSystemService(KeyguardManager::class.java) }
     private val audio by lazy { getSystemService(AudioManager::class.java) }
@@ -194,7 +199,7 @@ class FocusService : AccessibilityService() {
         focus.publishCover()
     }
 
-    /** Leaves the feed for direct, or the home for search, by the app's own button and then by link. */
+    /** Leaves a blocked screen for direct or for search, by the app's own button and then by link. */
     private fun skipLanding(reading: ScreenReading) {
         val app = skipping ?: return
         val screen = (reading.foreground as? Foreground.Target)?.screen
@@ -203,11 +208,11 @@ class FocusService : AccessibilityService() {
             if (reading.foreground != Foreground.Cover) skipping = null
             return
         }
-        if (screen.app != app || !(screen.isLanding || screen.isUnknown) || focus.engine.cover != null) {
+        if (screen.app != app || !(screen.access == Screen.Access.NEVER || screen.isUnknown) || focus.engine.cover != null) {
             skipping = null
             return
         }
-        if (!screen.isLanding) return
+        if (screen.access != Screen.Access.NEVER) return
         skipTries++
         val buttons = if (app == TargetApp.YOUTUBE) ElementNames.YouTube.OPEN_SEARCH else ElementNames.Instagram.OPEN_DIRECT
         if (skipTries <= 2 && buttons.any { click(window, it) }) return
