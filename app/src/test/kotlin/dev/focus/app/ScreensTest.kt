@@ -44,7 +44,8 @@ import kotlin.math.abs
 
 /**
  * Draws the seven approved screens with the approved sample data, through the same texts the app uses, and
- * compares them with raw/assets/2026-12-25-brasa-theme/screens. Side by side images go to app/build/screens.
+ * compares them with the approved images: raw/assets/2026-12-25-brasa-theme, and 2026-12-25-bored-eye for the
+ * screens with the eye. Side by side images go to app/build/screens.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -56,22 +57,23 @@ class ScreensTest {
     private val today = LocalDate.of(2026, 12, 31)
     private fun at(time: String, day: LocalDate = today) = LocalDateTime.parse("${day}T$time").atZone(zone).toInstant()
 
-    private val attempt = Cover.Attempt(Screen.INSTAGRAM_FEED, 15, 42 * 60, 9, 60, at("14:00"))
+    private val attempt = Cover.Attempt(Screen.YOUTUBE_HOME, 15, 48 * 60, 0, 60, at("14:00"))
     private val request = ChangeRequest(RuleKey.YOUTUBE_DAILY, 90, 120, at("02:14"), id = 1)
 
     @Composable private fun Attempt(left: Int) =
         AttemptScreen(Texts.appWithArticle(attempt.screen.app), attempt.number, Texts.attemptDetail(attempt), left, attempt.waitSeconds, {}, {})
 
-    @Test fun attemptWaiting() = matches("attempt-waiting") { Attempt(36) }
+    /** The approved design has no wait. This one joins its top with the wait approved before. */
+    @Test fun attemptWaiting() = matches("attempt-waiting", "app/src/test/resources/screens") { Attempt(36) }
 
-    @Test fun attemptAfter() = matches("attempt-after") { Attempt(0) }
+    @Test fun attemptAfter() = matches("attempt-after", EYE) { Attempt(0) }
 
     @Test fun blocked() = matches("blocked") {
         val cover = Cover.Never(Screen.INSTAGRAM_REELS, 4)
         BlockedScreen(Texts.blockedHeading(cover.screen), "Aqui não tem entrada.", Texts.blockedDetail(cover)) {}
     }
 
-    @Test fun sleep() = matches("sleep") { SleepScreen(Texts.nowIs(at("23:42"), zone), Texts.hour(at("08:00"), zone)) {} }
+    @Test fun sleep() = matches("sleep", EYE) { SleepScreen(Texts.nowIs(at("23:40"), zone), Texts.hour(at("08:00"), zone)) {} }
 
     @Test fun rules() = matches("rules") {
         RulesScreen(Presenters.rules(RuleSet(today), listOf(request), at("10:00"), zone), {}, {}, {}, {})
@@ -100,11 +102,11 @@ class ScreensTest {
         TodayScreen(Presenters.today(stats, emptySet(), at("14:50"), zone, null), {})
     }
 
-    private fun matches(name: String, content: @Composable () -> Unit) {
+    private fun matches(name: String, images: String = BRASA, content: @Composable () -> Unit) {
         compose.setContent { BrasaTheme(content) }
         val drawn = compose.onRoot().captureToImage().asAndroidBitmap().copy(Bitmap.Config.ARGB_8888, false)
         val repo = File(System.getProperty("focus.repo")!!)
-        val approved = BitmapFactory.decodeFile(File(repo, "raw/assets/2026-12-25-brasa-theme/screens/$name.png").path)
+        val approved = BitmapFactory.decodeFile(File(repo, "$images/$name.png").path)
         assertTrue("$name: ${drawn.width}x${drawn.height}", drawn.width == approved.width && drawn.height == approved.height)
 
         val different = share(drawn, approved)
@@ -134,5 +136,7 @@ class ScreensTest {
 
     private companion object {
         const val MAX_DIFFERENT = 0.04
+        const val BRASA = "raw/assets/2026-12-25-brasa-theme/screens"
+        const val EYE = "raw/assets/2026-12-25-bored-eye/screens"
     }
 }
