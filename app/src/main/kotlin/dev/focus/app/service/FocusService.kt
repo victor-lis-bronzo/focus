@@ -13,7 +13,6 @@ import android.os.PowerManager
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
-import android.widget.Toast
 import dev.focus.app.BuildConfig
 import dev.focus.app.Focus
 import dev.focus.app.block.BlockingActivity
@@ -36,6 +35,8 @@ class FocusService : AccessibilityService() {
     private val power by lazy { getSystemService(PowerManager::class.java) }
     private val keyguard by lazy { getSystemService(KeyguardManager::class.java) }
     private val audio by lazy { getSystemService(AudioManager::class.java) }
+
+    private val banner by lazy { Banner(this) }
 
     private var evaluationPending = false
     private var skipping: TargetApp? = null
@@ -119,6 +120,7 @@ class FocusService : AccessibilityService() {
         if (!receiverOn) return
         receiverOn = false
         unregisterReceiver(screenEvents)
+        banner.hide()
         focus.serviceRunning.value = false
         focus.onUserChoice = null
         focus.handler.removeCallbacks(evaluation)
@@ -178,7 +180,7 @@ class FocusService : AccessibilityService() {
     private fun carryOut(effects: List<Effect>) {
         for (effect in effects) {
             when (effect) {
-                is Effect.Warn -> toast(Texts.warning(effect.screen, effect.secondsLeft))
+                is Effect.Warn -> notice(Texts.warning(effect.screen, effect.secondsLeft))
                 is Effect.SkipLanding -> { skipping = effect.app; skipTries = 0 }
                 Effect.GoHome -> performGlobalAction(GLOBAL_ACTION_HOME)
                 Effect.PauseMedia -> {
@@ -242,7 +244,7 @@ class FocusService : AccessibilityService() {
         }
         val since = unknownSince ?: now.also { unknownSince = it }
         if (Duration.between(since, now) < UNKNOWN_FOR) return
-        if (focus.store.recordUnknown(app, version(app), now)) toast(Texts.unknownScreen(app))
+        if (focus.store.recordUnknown(app, version(app), now)) notice(Texts.unknownScreen(app))
     }
 
     private fun captureInProgress(reading: ScreenReading, now: Instant): Boolean {
@@ -252,10 +254,10 @@ class FocusService : AccessibilityService() {
         val tree = reading.tree
         val screen = (reading.foreground as? Foreground.Target)?.screen
         if (tree == null || screen == null || reading.target != armed.target.app) {
-            toast(Texts.captureMissed(armed.target.app))
+            notice(Texts.captureMissed(armed.target.app))
         } else {
             focus.capture.save(armed.target, version(armed.target.app), screen.name, tree)
-            toast(Texts.captureSaved(armed.target.label))
+            notice(Texts.captureSaved(armed.target.label))
         }
         return true
     }
@@ -303,8 +305,8 @@ class FocusService : AccessibilityService() {
         }
     }
 
-    private fun toast(text: String) {
-        mainExecutor.execute { Toast.makeText(this, text, Toast.LENGTH_LONG).show() }
+    private fun notice(text: String) {
+        mainExecutor.execute { if (receiverOn) banner.show(text) }
     }
 
     private companion object {

@@ -2,6 +2,9 @@
 
 package dev.focus.app.ui
 
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -96,3 +99,9 @@ object Type {
 
 internal val cardShape = 16.dp
 internal val buttonShape = 12.dp
+
+/** Light icons in the status bar even when the phone is in light mode. */
+fun ComponentActivity.darkEdgeToEdge() {
+    val style = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+    enableEdgeToEdge(style, style)
+}
