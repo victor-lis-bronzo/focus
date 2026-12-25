@@ -22,6 +22,14 @@ object Texts {
         return if (minutes < 60) "$minutes min" else "%dh%02d".format(minutes / 60, minutes % 60)
     }
 
+    /** Running time of a visit: 0:42, 12:05, 1:02:03. */
+    fun timer(seconds: Long): String {
+        val (hours, minutes, rest) = Triple(seconds / 3600, seconds / 60 % 60, seconds % 60)
+        return if (hours == 0L) "%d:%02d".format(minutes, rest) else "%d:%02d:%02d".format(hours, minutes, rest)
+    }
+
+    fun today(seconds: Long) = "hoje ${duration(seconds)}"
+
     fun hour(at: Instant, zone: ZoneId): String = at.atZone(zone).let { clock(it.hour * 60 + it.minute) }
 
     /** Minutes after midnight, as people say them: 8h, 15h40. */

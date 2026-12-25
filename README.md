@@ -23,7 +23,11 @@ App para Android que bloqueia Reels, Shorts e feeds, limita vídeos longos e cri
 | <img src="docs/imagens/hoje.png" width="200" alt="Tempo de hoje, fichas do YouTube e tentativas"> | <img src="docs/imagens/regras.png" width="200" alt="Lista de regras e um pedido esperando"> | <img src="docs/imagens/pedido.png" width="200" alt="Pedido para afrouxar uma regra, só amanhã"> | <img src="docs/imagens/historico.png" width="200" alt="Histórico de sete dias"> |
 | Cada ficha vale 10 min | Apertar vale na hora | Afrouxar leva 24h | Compara com antes do Focus |
 
-As imagens são do app rodando no emulador, com dados de exemplo.
+Depois de entrar, um contador fica sobre o app, com o tempo desta visita e o total do dia:
+
+<img src="docs/imagens/contador.png" width="405" alt="Contador no alto da tela: 0:06, hoje 18 min">
+
+As imagens são do Focus rodando no emulador, com dados de exemplo. No contador, o fundo é um app falso de teste.
 
 ## O que ele faz
 
@@ -36,7 +40,8 @@ As imagens são do app rodando no emulador, com dados de exemplo.
 
 - **Limite que não acaba de uma vez:** no máximo 20 min de vídeo seguidos, depois 60 min de pausa. Um terço do dia fica guardado para depois das 18h.
 - **Redução gradual:** o limite do YouTube cai 15 min por semana, até chegar a 30.
-- **Sono:** tudo fecha das 23h às 8h e na primeira hora depois de acordar. Ligações, alarmes e os outros apps continuam funcionando.
+- **Tempo à vista:** o contador aparece no Instagram e no YouTube, e não atrapalha os toques.
+- **Sono:** Instagram, YouTube, TikTok e Threads fecham das 23h às 8h e na primeira hora depois de acordar. Ligações, alarmes e os outros apps continuam funcionando.
 - **Sem atalho no impulso:** afrouxar uma regra leva 24h e pede uma segunda confirmação. Mudar a data do celular não adianta.
 
 ## Como funciona

@@ -45,7 +45,8 @@ class Banner(private val service: AccessibilityService) {
             PixelFormat.TRANSLUCENT,
         ).apply {
             gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-            y = dp(24)
+            // Below the timer, which may be on screen.
+            y = dp(VisitTimer.TOP_DP + 48)
         }
         windows.addView(view, layout)
         shown = view

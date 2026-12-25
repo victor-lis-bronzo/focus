@@ -35,6 +35,9 @@ sealed interface Cover {
     data class Limit(override val screen: Screen, val reason: LimitReason, val nextAt: Instant?) : Cover
 }
 
+/** Time in an app since "Entrar mesmo assim", and in the whole day. */
+data class Visit(val app: TargetApp, val seconds: Long, val todaySeconds: Long)
+
 sealed interface Effect {
     data class Warn(val screen: Screen, val secondsLeft: Long) : Effect
 
@@ -70,6 +73,17 @@ class FocusEngine(private val store: FocusStore) {
 
     /** Whether the time has to be checked again soon even if nothing changes on screen. */
     val needsTicks: Boolean get() = front is Foreground.Target || cover != null
+
+    /** The visit going on in front of the user; none while something covers the app. Reads what [show] just saved. */
+    fun visit(now: Instant, zone: ZoneId): Visit? {
+        val app = (front as? Foreground.Target)?.screen?.app ?: return null
+        val entered = sessions[app]?.enteredAt ?: return null
+        val kind = appUsage(app)
+        if (cover != null || kind !in openUsage) return null
+        val today = dayOf(now, zone).first
+        val usage = store.usage(minOf(today, entered), now).filter { it.kind == kind }
+        return Visit(app, usage.sumOf { it.secondsWithin(entered, now) }, usage.sumOf { it.secondsWithin(today, now) })
+    }
 
     fun tick(now: Instant, zone: ZoneId): List<Effect> = show(front, now, zone)
 

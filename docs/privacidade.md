@@ -9,7 +9,7 @@ A permissão de acessibilidade é ampla: ela permite que um app leia a tela. Por
 | **Não guarda** | Mensagens, títulos, nomes de pessoas, imagens ou endereços |
 | **Envia** | Nada. O app não tem permissão de internet |
 
-O endereço do navegador é comparado com os sites bloqueados e descartado.
+O contador de visita mostra só o tempo e não lê nada a mais. O endereço do navegador é comparado com os sites bloqueados e descartado.
 
 ## Onde ficam os dados
 

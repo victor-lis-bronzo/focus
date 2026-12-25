@@ -99,6 +99,12 @@ type: log
 - Updated: [[first-version]], [[development-setup]]
 - Reported on an S25 Ultra, version 0.1.0; fixed in 0.1.1
 
+## [2026-12-25] ticket:new | Show how long the current visit has lasted
+- Created: [[show-visit-timer]] (issue #18, vertical: ui)
+- Updated: [[focus-screens]], [[first-version]]
+- Requested by the user after trying 0.1.1; built in 0.2.0
+
 ## [2026-12-25] docs | Public README, guides and screenshots
 - Created outside the wiki: docs/instalacao.md, docs/privacidade.md, docs/imagens/
 - Updated: [[overview]], [[focus-screens]], [[development-setup]], README.md
+- Matches version 0.2.0
