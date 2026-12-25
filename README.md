@@ -1,32 +1,92 @@
+![Focus: bloqueia Reels, Shorts e feeds, e o direct continua aberto](docs/imagens/capa.png)
+
 # Focus
 
-App para Android que bloqueia Reels, Shorts e feeds, limita vídeos longos e atrapalha o uso compulsivo de redes sociais. O direct e os stories do Instagram continuam disponíveis.
+App para Android que bloqueia Reels, Shorts e feeds, limita vídeos longos e cria uma espera antes de cada entrada no Instagram e no YouTube. O direct, a busca do YouTube e os stories dos amigos continuam disponíveis.
 
-![Telas do Focus](raw/assets/2026-12-25-brasa-theme/overview.png)
+![Android 17](https://img.shields.io/badge/Android-17-100e0e?style=flat-square)
+![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack_Compose-e2402f?style=flat-square)
+![Sem permissão de internet](https://img.shields.io/badge/internet-sem_permiss%C3%A3o-4a4040?style=flat-square)
 
-**Situação:** a primeira versão compila, passa nos testes e funciona no emulador com apps falsos. Ainda não foi validada no Instagram e no YouTube reais ([detalhes](wiki/concepts/first-version.md)).
+> [!WARNING]
+> **Versão de teste.** As regras têm testes automáticos, e o app funciona no emulador com apps falsos. O reconhecimento das telas do Instagram e do YouTube reais ainda não foi validado. Quando o Focus não reconhece uma tela, ele libera o acesso e avisa.
+
+## Como é
+
+| Espera | Escolha | Bloqueio | Sono |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/imagens/espera.png" width="200" alt="Sexta vez hoje, com 19 segundos de espera"> | <img src="docs/imagens/depois-da-espera.png" width="200" alt="Depois da espera: Sair ou Entrar mesmo assim"> | <img src="docs/imagens/bloqueado.png" width="200" alt="Reels bloqueado: aqui não tem entrada"> | <img src="docs/imagens/sono.png" width="200" alt="Horário de sono: só depois das 8h"> |
+| Cresce a cada tentativa, até 60 s | Sair é o botão grande | Não há como entrar | Das 23h às 8h |
+
+| Hoje | Regras | Pedido | Histórico |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/imagens/hoje.png" width="200" alt="Tempo de hoje, fichas do YouTube e tentativas"> | <img src="docs/imagens/regras.png" width="200" alt="Lista de regras e um pedido esperando"> | <img src="docs/imagens/pedido.png" width="200" alt="Pedido para afrouxar uma regra, só amanhã"> | <img src="docs/imagens/historico.png" width="200" alt="Histórico de sete dias"> |
+| Cada ficha vale 10 min | Apertar vale na hora | Afrouxar leva 24h | Compara com antes do Focus |
+
+As imagens são do app rodando no emulador, com dados de exemplo.
+
+## O que ele faz
+
+| Onde | Continua aberto | Fica fechado |
+|---|---|---|
+| Instagram | Direct e perfis, sem limite. Stories e Reels enviados por amigos, 10 min por dia | Feed, aba Reels, Explorar e passar para o próximo Reel |
+| YouTube | Busca, sem limite. Vídeos longos, 90 min por dia no começo | Shorts e página inicial |
+| TikTok e Threads | Nada | O app inteiro |
+| Chrome e Samsung Internet | Todos os outros sites | Os sites dessas quatro redes |
+
+- **Limite que não acaba de uma vez:** no máximo 20 min de vídeo seguidos, depois 60 min de pausa. Um terço do dia fica guardado para depois das 18h.
+- **Redução gradual:** o limite do YouTube cai 15 min por semana, até chegar a 30.
+- **Sono:** tudo fecha das 23h às 8h e na primeira hora depois de acordar. Ligações, alarmes e os outros apps continuam funcionando.
+- **Sem atalho no impulso:** afrouxar uma regra leva 24h e pede uma segunda confirmação. Mudar a data do celular não adianta.
 
 ## Como funciona
 
-Um serviço de acessibilidade reconhece a tela aberta, as regras decidem se ela é liberada, e o Focus cobre o app quando não é. Tudo roda no celular, sem conta e sem internet.
-
-## Compilar
-
-```bash
-JAVA_HOME=~/.local/opt/jdk-21 ./gradlew assembleRelease testDebugUnitTest
+```mermaid
+flowchart LR
+    A["Instagram, YouTube<br>e navegadores"] -->|tela mudou| B[Detector]
+    B -->|qual tela| C[Regras]
+    D[("Banco local")] <--> C
+    C -->|libera, espera ou bloqueia| E[Tela do Focus]
 ```
 
-`core/` tem as regras em Kotlin puro, `app/` o app, `firefox/` a extensão do notebook e `fakeapp/` os apps falsos, só para o emulador.
+O Focus usa o serviço de acessibilidade do Android para reconhecer a tela aberta pelos nomes internos dos elementos. Isso exige uma permissão ampla. Veja em [Privacidade](docs/privacidade.md) o que ele lê, o que guarda e como conferir.
 
-## Por onde começar
+## Usar
 
-| Quero | Onde |
+O app ainda não é distribuído pronto: é preciso compilar. Requer **Android 17**.
+
+```bash
+git clone https://github.com/victor-lis-bronzo/focus.git
+```
+
+O passo a passo está em [Instalação](docs/instalacao.md). Para o notebook, há uma [extensão básica para Firefox](firefox/README.md).
+
+## Projeto
+
+| Pasta | Conteúdo |
 |---|---|
-| Visão geral | [wiki/overview.md](wiki/overview.md) |
-| Regras de bloqueio | [wiki/concepts/blocking-rules.md](wiki/concepts/blocking-rules.md) |
-| Arquitetura | [wiki/concepts/architecture.md](wiki/concepts/architecture.md) |
-| Telas e tema | [wiki/ui-specs/focus-screens.md](wiki/ui-specs/focus-screens.md) |
-| Preparar a máquina | [wiki/concepts/development-setup.md](wiki/concepts/development-setup.md) |
-| Tarefas | [Issues](https://github.com/victor-lis-bronzo/focus/issues) |
+| [`core/`](core) | Regras, detector e relógio, em Kotlin puro |
+| [`app/`](app) | App Android: serviço, telas, banco e backup |
+| [`firefox/`](firefox) | Extensão para o notebook |
+| [`fakeapp/`](fakeapp) | Apps falsos para testar **só no emulador** |
+| [`docs/`](docs) | Guias de uso e imagens |
+| [`wiki/`](wiki/index.md) | Decisões, arquitetura e tarefas, em inglês |
 
-A documentação segue o padrão RWS: `raw/` guarda as fontes, `wiki/` o conhecimento e `schema/` as convenções.
+Para rodar os testes, com o ambiente de [Instalação](docs/instalacao.md) pronto:
+
+```bash
+./gradlew testDebugUnitTest
+```
+
+Se o Instagram ou o YouTube mudar e o bloqueio parar, o lugar a corrigir é um só: [`ElementNames.kt`](core/src/main/kotlin/dev/focus/core/ElementNames.kt).
+
+## Limites conhecidos
+
+- Recomendações abaixo de um vídeo longo e a reprodução automática não são bloqueadas.
+- O Explorar é bloqueado inteiro, inclusive a busca de perfis.
+- Pausa de vídeos reais, tela dividida, DeX e a economia de bateria da Samsung ainda não foram testadas.
+- A Proteção Avançada do Android impede este tipo de serviço.
+
+## Licença
+
+O código ainda não tem licença definida. A fonte [Archivo](app/src/main/res/raw/archivo_license.txt) usa a SIL Open Font License 1.1. O Focus não tem ligação com Instagram, YouTube, TikTok ou Threads.

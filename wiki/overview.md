@@ -23,5 +23,7 @@ A tool for Android and Linux that blocks, interrupts and measures compulsive use
 ## Architecture and core modules
 A native Android app acts over the official apps ([[2026-12-25-native-android-app]]). Parts and order of work: [[architecture]]. Data: [[local-database]]. Computer: [[development-setup]]. Rules: [[blocking-rules]], [[time-budget]], [[sleep-window]], [[change-delay]].
 
+User guides, in Portuguese: [installation](../docs/instalacao.md) and [privacy](../docs/privacidade.md).
+
 ## Next steps
 - The [[first-version]] is built. Next is [[recognise-instagram-and-youtube-screens]], with the user and the phone.

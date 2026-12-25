@@ -98,3 +98,7 @@ type: log
 ## [2026-12-25] fix | Layout on the phone, denied access and cover loop
 - Updated: [[first-version]], [[development-setup]]
 - Reported on an S25 Ultra, version 0.1.0; fixed in 0.1.1
+
+## [2026-12-25] docs | Public README, guides and screenshots
+- Created outside the wiki: docs/instalacao.md, docs/privacidade.md, docs/imagens/
+- Updated: [[overview]], [[focus-screens]], [[development-setup]], README.md
