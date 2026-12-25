@@ -1,0 +1,67 @@
+---
+title: "First version"
+type: concept
+status: active
+tags: [architecture, detection]
+sources: []
+related: ["[[architecture]]", "[[screen-detection]]", "[[local-database]]", "[[recognise-instagram-and-youtube-screens]]"]
+created: 2026-12-25
+updated: 2026-12-25
+---
+
+# First version
+
+What was built in the night of 2026-12-25, how it was proven and what is still a guess. Nothing was tried on the real Instagram or YouTube.
+
+## Where things are
+| Part | Place |
+|---|---|
+| Rules, detector, engine, trusted clock | `core/`, plain Kotlin, no Android |
+| Element names of the official apps | `core/src/main/kotlin/dev/focus/core/ElementNames.kt`, the only file to fix when recognition breaks |
+| Service, database, screens, capture, backup | `app/` |
+| Fake Instagram, YouTube and Chrome | `fakeapp/`, emulator only, never on a phone |
+| Firefox extension | `firefox/` |
+
+## Evidence
+| Proven by | What |
+|---|---|
+| Unit tests with a fake clock | Limits, 18:00 reserve, pause, weekly cut, day change, sleep, waking at 06:30 and 10:30, waits, 24 h requests, date and zone changes, reboot |
+| Image comparison | The seven Brasa screens against the approved images, each under 4% different pixels |
+| Simulated structures with Room and the blocking screen | Detector, rules, database and cover together |
+| Screen sizes | Today and Settings at 320, 360, 384 and 412 dp, with normal and large font: no broken numbers, nothing cut or overlapping |
+| Emulator, Android 17, size of the S25 Ultra (384 × 832 dp), fake apps | Install from a file, denied access and its release, update keeping the permission, blocking, wait, redirect to direct and search, next Reel, incoming call, stories pause, warning, sleep, browser sites, capture, date change, reboot |
+
+## Not confirmed
+- The visit timer over the real apps ([[show-visit-timer]]), added in 0.2.0.
+- Every element name of Instagram, YouTube, Chrome and Samsung Internet.
+- Skipping the feed or the YouTube home with a click or a link.
+- Pausing YouTube, picture-in-picture, split screen and DeX.
+- Samsung battery management over days.
+- The extension inside Firefox; only its rules were tested.
+
+## Decisions taken without the user
+| Subject | Choice |
+|---|---|
+| Entering Instagram or YouTube | "Entrar mesmo assim" leads to direct or to search, since the apps open on a blocked screen, or reopen on Reels or Shorts. There are 5 s to leave that screen |
+| Phones narrower than the approved images | Everything shrinks together to keep the proportions |
+| Attempt already in progress | Up to 60 s in another app is the same entry; the phone home always ends it; calls and alarms never do |
+| Blocked screens and the attempt count | Counted apart, per screen; they do not make the wait longer |
+| Limit reached | Uses the blocked layout, with "Agora é pausa.", "O resto é da noite." or "Acabou por hoje." |
+| One "time" | Stretches of use separated by less than the pause |
+| Four hours without use by day | Counts as waking, as written in [[sleep-window]] |
+| New time zone | Adopted after 24 h |
+| Unanswered request | Lapses 24 h after it could be confirmed |
+| Weekly cut | Counted from the first day of use; editing a rule does not move it |
+| Notices | A strip drawn by the service, because Android drops toasts from apps without the notification permission |
+| Capture mode | Since version 0.1.0, through `focus.captureMode` in `gradle.properties`, off until turned on in Ajustes. It stops blocking for 20 s per capture |
+| Extra pages | "Ajustes" link on Rules leads to permissions, history, backup and capture |
+
+## Known gaps
+- Recommendations under a long video and autoplay are not blocked.
+- Explorar is blocked whole, so profiles are reached from direct.
+- A Reel link opened from another app counts as Reels, not as sent by a friend.
+- While capture mode is on, 20 s without blocking can be had at will.
+
+## Tasks
+- [[recognise-instagram-and-youtube-screens]]
+- [[block-short-videos-and-feeds]]

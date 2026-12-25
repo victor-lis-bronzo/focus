@@ -1,3 +1,15 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+.idea/
+captures/
+*.iml
 # Personal notes stay on this machine
 raw/private/
 raw/*project-brief*.md

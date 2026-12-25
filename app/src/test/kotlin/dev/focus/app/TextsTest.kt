@@ -1,0 +1,24 @@
+package dev.focus.app
+
+import dev.focus.app.ui.Texts
+import dev.focus.core.AttemptCount
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class TextsTest {
+    @Test fun `one is singular`() {
+        assertEquals("1 desistência, 0 entradas", Texts.attempts(AttemptCount(1, 0)))
+        assertEquals("2 desistências, 1 entrada", Texts.attempts(AttemptCount(2, 1)))
+    }
+
+    @Test fun `the day begins without attempts`() {
+        assertEquals("tentativas hoje", Texts.gaveUpOf(0, 0))
+        assertEquals("desistência na única tentativa de hoje", Texts.gaveUpOf(1, 1))
+        assertEquals("desistências nas 3 tentativas de hoje", Texts.gaveUpOf(2, 3))
+    }
+
+    @Test fun `the timer reads like a clock`() {
+        assertEquals(listOf("0:00", "0:42", "12:05", "59:59", "1:02:03"), listOf(0L, 42, 725, 3599, 3723).map(Texts::timer))
+        assertEquals("hoje 48 min", Texts.today(48 * 60 + 59))
+    }
+}

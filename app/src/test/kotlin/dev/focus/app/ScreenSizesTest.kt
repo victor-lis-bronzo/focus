@@ -1,0 +1,112 @@
+package dev.focus.app
+
+import android.graphics.Bitmap
+import androidx.activity.ComponentActivity
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.text.TextLayoutResult
+import dev.focus.app.ui.BrasaTheme
+import dev.focus.app.ui.Presenters
+import dev.focus.app.ui.SettingsScreen
+import dev.focus.app.ui.SettingsUi
+import dev.focus.app.ui.TodayScreen
+import dev.focus.core.AttemptCount
+import dev.focus.core.BudgetStatus
+import dev.focus.core.DayStats
+import dev.focus.core.LimitReason
+import dev.focus.core.TodayStats
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.ParameterizedRobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+import java.time.LocalDate
+import java.time.ZoneId
+
+/** The approved images are 390 dp wide. Other phones, such as the S25 Ultra with 384 dp, must not break the layout. */
+@RunWith(ParameterizedRobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class ScreenSizesTest(private val size: String, private val fontScale: Float) {
+    init {
+        RuntimeEnvironment.setQualifiers(size)
+        RuntimeEnvironment.setFontScale(fontScale)
+    }
+
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+
+    private val zone = ZoneId.of("America/Sao_Paulo")
+    private val today = LocalDate.of(2026, 12, 25)
+
+    @Test fun firstDayOfToday() = check("today-first") { Today(0, 0, 0, 0) }
+
+    @Test fun longNumbersOnToday() {
+        check("today-long") { Today(128, 134, 5 * 3600L + 59 * 60, 90 * 60L) }
+    }
+
+    @Test fun settingsWithoutPermissions() = check("settings") {
+        SettingsScreen(SettingsUi(false, false, false, emptyList(), true), {}, {}, {}, {}, {}, {}, {})
+    }
+
+    @Composable private fun Today(left: Int, entered: Int, instagram: Long, youtube: Long) {
+        val week = (6L downTo 0L).map { DayStats(today.minusDays(it), instagram, youtube, AttemptCount(left, entered), AttemptCount(0, 0), 0) }
+        val opens = today.atTime(8, 0).atZone(zone).toInstant()
+        val stats = TodayStats(
+            week.last(), week,
+            BudgetStatus(youtube, 90 * 60, 30 * 60, 0, LimitReason.PAUSE, opens),
+            BudgetStatus(0, 10 * 60, 0, 0, LimitReason.PAUSE, opens),
+            opens,
+        )
+        TodayScreen(Presenters.today(stats, emptySet(), today.atTime(3, 1).atZone(zone).toInstant(), zone, "O Focus não está pronto. Toque para ver o que falta."), {})
+    }
+
+    private fun check(name: String, content: @Composable () -> Unit) {
+        compose.setContent { BrasaTheme(content) }
+        val out = File(System.getProperty("focus.repo")!!, "app/build/sizes").apply { mkdirs() }
+        File(out, "$name-$size-$fontScale.png").outputStream().use {
+            compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it)
+        }
+        val texts = compose.onAllNodes(SemanticsMatcher("has text layout") { it.config.contains(SemanticsActions.GetTextLayoutResult) }, useUnmergedTree = true)
+            .fetchSemanticsNodes().map { node ->
+                val result = mutableListOf<TextLayoutResult>()
+                node.config.getOrNull(SemanticsActions.GetTextLayoutResult)!!.action!!(result)
+                Drawn(result.first().layoutInput.text.text, result.first(), node.boundsInRoot)
+            }.filter { it.box.width > 0 && it.box.height > 0 } // What is scrolled away has no box.
+        assertTrue(texts.size > 5)
+        texts.filter { Regex("""\d+( min)?|\d+h\d*""").matches(it.text) }.forEach { assertEquals("lines of '${it.text}'", 1, it.layout.lineCount) }
+        // Measured on the letters: didOverflowWidth is also true for whole texts with negative letter spacing.
+        val screen = compose.onRoot().fetchSemanticsNode().size.width
+        texts.forEach { drawn ->
+            val end = drawn.box.left + (0 until drawn.layout.lineCount).maxOf { drawn.layout.getLineRight(it) - drawn.layout.getLineLeft(it) }
+            assertTrue("'${drawn.text}' ends at $end of $screen", drawn.box.left >= 0 && end <= screen)
+        }
+        // Large letters have empty room above and below, so a small overlap of the boxes is normal.
+        val room = 8 * compose.activity.resources.displayMetrics.density
+        texts.forEachIndexed { index, a ->
+            texts.drop(index + 1).forEach { b ->
+                val shared = a.box.intersect(b.box)
+                assertTrue("'${a.text}' over '${b.text}'", shared.width <= 1 || shared.height <= room)
+            }
+        }
+    }
+
+    private class Drawn(val text: String, val layout: TextLayoutResult, val box: Rect)
+
+    companion object {
+        @JvmStatic
+        @ParameterizedRobolectricTestRunner.Parameters(name = "{0}, font {1}")
+        fun sizes() = listOf("w320dp-h640dp-xhdpi", "w360dp-h780dp-xxhdpi", "w384dp-h832dp-450dpi", "w412dp-h915dp-xhdpi").flatMap { size ->
+            listOf(1f, 1.3f).map { arrayOf<Any>(size, it) }
+        }
+    }
+}

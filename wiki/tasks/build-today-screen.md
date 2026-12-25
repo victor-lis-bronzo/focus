@@ -1,7 +1,7 @@
 ---
 title: "Build the Today screen"
 type: task
-status: planned
+status: in_progress
 tags: [ui]
 vertical: ui
 priority: medium
@@ -24,12 +24,15 @@ See [[focus-screens]].
 ![today](../../raw/assets/2026-12-25-brasa-theme/screens/today.png)
 
 ## Acceptance Criteria
-- [ ] Shows, in order: total time and difference from the baseline, YouTube card, stories left and attempts given up, attempts per day
-- [ ] YouTube card shows tokens, next block and reserved time
-- [ ] Chart separates given up from entered for seven days
+- [x] Shows, in order: total time and difference from the baseline, YouTube card, stories left and attempts given up, attempts per day
+- [x] YouTube card shows tokens, next block and reserved time
+- [x] Chart separates given up from entered for seven days
 
 ## Edge Cases and Errors (TDD Targets)
-- [ ] First day with no data
-- [ ] More time than the baseline is worded correctly
-- [ ] A day with no attempts
-- [ ] Small screens scroll
+- [x] First day with no data
+- [x] More time than the baseline is worded correctly
+- [x] A day with no attempts
+- [x] Small screens scroll
+
+## Progress
+2026-12-25: Compared by `ScreensTest`. Details in [[first-version]].

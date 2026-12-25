@@ -1,7 +1,7 @@
 ---
 title: "Build the settings and usage charts"
 type: task
-status: planned
+status: in_progress
 tags: [ui]
 vertical: ui
 priority: medium
@@ -21,12 +21,15 @@ One place to see use and attempts over time and to configure the rules.
 See [[time-budget]], [[blocking-rules]].
 
 ## Acceptance Criteria
-- [ ] Shows time and attempts per app for today, week and month
-- [ ] Compares with the reference time without Focus
-- [ ] Shows remaining time, next block and reserve
-- [ ] Blocked apps, limits and hours can be configured, respecting the change delay
-- [ ] Attempts abandoned and entered are shown separately
+- [x] Shows time and attempts per app for today, week and month
+- [x] Compares with the reference time without Focus
+- [x] Shows remaining time, next block and reserve
+- [x] Blocked apps, limits and hours can be configured, respecting the change delay
+- [x] Attempts abandoned and entered are shown separately
 
 ## Edge Cases and Errors (TDD Targets)
-- [ ] No data yet
-- [ ] Days with the service off are marked as incomplete
+- [x] No data yet
+- [x] Days with the service off are marked as incomplete
+
+## Progress
+2026-12-25: Built and compiled; the calculations are tested. The history page has no approved image and was not compared with one. Details in [[first-version]].

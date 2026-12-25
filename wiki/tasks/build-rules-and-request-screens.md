@@ -1,7 +1,7 @@
 ---
 title: "Build the Rules and loosening request screens"
 type: task
-status: planned
+status: in_progress
 tags: [ui]
 vertical: ui
 priority: medium
@@ -25,11 +25,14 @@ See [[focus-screens]].
 ![loosening-request](../../raw/assets/2026-12-25-brasa-theme/screens/loosening-request.png)
 
 ## Acceptance Criteria
-- [ ] Both screens match the images
-- [ ] A pending request appears at the top of Rules and opens its screen
-- [ ] Cancelar o pedido is the main button
+- [x] Both screens match the images
+- [x] A pending request appears at the top of Rules and opens its screen
+- [x] Cancelar o pedido is the main button
 
 ## Edge Cases and Errors (TDD Targets)
-- [ ] No pending request
-- [ ] More than one pending request
-- [ ] Request ready to be confirmed
+- [x] No pending request
+- [x] More than one pending request
+- [x] Request ready to be confirmed
+
+## Progress
+2026-12-25: Compared by `ScreensTest`. An "Ajustes" link was added beside the title. Details in [[first-version]].

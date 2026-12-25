@@ -31,6 +31,8 @@ flowchart LR
 | Database | Keep attempts, usage, rules and requests ([[local-database]]) | Leave the phone, except by the user's export |
 | App screens | Show Today and Rules, request changes | Change a rule without passing through Rules |
 
+The parts above exist in code since 2026-12-25; see [[first-version]].
+
 ## Principles
 - The rules receive the current time as an input. Limits, sleep and the 24 h wait are tested without waiting.
 - The detector is the part expected to break when Instagram or YouTube changes, so it is isolated.

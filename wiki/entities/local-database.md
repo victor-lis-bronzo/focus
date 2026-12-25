@@ -11,44 +11,45 @@ updated: 2026-12-25
 
 # Local database
 
-Room database on the phone. Planned model; adjusted when the first version is built.
+Room database on the phone. Built in `app/src/main/kotlin/dev/focus/app/data/`; the schema of each version is kept in `app/schemas/`.
 
 ```mermaid
 erDiagram
     ATTEMPT {
         long id
         instant at
-        string target
+        string screen
         string outcome
         int waitedSeconds
     }
     USAGE_BLOCK {
         long id
-        string budget
+        string kind
         instant startedAt
         int seconds
     }
     RULE ||--o{ CHANGE_REQUEST : "is changed by"
     RULE {
         string key
-        string value
+        int value
     }
     CHANGE_REQUEST {
         long id
         string ruleKey
-        string newValue
+        int oldValue
+        int newValue
         instant requestedAt
-        instant confirmableAt
         string status
     }
 ```
 
 | Record | Notes |
 |---|---|
-| Attempt | `outcome` is left, entered or blocked. Feeds the counter and the weekly chart |
-| Usage block | `budget` is YouTube, or stories and sent Reels. Daily totals are calculated, not stored twice |
+| Attempt | `outcome` is pending, left, entered or blocked. Feeds the counter and the weekly chart |
+| Usage block | `kind` is YouTube video, stories and sent Reels, or time in each app. Daily totals are calculated, not stored twice |
 | Rule | Current limits, hours and blocked targets |
-| Change request | Only loosening creates one. Status is waiting, confirmed, cancelled or expired |
+| Change request | Only loosening creates one. Status is waiting, confirmed, cancelled or expired. The time to confirm is calculated |
+| Other tables | Incomplete days, unknown screens by app version, and single values such as the trusted clock and the last waking |
 
 ## Rules of the data
 - Time is also measured with the phone's internal running clock, so changing the date gives no extra time.

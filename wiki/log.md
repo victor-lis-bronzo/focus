@@ -89,3 +89,17 @@ type: log
 - Source: raw/2026-12-25-grill-updates-and-setup.md
 - Created: [[architecture]], [[screen-detection]], [[local-database]], [[development-setup]]
 - Updated: [[overview]], README.md
+
+## [2026-12-25] implement | First version of the app
+- Created: [[first-version]]
+- Updated: [[architecture]], [[screen-detection]], [[local-database]], [[development-setup]], [[overview]], README.md and every task page except [[lock-focus-as-device-owner]]
+- Not validated on the real Instagram and YouTube
+
+## [2026-12-25] fix | Layout on the phone, denied access and cover loop
+- Updated: [[first-version]], [[development-setup]]
+- Reported on an S25 Ultra, version 0.1.0; fixed in 0.1.1
+
+## [2026-12-25] ticket:new | Show how long the current visit has lasted
+- Created: [[show-visit-timer]] (issue #18, vertical: ui)
+- Updated: [[focus-screens]], [[first-version]]
+- Requested by the user after trying 0.1.1; built in 0.2.0

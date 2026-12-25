@@ -1,7 +1,7 @@
 ---
 title: "Delay loosening a rule by 24 hours"
 type: task
-status: planned
+status: in_progress
 tags: [lock]
 vertical: lock
 priority: high
@@ -21,12 +21,15 @@ Rules may be loosened, but not on impulse.
 See [[change-delay]].
 
 ## Acceptance Criteria
-- [ ] Tightening applies at once
-- [ ] Loosening is scheduled 24 h ahead and needs a second confirmation
-- [ ] A pending change is visible and can be cancelled at any time
-- [ ] An unconfirmed change does not apply
+- [x] Tightening applies at once
+- [x] Loosening is scheduled 24 h ahead and needs a second confirmation
+- [x] A pending change is visible and can be cancelled at any time
+- [x] An unconfirmed change does not apply
 
 ## Edge Cases and Errors (TDD Targets)
-- [ ] Clock changes do not shorten the wait
-- [ ] Changing a pending request restarts the wait
-- [ ] Reboot keeps pending requests
+- [x] Clock changes do not shorten the wait
+- [x] Changing a pending request restarts the wait
+- [x] Reboot keeps pending requests
+
+## Progress
+2026-12-25: Covered by tests, including a date change followed by a reboot. Details in [[first-version]].

@@ -1,7 +1,7 @@
 ---
 title: "Block the same sites in the phone browsers"
 type: task
-status: planned
+status: in_progress
 tags: [blocking]
 vertical: blocking
 priority: medium
@@ -22,11 +22,14 @@ See [[blocking-rules]].
 
 ## Acceptance Criteria
 - [ ] Instagram, YouTube, TikTok and Threads sites are blocked in both browsers
-- [ ] Other sites are unaffected
+- [x] Other sites are unaffected
 - [ ] An attempt counts on the attempt screen
 
 ## Edge Cases and Errors (TDD Targets)
 - [ ] Private tabs
-- [ ] Mobile and short addresses such as m.youtube.com and youtu.be
+- [x] Mobile and short addresses such as m.youtube.com and youtu.be
 - [ ] Links opened inside other apps
-- [ ] No browsing history is stored
+- [x] No browsing history is stored
+
+## Progress
+2026-12-25: Works with a fake browser on the emulator. The name of the address bar in Chrome and Samsung Internet is a guess, and private tabs and custom tabs were not tried. Details in [[first-version]].

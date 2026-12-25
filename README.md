@@ -4,11 +4,19 @@ App para Android que bloqueia Reels, Shorts e feeds, limita vídeos longos e atr
 
 ![Telas do Focus](raw/assets/2026-12-25-brasa-theme/overview.png)
 
-**Situação:** documentação e design prontos; o app ainda não começou a ser construído.
+**Situação:** a primeira versão compila, passa nos testes e funciona no emulador com apps falsos. Ainda não foi validada no Instagram e no YouTube reais ([detalhes](wiki/concepts/first-version.md)).
 
 ## Como funciona
 
 Um serviço de acessibilidade reconhece a tela aberta, as regras decidem se ela é liberada, e o Focus cobre o app quando não é. Tudo roda no celular, sem conta e sem internet.
+
+## Compilar
+
+```bash
+JAVA_HOME=~/.local/opt/jdk-21 ./gradlew assembleRelease testDebugUnitTest
+```
+
+`core/` tem as regras em Kotlin puro, `app/` o app, `firefox/` a extensão do notebook e `fakeapp/` os apps falsos, só para o emulador.
 
 ## Por onde começar
 

@@ -1,7 +1,7 @@
 ---
 title: "Enforce daily, per-time and reserved limits"
 type: task
-status: planned
+status: in_progress
 tags: [limits]
 vertical: limits
 priority: high
@@ -21,14 +21,17 @@ Limits that cannot be spent in one go.
 See [[time-budget]], [[2026-12-25-cold-cut-and-taper]].
 
 ## Acceptance Criteria
-- [ ] YouTube: 90 min per day, 20 min per time, then a 60 min pause
-- [ ] One third of the YouTube day stays reserved until 18:00
-- [ ] YouTube daily limit falls 15 min per week down to 30
-- [ ] Stories and sent Reels share 10 min per day, 5 min per time
+- [x] YouTube: 90 min per day, 20 min per time, then a 60 min pause
+- [x] One third of the YouTube day stays reserved until 18:00
+- [x] YouTube daily limit falls 15 min per week down to 30
+- [x] Stories and sent Reels share 10 min per day, 5 min per time
 - [ ] A warning appears 2 min before a block ends, then the video pauses
-- [ ] Direct does not spend any budget
+- [x] Direct does not spend any budget
 
 ## Edge Cases and Errors (TDD Targets)
-- [ ] Clock or time zone changes do not grant time
-- [ ] Unused time does not carry over
-- [ ] Reboot keeps the usage of the day
+- [x] Clock or time zone changes do not grant time
+- [x] Unused time does not carry over
+- [x] Reboot keeps the usage of the day
+
+## Progress
+2026-12-25: The rules are covered by tests with a fake clock. The warning and the stop were seen on the emulator; pausing a real video was not. Details in [[first-version]].

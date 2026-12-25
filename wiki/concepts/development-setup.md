@@ -44,16 +44,23 @@ A throwaway app with Compose, Room and one unit test was built with this set on 
 3. In the project, create `local.properties` with `sdk.dir` pointing to the SDK. It stays out of git.
 
 ## Build and install
-Valid once [[create-android-app-base]] exists:
-
 ```bash
-JAVA_HOME=~/.local/opt/jdk-21 ./gradlew installDebug
+JAVA_HOME=~/.local/opt/jdk-21 ./gradlew assembleRelease testDebugUnitTest
 ```
+
+The signed file is `app/build/outputs/apk/release/app-release.apk`. Install it with `adb -s <phone> install -r`. The debug build has another key and cannot replace it.
 
 Installing over the previous version keeps the data, as long as the signing key is the same.
 
+## Emulator
+- To match an S25 Ultra: `wm size 1080x2340` and `wm density 450`.
+- `pm install --package-source 4` installs like a file opened on the phone, so accessibility starts restricted. The way out is App info, three dots, Allow restricted settings; it appears only after the denied notice.
+- Image `system-images;android-37.2;default;x86_64`. On this computer it needs `-gpu software`; the other renderer crashed.
+- `fakeapp/` stands in for the official apps. Always choose the emulator with `adb -s`; never install it on a phone.
+- `uiautomator dump` turns accessibility services off while it runs, so it cannot be used to check Focus. Use screenshots.
+
 ## Signing key
-- Created outside the repository, never committed, with a copy kept by the user.
+- Created outside the repository, in `~/.config/focus/signing/`, never committed, with a copy kept by the user.
 - Losing it means uninstalling Focus to install a new build. Under the lock, that would need the 72 h exit.
 - The application id is also permanent; it is chosen in [[create-android-app-base]].
 

@@ -1,7 +1,7 @@
 ---
 title: "Export and restore a backup of Focus data"
 type: task
-status: planned
+status: in_progress
 tags: [core]
 vertical: core
 priority: low
@@ -22,12 +22,15 @@ See [[change-delay]].
 
 ## Acceptance Criteria
 - [ ] A button exports usage, attempts, rules and pending requests to one file, in a place the user picks
-- [ ] The file can be restored on a new installation or another phone
-- [ ] The file records its format version
-- [ ] Export and restore work without internet
+- [x] The file can be restored on a new installation or another phone
+- [x] The file records its format version
+- [x] Export and restore work without internet
 
 ## Edge Cases and Errors (TDD Targets)
-- [ ] Restoring never loosens current rules, clears time spent today or skips a 24 h wait
-- [ ] Damaged file or one from a newer version is refused without changing data
-- [ ] The code that turns Focus off is not in the file
-- [ ] The user is told that the file contains personal usage data
+- [x] Restoring never loosens current rules, clears time spent today or skips a 24 h wait
+- [x] Damaged file or one from a newer version is refused without changing data
+- [x] The code that turns Focus off is not in the file
+- [x] The user is told that the file contains personal usage data
+
+## Progress
+2026-12-25: File and restore rules are tested. The system file picker was not exercised. Details in [[first-version]].

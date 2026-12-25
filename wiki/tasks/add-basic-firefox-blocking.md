@@ -1,7 +1,7 @@
 ---
 title: "Add basic blocking to Firefox on the notebook"
 type: task
-status: planned
+status: in_progress
 tags: [desktop]
 vertical: desktop
 priority: medium
@@ -24,8 +24,11 @@ See [[blocking-rules]], [[sleep-window]].
 - [ ] Shorts, Reels, the Instagram feed and the YouTube home are blocked in Firefox
 - [ ] Instagram and YouTube are blocked from 23:00 to 08:00
 - [ ] Direct and YouTube search work outside those hours
-- [ ] Setup and removal are documented
+- [x] Setup and removal are documented
 
 ## Edge Cases and Errors (TDD Targets)
 - [ ] In-page navigation without a reload
 - [ ] Private windows
+
+## Progress
+2026-12-25: The rules pass in Node. The extension was not loaded in Firefox. A permanent install needs signing by Mozilla with an account of the user. Details in [[first-version]].
