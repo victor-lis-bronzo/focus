@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ground">#100E0E</color>
+    <color name="ink">#F6F1EF</color>
     <color name="accent">#E2402F</color>
     <style name="Theme.Focus" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/ground</item>
