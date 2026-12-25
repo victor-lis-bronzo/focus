@@ -6,7 +6,7 @@ updated: 2026-12-25
 
 # Index
 
-> Last updated: 2026-12-25 · 36 pages · 7 sources
+> Last updated: 2026-12-25 · 37 pages · 8 sources
 
 ## Overview
 - [[overview]] — What Focus is and its initial goals.
@@ -59,6 +59,7 @@ updated: 2026-12-25
 - [[src-initial-research]] — Behavioural evidence, existing apps, Android and Linux options.
 - [[src-cold-turkey-and-lock]] — Abrupt or gradual reduction; Android lock restrictions.
 - [[src-brasa-theme]] — Approved screens as images and code.
+- [[src-bored-eye]] — The logo, and the attempt and sleep screens with it.
 
 ## Gaps
 - Who holds the code that turns Focus off.

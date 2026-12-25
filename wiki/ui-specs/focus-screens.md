@@ -3,7 +3,7 @@ title: "Focus screens and Brasa theme"
 type: ui-spec
 status: active
 tags: [ui, theme]
-sources: [raw/2026-12-25-first-version-rules.md, raw/2026-12-25-brasa-theme.md]
+sources: [raw/2026-12-25-first-version-rules.md, raw/2026-12-25-brasa-theme.md, raw/2026-12-25-bored-eye.md]
 related: ["[[blocking-rules]]", "[[time-budget]]", "[[sleep-window]]", "[[change-delay]]", "[[show-attempt-screen]]", "[[build-settings-and-charts]]"]
 created: 2026-12-25
 updated: 2026-12-25
@@ -15,7 +15,7 @@ Approved by the user on 2026-12-25. Visual reference: [Telas do Focus](https://c
 
 ![All screens](../../raw/assets/2026-12-25-brasa-theme/overview.png)
 
-Images, HTML and source: [[src-brasa-theme]].
+Images, HTML and source: [[src-brasa-theme]]. The attempt and sleep screens follow the later design in [[src-bored-eye]].
 
 Images of the built app, with sample data, are in `docs/imagens/`. They come from the emulator at 384 × 832 dp, without the status bar.
 
@@ -41,10 +41,10 @@ Type: Archivo, weight 900 and slightly condensed for large numbers.
 | Today | Total time and difference from the baseline; YouTube card; stories left; attempts given up; attempts per day | [[time-budget]] |
 | Rules | Pending request; always blocked; limits; sleep | [[blocking-rules]], [[change-delay]] |
 | Loosening request | Time when it can be confirmed; Cancel is the main button | [[change-delay]] |
-| Attempt, waiting | "15ª vez hoje", time spent, seconds left; the surface level falls with the wait; no way to close | [[show-attempt-screen]] |
-| Attempt, after | Large "Sair", small "Entrar mesmo assim" | [[show-attempt-screen]] |
+| Attempt, waiting | Open eye, "15ª vez hoje", time spent, seconds left; the surface level falls with the wait; no way to close | [[show-attempt-screen]] |
+| Attempt, after | Same top; large "Sair", small "Entrar mesmo assim" | [[show-attempt-screen]] |
 | Blocked | "Aqui não tem entrada.", only "Sair" | [[blocking-rules]] |
-| Sleep | "Só depois das 8h", what keeps working, only "Sair" | [[sleep-window]] |
+| Sleep | Closed eye, "Só depois das 8h", "Nem o logo está acordado.", what keeps working, only "Sair" | [[sleep-window]] |
 | Visit timer | Small strip above Instagram and YouTube after entering: time of this visit, then today | [[show-visit-timer]]. Not in the approved images |
 
 ## Icon
@@ -52,7 +52,8 @@ The bored eye, chosen by the user on 2026-12-25 from their own design: a heavy r
 - Ground background, ink eye, accent lid. The drawing is 75% of the original, to fit the 66 dp circle that no launcher cuts.
 - The one-colour version has a gap below the lid, and the pupil is a hole.
 - In the README cover, the eye is the "o" of "Focus".
-- The same design also proposes the eye on the attempt screen and closed on the sleep screen. Not built.
+- On the attempt screen it is open, and on the sleep screen closed. The design has no waiting screen: the wait keeps the level and countdown approved before. The sleep screen also keeps the note on what still works and on waking later, which the design leaves out.
+- The design also has a "noticed" state, with the pupil to the side. Not used.
 
 ## YouTube tokens
 One square per 10 minutes. Filled red is spent, grey is free, outlined is reserved until 18:00. The count follows the daily limit, from 9 down to 3.

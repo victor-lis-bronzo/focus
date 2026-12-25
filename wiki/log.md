@@ -115,3 +115,8 @@ type: log
 
 ## [2026-12-25] docs | The eye in the README cover
 - Updated: [[focus-screens]], docs/imagens/capa.png
+
+## [2026-12-25] raw-source:add | Bored eye export
+- Created: [[src-bored-eye]]
+- Updated: [[focus-screens]]
+- The attempt and sleep screens now show the eye
