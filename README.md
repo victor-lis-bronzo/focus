@@ -15,7 +15,7 @@ App para Android que bloqueia Reels e Shorts, limita vídeos longos e cria uma e
 
 | Espera | Escolha | Bloqueio | Sono |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/imagens/espera.png" width="200" alt="Sexta vez hoje, com 19 segundos de espera"> | <img src="docs/imagens/depois-da-espera.png" width="200" alt="Depois da espera: Sair ou Entrar mesmo assim"> | <img src="docs/imagens/bloqueado.png" width="200" alt="Reels bloqueado: aqui não tem entrada"> | <img src="docs/imagens/sono.png" width="200" alt="Horário de sono: só depois das 8h"> |
+| <img src="docs/imagens/espera.png" width="200" alt="Olho entediado: sexta vez hoje, com 20 segundos de espera"> | <img src="docs/imagens/depois-da-espera.png" width="200" alt="Depois da espera: Sair ou Entrar mesmo assim"> | <img src="docs/imagens/bloqueado.png" width="200" alt="Reels bloqueado: aqui não tem entrada"> | <img src="docs/imagens/sono.png" width="200" alt="Horário de sono: olho fechado, só depois das 8h"> |
 | Cresce a cada tentativa, até 60 s | Sair é o botão grande | Não há como entrar | Das 23h às 8h |
 
 | Hoje | Regras | Pedido | Histórico |

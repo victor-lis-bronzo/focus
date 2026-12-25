@@ -42,14 +42,18 @@ import androidx.compose.ui.unit.sp
 
 private val sides = 28.dp
 
+private enum class Eye { OPEN, CLOSED }
+
 /**
  * Frame of the full-screen interruptions: a line at the top, the message in the middle, the way out fixed at the
- * bottom. When the window is small or the font is large, only the message scrolls.
+ * bottom. When the window is small or the font is large, only the message scrolls. With the [eye], the message
+ * stays right below the line at the top.
  */
 @Composable
 private fun Interruption(
     heading: String,
     level: Float = 0f,
+    eye: Eye? = null,
     bottom: @Composable ColumnScope.() -> Unit,
     message: @Composable ColumnScope.(scale: Float) -> Unit,
 ) = CompositionLocalProvider(LocalInk provides Brasa.white) {
@@ -60,7 +64,7 @@ private fun Interruption(
         }
         val insets = WindowInsets.safeDrawing.asPaddingValues()
         val top = maxOf(64.dp * scale, insets.calculateTopPadding() + 16.dp)
-        val end = maxOf(36.dp * scale, insets.calculateBottomPadding() + 12.dp)
+        val end = maxOf((if (eye == null) 36.dp else 40.dp) * scale, insets.calculateBottomPadding() + 12.dp)
         Column(
             Modifier.align(Alignment.TopCenter).widthIn(max = 560.dp).fillMaxSize()
                 .padding(start = sides, end = sides, top = top, bottom = end),
@@ -68,11 +72,14 @@ private fun Interruption(
             BoxWithConstraints(Modifier.weight(1f)) {
                 Column(
                     Modifier.verticalScroll(rememberScrollState()).fillMaxWidth().heightIn(min = maxHeight),
-                    verticalArrangement = Arrangement.SpaceBetween,
+                    verticalArrangement = if (eye == null) Arrangement.SpaceBetween else Arrangement.Top,
                 ) {
-                    Label(heading, Type.heading)
+                    Label(heading, if (eye == null) Type.heading else archivo(20.sp, 600, 1.09f))
+                    if (eye != null) {
+                        BoredEye(200.dp * scale, Modifier.padding(top = 56.dp * scale, bottom = 44.dp * scale), eye == Eye.OPEN)
+                    }
                     Column(content = { message(scale) })
-                    Box(Modifier)
+                    if (eye == null) Box(Modifier)
                 }
             }
             bottom()
@@ -99,6 +106,7 @@ fun AttemptScreen(
     Interruption(
         heading = "Você está tentando abrir $appName",
         level = level,
+        eye = Eye.OPEN,
         bottom = {
             Column(
                 Modifier.heightIn(min = if (secondsLeft > 0) 156.dp else 0.dp).fillMaxWidth(),
@@ -130,13 +138,10 @@ fun AttemptScreen(
         },
     ) { scale ->
         Column(Modifier.clearAndSetSemantics { contentDescription = "${number}ª vez hoje"; heading() }) {
-            GiantText(
-                "${number}ª", 248.dp * scale, 0.84f, 85, (-14).dp * scale, Brasa.accent,
-                Modifier.offset(x = (-8).dp), overhang = sides,
-            )
-            Label("vez hoje", archivo((52.dp * scale).fixedSp(), 800, 1f, spacing = (-1).sp), Modifier.padding(top = 4.dp).lineOf(52.dp * scale))
+            GiantText("${number}ª", 104.dp * scale, 0.95f, 88, (-2).dp * scale, Brasa.accent)
+            GiantText("vez hoje", 52.dp * scale, 0.95f, 88, (-1).dp * scale, LocalInk.current)
         }
-        Label(detail, Type.body, Modifier.padding(top = 28.dp * scale))
+        Label(detail, Type.body, Modifier.padding(top = 24.dp * scale, bottom = 16.dp * scale))
     }
 }
 
@@ -153,20 +158,19 @@ fun BlockedScreen(heading: String, title: String, detail: String, onLeave: () ->
 @Composable
 fun SleepScreen(heading: String, opensAt: String, onLeave: () -> Unit) = Interruption(
     heading = heading,
+    eye = Eye.CLOSED,
     bottom = { MainButton("Sair", onLeave) },
 ) { scale ->
     Column(Modifier.clearAndSetSemantics { contentDescription = "Só depois das $opensAt"; heading() }) {
-        Label("Só depois das", archivo((46.dp * scale).fixedSp(), 800, 1f, spacing = (-1).sp), Modifier.lineOf(46.dp * scale))
-        GiantText(opensAt, 220.dp * scale, 0.95f, 85, (-10).dp * scale, Brasa.accent, Modifier.offset(x = (-6).dp))
+        GiantText("Só depois", 72.dp * scale, 0.95f, 88, (-1.44).dp * scale, LocalInk.current)
+        GiantText("das $opensAt", 72.dp * scale, 0.95f, 88, (-1.44).dp * scale, LocalInk.current)
     }
-    Label(
-        "Se você acordar mais tarde, conta uma hora a partir do primeiro desbloqueio.",
-        Type.body, Modifier.padding(top = 20.dp * scale),
-    )
+    Label("Nem o logo está acordado.", Type.body, Modifier.padding(top = 24.dp * scale))
     Divided(20.dp * scale) {
         Label(
-            "Continuam funcionando: alarme, ligações, WhatsApp, mapas, música e banco.",
-            archivo(16.sp, 400, 1.5f), color = Brasa.muted,
+            "Continuam funcionando: alarme, ligações, WhatsApp, mapas, música e banco. " +
+                "Se você acordar mais tarde, conta uma hora a partir do primeiro desbloqueio.",
+            archivo(16.sp, 400, 1.5f), Modifier.padding(bottom = 16.dp * scale), color = Brasa.muted,
         )
     }
 }

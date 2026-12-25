@@ -12,10 +12,12 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.text.TextLayoutResult
+import dev.focus.app.ui.AttemptScreen
 import dev.focus.app.ui.BrasaTheme
 import dev.focus.app.ui.Presenters
 import dev.focus.app.ui.SettingsScreen
 import dev.focus.app.ui.SettingsUi
+import dev.focus.app.ui.SleepScreen
 import dev.focus.app.ui.TodayScreen
 import dev.focus.core.AttemptCount
 import dev.focus.core.BudgetStatus
@@ -58,6 +60,16 @@ class ScreenSizesTest(private val size: String, private val fontScale: Float) {
         SettingsScreen(SettingsUi(false, false, false, emptyList(), true), {}, {}, {}, {}, {}, {}, {})
     }
 
+    @Test fun attemptWaitingWithEye() = check("attempt-waiting", atLeast = 3, roomDp = 12) {
+        AttemptScreen("o Instagram", 128, "Já foram 134 minutos nele. Em 119 das outras vezes, você desistiu aqui.", 60, 60, {}, {})
+    }
+
+    @Test fun attemptAfterWithEye() = check("attempt-after", atLeast = 5, roomDp = 12) {
+        AttemptScreen("o Instagram", 128, "Já foram 134 minutos nele. Em 119 das outras vezes, você desistiu aqui.", 0, 60, {}, {})
+    }
+
+    @Test fun sleepWithEye() = check("sleep", atLeast = 5, roomDp = 12) { SleepScreen("Agora são 23h42", "10h45") {} }
+
     @Composable private fun Today(left: Int, entered: Int, instagram: Long, youtube: Long) {
         val week = (6L downTo 0L).map { DayStats(today.minusDays(it), instagram, youtube, AttemptCount(left, entered), AttemptCount(0, 0), 0) }
         val opens = today.atTime(8, 0).atZone(zone).toInstant()
@@ -70,7 +82,8 @@ class ScreenSizesTest(private val size: String, private val fontScale: Float) {
         TodayScreen(Presenters.today(stats, emptySet(), today.atTime(3, 1).atZone(zone).toInstant(), zone, "O Focus não está pronto. Toque para ver o que falta."), {})
     }
 
-    private fun check(name: String, content: @Composable () -> Unit) {
+    /** The lines of the eye screens are closer than the natural height of their letters, so their boxes need more [roomDp]. */
+    private fun check(name: String, atLeast: Int = 6, roomDp: Int = 8, content: @Composable () -> Unit) {
         compose.setContent { BrasaTheme(content) }
         val out = File(System.getProperty("focus.repo")!!, "app/build/sizes").apply { mkdirs() }
         File(out, "$name-$size-$fontScale.png").outputStream().use {
@@ -82,7 +95,7 @@ class ScreenSizesTest(private val size: String, private val fontScale: Float) {
                 node.config.getOrNull(SemanticsActions.GetTextLayoutResult)!!.action!!(result)
                 Drawn(result.first().layoutInput.text.text, result.first(), node.boundsInRoot)
             }.filter { it.box.width > 0 && it.box.height > 0 } // What is scrolled away has no box.
-        assertTrue(texts.size > 5)
+        assertTrue("${texts.size} texts", texts.size >= atLeast)
         texts.filter { Regex("""\d+( min)?|\d+h\d*""").matches(it.text) }.forEach { assertEquals("lines of '${it.text}'", 1, it.layout.lineCount) }
         // Measured on the letters: didOverflowWidth is also true for whole texts with negative letter spacing.
         val screen = compose.onRoot().fetchSemanticsNode().size.width
@@ -91,7 +104,7 @@ class ScreenSizesTest(private val size: String, private val fontScale: Float) {
             assertTrue("'${drawn.text}' ends at $end of $screen", drawn.box.left >= 0 && end <= screen)
         }
         // Large letters have empty room above and below, so a small overlap of the boxes is normal.
-        val room = 8 * compose.activity.resources.displayMetrics.density
+        val room = roomDp * compose.activity.resources.displayMetrics.density
         texts.forEachIndexed { index, a ->
             texts.drop(index + 1).forEach { b ->
                 val shared = a.box.intersect(b.box)
