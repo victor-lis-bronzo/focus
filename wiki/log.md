@@ -108,3 +108,7 @@ type: log
 - Created outside the wiki: docs/instalacao.md, docs/privacidade.md, docs/imagens/
 - Updated: [[overview]], [[focus-screens]], [[development-setup]], README.md
 - Matches version 0.2.0
+
+## [2026-12-25] ui | Bored eye as the app icon
+- Updated: [[focus-screens]]
+- Checked by `IconTest`; not yet seen on a real launcher
