@@ -51,6 +51,7 @@ Type: Archivo, weight 900 and slightly condensed for large numbers.
 The bored eye, chosen by the user on 2026-12-25 from their own design: a heavy red lid over half an eye. "Ele viu você pegar o celular. E não ficou impressionado." It replaces the three bars.
 - Ground background, ink eye, accent lid. The drawing is 75% of the original, to fit the 66 dp circle that no launcher cuts.
 - The one-colour version has a gap below the lid, and the pupil is a hole.
+- In the README cover, the eye is the "o" of "Focus".
 - The same design also proposes the eye on the attempt screen and closed on the sleep screen. Not built.
 
 ## YouTube tokens
