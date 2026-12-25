@@ -1,0 +1,34 @@
+---
+title: "Block Reels, Shorts, feeds, TikTok and Threads"
+type: task
+status: planned
+tags: [blocking]
+vertical: blocking
+priority: high
+depends_on: ["[[create-android-app-base]]"]
+github_issue: 3
+implements: []
+sources: [raw/2026-12-25-first-version-rules.md]
+related: ["[[blocking-rules]]"]
+created: 2026-12-25
+updated: 2026-12-25
+---
+
+# Block Reels, Shorts, feeds, TikTok and Threads
+
+## Context and Goal
+Apply the always-blocked column of the blocking rules inside the official apps.
+See [[blocking-rules]].
+
+## Acceptance Criteria
+- [ ] Reels tab, Instagram feed and Explore cannot be used
+- [ ] Shorts, YouTube home and recommendations cannot be used; search works
+- [ ] A Reel sent by a friend opens, and moving to the next is stopped
+- [ ] YouTube does not keep playing in the background
+- [ ] TikTok and Threads cannot be opened
+- [ ] Direct and profiles keep working
+
+## Edge Cases and Errors (TDD Targets)
+- [ ] Unknown screen after an app update is reported to the user, not silently ignored
+- [ ] Picture-in-picture and split screen
+- [ ] DeX

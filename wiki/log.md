@@ -1,0 +1,79 @@
+---
+title: Log
+type: log
+---
+
+# Log
+
+> Append-only. Format: `## [YYYY-MM-DD] <operation> | <title>`
+
+## [2026-12-25] setup | Greenfield initialization (setup-green-space)
+- Created: [[overview]], wiki/index.md, wiki/log.md, schema/schema.md, CLAUDE.md
+
+## [2026-12-25] raw-source:add | Problem statement and initial research
+- Files: raw/2026-12-25-problem-statement.md, raw/2026-12-25-initial-research.md
+- Pages created: [[src-problem-statement]], [[src-initial-research]], [[intervention-options]]
+
+## [2026-12-25] raw-source:add | Research addendum
+- Files: raw/2026-12-25-research-cold-turkey-and-lock.md
+- Pages created: [[src-cold-turkey-and-lock]]
+- Pages updated: [[overview]], [[intervention-options]]
+
+## [2026-12-25] grill | Focus first version
+- Source: raw/2026-12-25-first-version-rules.md
+- Created: [[blocking-rules]], [[time-budget]], [[sleep-window]], [[change-delay]], [[2026-12-25-native-android-app]], [[2026-12-25-cold-cut-and-taper]], [[2026-12-25-lock-after-test-week]]
+- Updated: [[overview]]
+
+## [2026-12-25] ticket:new | Prove that Instagram and YouTube screens can be recognised
+- Created: [[recognise-instagram-and-youtube-screens]] (issue #1, vertical: detection)
+
+## [2026-12-25] ticket:new | Create the Android app base and permission setup
+- Created: [[create-android-app-base]] (issue #2, vertical: core)
+
+## [2026-12-25] ticket:new | Block Reels, Shorts, feeds, TikTok and Threads
+- Created: [[block-short-videos-and-feeds]] (issue #3, vertical: blocking)
+
+## [2026-12-25] ticket:new | Show the attempt screen before and instead of blocked apps
+- Created: [[show-attempt-screen]] (issue #4, vertical: blocking)
+
+## [2026-12-25] ticket:new | Enforce daily, per-time and reserved limits
+- Created: [[enforce-time-budgets]] (issue #5, vertical: limits)
+
+## [2026-12-25] ticket:new | Block social media during sleep and after waking
+- Created: [[enforce-sleep-window]] (issue #6, vertical: limits)
+
+## [2026-12-25] ticket:new | Block the same sites in the phone browsers
+- Created: [[block-sites-in-phone-browsers]] (issue #7, vertical: blocking)
+
+## [2026-12-25] ticket:new | Delay loosening a rule by 24 hours
+- Created: [[delay-rule-loosening]] (issue #8, vertical: lock)
+
+## [2026-12-25] ticket:new | Build the settings and usage charts
+- Created: [[build-settings-and-charts]] (issue #9, vertical: ui)
+
+## [2026-12-25] ticket:new | Add basic blocking to Firefox on the notebook
+- Created: [[add-basic-firefox-blocking]] (issue #10, vertical: desktop)
+
+## [2026-12-25] ticket:new | Lock Focus as device owner after the test week
+- Created: [[lock-focus-as-device-owner]] (issue #11, vertical: lock)
+
+## [2026-12-25] grill-design | Focus screens and Brasa theme
+- Created: [[focus-screens]]
+- Updated: [[show-attempt-screen]], [[build-settings-and-charts]], [[overview]]
+
+## [2026-12-25] raw-source:add | Brasa theme export
+- File: raw/2026-12-25-brasa-theme.md
+- Created: [[src-brasa-theme]]
+- Updated: [[focus-screens]], [[show-attempt-screen]], [[enforce-sleep-window]], [[delay-rule-loosening]], [[build-settings-and-charts]]
+
+## [2026-12-25] ticket:new | Build the Brasa theme and shared UI components
+- Created: [[build-brasa-theme-and-components]] (issue #12, vertical: ui)
+
+## [2026-12-25] ticket:new | Build the attempt, blocked and sleep screens
+- Created: [[build-blocking-screens]] (issue #13, vertical: ui)
+
+## [2026-12-25] ticket:new | Build the Today screen
+- Created: [[build-today-screen]] (issue #14, vertical: ui)
+
+## [2026-12-25] ticket:new | Build the Rules and loosening request screens
+- Created: [[build-rules-and-request-screens]] (issue #15, vertical: ui)

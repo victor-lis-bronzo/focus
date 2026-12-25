@@ -1,0 +1,62 @@
+---
+title: "Focus screens and Brasa theme"
+type: ui-spec
+status: active
+tags: [ui, theme]
+sources: [raw/2026-12-25-first-version-rules.md, raw/2026-12-25-brasa-theme.md]
+related: ["[[blocking-rules]]", "[[time-budget]]", "[[sleep-window]]", "[[change-delay]]", "[[show-attempt-screen]]", "[[build-settings-and-charts]]"]
+created: 2026-12-25
+updated: 2026-12-25
+---
+
+# Focus screens and Brasa theme
+
+Approved by the user on 2026-12-25. Visual reference: [Telas do Focus](https://claude.ai/artifact/HTnsmkCYZv7N3JbTNVFxwC), section "Tema Brasa". Numbers shown there are samples.
+
+![All screens](../../raw/assets/2026-12-25-brasa-theme/overview.png)
+
+Images, HTML and source: [[src-brasa-theme]].
+
+## Theme
+60/30/10: black ground, graphite surfaces, red only where it matters. Blocking screens may exceed the 10% on purpose.
+
+| Token | Value | Use |
+|---|---|---|
+| ground | `#100e0e` | Background |
+| surface | `#292323` | Cards, active tab, falling wait level |
+| line | `#4a4040` | Dividers, free tokens |
+| ink | `#f6f1ef` | Text |
+| muted | `#c4b8b4` | Secondary text, outline of reserved tokens |
+| accent | `#e2402f` | Spent tokens, entries, key number, main button (dark text on it) |
+| accent text | `#f27a5c` | Small red text |
+| given up | `#7a6d6a` | Attempts abandoned |
+
+Type: Archivo, weight 900 and slightly condensed for large numbers.
+
+## Screens
+| Screen | Content, in order | Rules |
+|---|---|---|
+| Today | Total time and difference from the baseline; YouTube card; stories left; attempts given up; attempts per day | [[time-budget]] |
+| Rules | Pending request; always blocked; limits; sleep | [[blocking-rules]], [[change-delay]] |
+| Loosening request | Time when it can be confirmed; Cancel is the main button | [[change-delay]] |
+| Attempt, waiting | "15ª vez hoje", time spent, seconds left; the surface level falls with the wait; no way to close | [[show-attempt-screen]] |
+| Attempt, after | Large "Sair", small "Entrar mesmo assim" | [[show-attempt-screen]] |
+| Blocked | "Aqui não tem entrada.", only "Sair" | [[blocking-rules]] |
+| Sleep | "Só depois das 8h", what keeps working, only "Sair" | [[sleep-window]] |
+
+## YouTube tokens
+One square per 10 minutes. Filled red is spent, grey is free, outlined is reserved until 18:00. The count follows the daily limit, from 9 down to 3.
+
+## Accessibility
+- Colour is never the only sign: spent, free and reserved also differ by fill and outline, and minutes are written.
+- With reduced motion, the wait level changes without animation.
+
+## Open questions
+- A daily limit that is not a multiple of 10 (75, 45) needs a half token.
+- Other explored themes (Original, Breu, Noite, Azul, Vinho) are not planned.
+
+## Tasks
+- [[build-brasa-theme-and-components]]
+- [[build-blocking-screens]]
+- [[build-today-screen]]
+- [[build-rules-and-request-screens]]

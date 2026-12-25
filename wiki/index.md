@@ -1,0 +1,60 @@
+---
+title: Index
+type: index
+updated: 2026-12-25
+---
+
+# Index
+
+> Last updated: 2026-12-25 · 29 pages · 5 sources
+
+## Overview
+- [[overview]] — What Focus is and its initial goals.
+
+## Entities
+
+## Concepts
+- [[blocking-rules]] — What stays reachable and what never opens.
+- [[time-budget]] — Daily, per-time and reserved limits.
+- [[sleep-window]] — Hours when social media is blocked.
+- [[change-delay]] — Waits before a rule can be loosened.
+
+## Decisions
+- [[2026-12-25-native-android-app]] — Native app over the official apps. · status: active
+- [[2026-12-25-cold-cut-and-taper]] — Short videos cut at once, long videos tapered. · status: active
+- [[2026-12-25-lock-after-test-week]] — Full lock only after a test week. · status: active
+
+## UI Specs
+- [[focus-screens]] — Approved screens and the Brasa theme. · status: active
+
+## Implementation Tasks
+- [[recognise-instagram-and-youtube-screens]] — Prove that Instagram and YouTube screens can be recognised. · vertical: detection · status: planned · issue: #1
+- [[create-android-app-base]] — Create the Android app base and permission setup. · vertical: core · status: planned · issue: #2
+- [[block-short-videos-and-feeds]] — Block Reels, Shorts, feeds, TikTok and Threads. · vertical: blocking · status: planned · issue: #3
+- [[show-attempt-screen]] — Show the attempt screen before and instead of blocked apps. · vertical: blocking · status: planned · issue: #4
+- [[enforce-time-budgets]] — Enforce daily, per-time and reserved limits. · vertical: limits · status: planned · issue: #5
+- [[enforce-sleep-window]] — Block social media during sleep and after waking. · vertical: limits · status: planned · issue: #6
+- [[block-sites-in-phone-browsers]] — Block the same sites in the phone browsers. · vertical: blocking · status: planned · issue: #7
+- [[delay-rule-loosening]] — Delay loosening a rule by 24 hours. · vertical: lock · status: planned · issue: #8
+- [[build-settings-and-charts]] — Build the settings and usage charts. · vertical: ui · status: planned · issue: #9
+- [[add-basic-firefox-blocking]] — Add basic blocking to Firefox on the notebook. · vertical: desktop · status: planned · issue: #10
+- [[lock-focus-as-device-owner]] — Lock Focus as device owner after the test week. · vertical: lock · status: planned · issue: #11
+- [[build-brasa-theme-and-components]] — Build the Brasa theme and shared UI components. · vertical: ui · status: planned · issue: #12
+- [[build-blocking-screens]] — Build the attempt, blocked and sleep screens. · vertical: ui · status: planned · issue: #13
+- [[build-today-screen]] — Build the Today screen. · vertical: ui · status: planned · issue: #14
+- [[build-rules-and-request-screens]] — Build the Rules and loosening request screens. · vertical: ui · status: planned · issue: #15
+
+## Syntheses
+- [[intervention-options]] — Means to reduce use, with evidence and caveats. · sources: 2
+
+## Sources
+- [[src-problem-statement]] — The problem Focus addresses and what is expected of it.
+- [[src-initial-research]] — Behavioural evidence, existing apps, Android and Linux options.
+- [[src-cold-turkey-and-lock]] — Abrupt or gradual reduction; Android lock restrictions.
+- [[src-brasa-theme]] — Approved screens as images and code.
+
+## Gaps
+- Who holds the code that turns Focus off.
+- Evidence for a visible time counter.
+- Whether stories can stay reachable while the Instagram feed is blocked.
+- Blocking Shorts paths through browser policy.

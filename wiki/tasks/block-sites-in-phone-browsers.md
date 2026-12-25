@@ -1,0 +1,32 @@
+---
+title: "Block the same sites in the phone browsers"
+type: task
+status: planned
+tags: [blocking]
+vertical: blocking
+priority: medium
+depends_on: ["[[show-attempt-screen]]"]
+github_issue: 7
+implements: []
+sources: [raw/2026-12-25-first-version-rules.md]
+related: ["[[blocking-rules]]"]
+created: 2026-12-25
+updated: 2026-12-25
+---
+
+# Block the same sites in the phone browsers
+
+## Context and Goal
+Close the browser route in Chrome and Samsung Internet.
+See [[blocking-rules]].
+
+## Acceptance Criteria
+- [ ] Instagram, YouTube, TikTok and Threads sites are blocked in both browsers
+- [ ] Other sites are unaffected
+- [ ] An attempt counts on the attempt screen
+
+## Edge Cases and Errors (TDD Targets)
+- [ ] Private tabs
+- [ ] Mobile and short addresses such as m.youtube.com and youtu.be
+- [ ] Links opened inside other apps
+- [ ] No browsing history is stored

@@ -1,0 +1,36 @@
+---
+title: "Build the Brasa theme and shared UI components"
+type: task
+status: planned
+tags: [ui]
+vertical: ui
+priority: high
+depends_on: ["[[create-android-app-base]]"]
+github_issue: 12
+implements: []
+sources: [raw/2026-12-25-brasa-theme.md]
+related: ["[[focus-screens]]"]
+created: 2026-12-25
+updated: 2026-12-25
+---
+
+# Build the Brasa theme and shared UI components
+
+## Context and Goal
+Theme and reusable parts in Jetpack Compose, so every screen looks like the approved design.
+See [[focus-screens]].
+
+## Design
+![overview](../../raw/assets/2026-12-25-brasa-theme/overview.png)
+
+## Acceptance Criteria
+- [ ] Colours match the token table in the UI spec
+- [ ] Archivo is bundled in the app, since Focus has no internet access
+- [ ] Main button, card, bottom tabs, divider rows and the giant number exist as components
+- [ ] The YouTube token row shows spent, free and reserved, including a partly spent token
+- [ ] Each component has a preview
+
+## Edge Cases and Errors (TDD Targets)
+- [ ] Large system font size does not cut text
+- [ ] A daily limit that is not a multiple of 10 min (75, 45) shows a half token
+- [ ] Android light mode does not change the theme
