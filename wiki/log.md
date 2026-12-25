@@ -112,3 +112,6 @@ type: log
 ## [2026-12-25] ui | Bored eye as the app icon
 - Updated: [[focus-screens]]
 - Checked by `IconTest`; not yet seen on a real launcher
+
+## [2026-12-25] docs | The eye in the README cover
+- Updated: [[focus-screens]], docs/imagens/capa.png
