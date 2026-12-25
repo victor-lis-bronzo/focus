@@ -1,0 +1,103 @@
+package dev.focus.fake;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.LinearLayout;
+import android.widget.ListView;
+import android.widget.TextView;
+
+/** Shows one invented screen, chosen with `am start ... --es screen reels`. */
+public class FakeActivity extends Activity {
+    @Override protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        show(getIntent());
+    }
+
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        show(intent);
+    }
+
+    private void show(Intent intent) {
+        String screen = intent.getStringExtra("screen");
+        boolean youtube = getPackageName().contains("youtube");
+        show(screen != null ? screen : youtube ? "home" : "feed");
+    }
+
+    private void show(String screen) {
+        LinearLayout page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+        page.setGravity(Gravity.CENTER);
+        page.setKeepScreenOn(true);
+        page.addView(label(View.NO_ID, "SEGREDO " + screen));
+        switch (screen) {
+            case "feed": tabs(page, R.id.feed_tab); break;
+            case "reels": tabs(page, R.id.clips_tab); break;
+            case "explore": tabs(page, R.id.search_tab); break;
+            case "profile": tabs(page, R.id.profile_tab); break;
+            case "direct": page.addView(label(R.id.message_list, "SEGREDO conversa")); break;
+            case "story": page.addView(label(R.id.reel_viewer_root, "SEGREDO story")); break;
+            case "reel": page.addView(pager()); break;
+            case "home": bar(page, 0); break;
+            case "shorts": page.addView(label(R.id.reel_progress_bar, "short")); break;
+            case "search": page.addView(label(R.id.search_query, "SEGREDO busca")); break;
+            case "video": page.addView(label(R.id.watch_player, "SEGREDO video")); break;
+            case "site": page.addView(label(R.id.url_bar, getIntent().getStringExtra("address"))); break;
+            default: page.addView(label(R.id.something_new, "novo"));
+        }
+        setContentView(page);
+    }
+
+    private void tabs(LinearLayout page, int selected) {
+        LinearLayout row = new LinearLayout(this);
+        for (int id : new int[] {R.id.feed_tab, R.id.clips_tab, R.id.search_tab, R.id.direct_tab, R.id.profile_tab}) {
+            TextView tab = label(id, getResources().getResourceEntryName(id));
+            tab.setSelected(id == selected);
+            if (id == R.id.direct_tab) tab.setOnClickListener(v -> show("direct"));
+            row.addView(tab);
+        }
+        page.addView(row);
+    }
+
+    private void bar(LinearLayout page, int selected) {
+        TextView search = label(R.id.menu_item_search, "lupa");
+        search.setOnClickListener(v -> show("search"));
+        page.addView(search);
+        LinearLayout bar = new LinearLayout(this);
+        bar.setId(R.id.pivot_bar);
+        for (int i = 0; i < 4; i++) {
+            TextView item = label(View.NO_ID, "item " + i);
+            item.setSelected(i == selected);
+            bar.addView(item);
+        }
+        page.addView(bar);
+    }
+
+    /** Pages as tall as the window, so one swipe moves to the next Reel. */
+    private ListView pager() {
+        ListView list = new ListView(this);
+        list.setId(R.id.clips_viewer_view_pager);
+        int height = getWindowManager().getCurrentWindowMetrics().getBounds().height();
+        list.setAdapter(new ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, new String[] {"a", "b", "c", "d"}) {
+            @Override public View getView(int position, View old, android.view.ViewGroup parent) {
+                View view = super.getView(position, old, parent);
+                view.setMinimumHeight(height);
+                return view;
+            }
+        });
+        return list;
+    }
+
+    private TextView label(int id, String text) {
+        TextView view = new TextView(this);
+        view.setId(id);
+        view.setText(text);
+        view.setPadding(12, 40, 12, 40);
+        return view;
+    }
+}

@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "focus"
-include(":core", ":app")
+include(":core", ":app", ":fakeapp")
