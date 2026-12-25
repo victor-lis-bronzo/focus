@@ -284,4 +284,60 @@ class FocusEngineTest {
         assertEquals(7, today.week.size)
         assertNull(today.youtubeNextAt)
     }
+
+    private fun visit() = engine.visit(clock.now, ZONE)
+
+    @Test fun `the visit counts from the entry and shows only over the app`() {
+        show(Screen.YOUTUBE_SEARCH)
+        assertNull("not during the wait", visit())
+        waitAndEnter()
+        show(Screen.YOUTUBE_SEARCH)
+        assertEquals(Visit(TargetApp.YOUTUBE, 0, 0), visit())
+        use(3)
+        show(Screen.YOUTUBE_VIDEO)
+        use(2)
+        assertEquals("the same visit across screens", Visit(TargetApp.YOUTUBE, 300, 300), visit())
+        show(Foreground.Launcher)
+        assertNull(visit())
+    }
+
+    @Test fun `a new entry starts from zero but today does not`() {
+        open(Screen.INSTAGRAM_DIRECT)
+        use(4)
+        goHome()
+        open(Screen.INSTAGRAM_DIRECT)
+        use(1)
+        assertEquals(Visit(TargetApp.INSTAGRAM, 60, 300), visit())
+    }
+
+    @Test fun `a quick look at another app continues the visit without counting the time away`() {
+        open(Screen.INSTAGRAM_DIRECT)
+        use(1)
+        show(Foreground.Other)
+        assertNull(visit())
+        clock.pass(seconds(50))
+        show(Screen.INSTAGRAM_DIRECT)
+        use(1)
+        assertEquals(120L, visit()?.seconds)
+    }
+
+    @Test fun `a blocked screen hides the visit`() {
+        open(Screen.INSTAGRAM_DIRECT)
+        use(1)
+        show(Screen.INSTAGRAM_REELS)
+        assertTrue(engine.cover is Cover.Never)
+        assertNull(visit())
+    }
+
+    @Test fun `a visit across midnight keeps counting and today starts again`() {
+        // Sleep must not begin before the visit ends.
+        store.saveRules(store.rules().with(RuleKey.SLEEP_START, 120, DAY))
+        store.saveWakeState(WakeState(wokeAt = at("09:00"), lastUse = at("23:50")))
+        clock.now = at("23:58")
+        open(Screen.INSTAGRAM_DIRECT)
+        val entered = clock.now
+        use(5)
+        val afterMidnight = java.time.Duration.between(at("00:00", DAY.plusDays(1)), clock.now).seconds
+        assertEquals(Visit(TargetApp.INSTAGRAM, java.time.Duration.between(entered, clock.now).seconds, afterMidnight), visit())
+    }
 }

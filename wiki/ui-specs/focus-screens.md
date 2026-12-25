@@ -43,6 +43,7 @@ Type: Archivo, weight 900 and slightly condensed for large numbers.
 | Attempt, after | Large "Sair", small "Entrar mesmo assim" | [[show-attempt-screen]] |
 | Blocked | "Aqui não tem entrada.", only "Sair" | [[blocking-rules]] |
 | Sleep | "Só depois das 8h", what keeps working, only "Sair" | [[sleep-window]] |
+| Visit timer | Small strip above Instagram and YouTube after entering: time of this visit, then today | [[show-visit-timer]]. Not in the approved images |
 
 ## YouTube tokens
 One square per 10 minutes. Filled red is spent, grey is free, outlined is reserved until 18:00. The count follows the daily limit, from 9 down to 3.

@@ -6,7 +6,7 @@ updated: 2026-12-25
 
 # Index
 
-> Last updated: 2026-12-25 · 35 pages · 7 sources
+> Last updated: 2026-12-25 · 36 pages · 7 sources
 
 ## Overview
 - [[overview]] — What Focus is and its initial goals.
@@ -49,6 +49,7 @@ updated: 2026-12-25
 - [[build-today-screen]] — Build the Today screen. · vertical: ui · status: in_progress · issue: #14
 - [[build-rules-and-request-screens]] — Build the Rules and loosening request screens. · vertical: ui · status: in_progress · issue: #15
 - [[export-and-restore-backup]] — Export and restore a backup of Focus data. · vertical: core · status: in_progress · issue: #16
+- [[show-visit-timer]] — Show how long the current visit has lasted. · vertical: ui · status: in_progress · issue: #18
 
 ## Syntheses
 - [[intervention-options]] — Means to reduce use, with evidence and caveats. · sources: 2

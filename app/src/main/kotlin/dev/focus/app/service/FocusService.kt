@@ -24,6 +24,7 @@ import dev.focus.core.Effect
 import dev.focus.core.ElementNames
 import dev.focus.core.Foreground
 import dev.focus.core.TargetApp
+import dev.focus.core.Visit
 import java.time.Duration
 import java.time.Instant
 
@@ -42,7 +43,9 @@ class FocusService : AccessibilityService() {
     private val audio by lazy { getSystemService(AudioManager::class.java) }
 
     private val banner by lazy { Banner(this) }
+    private val timer by lazy { VisitTimer(this) }
 
+    private var visit: Visit? = null
     private var evaluationPending = false
     private var skipping: TargetApp? = null
     private var skipTries = 0
@@ -126,6 +129,7 @@ class FocusService : AccessibilityService() {
         receiverOn = false
         unregisterReceiver(screenEvents)
         banner.hide()
+        timer.hide()
         focus.serviceRunning.value = false
         focus.onUserChoice = null
         focus.handler.removeCallbacks(evaluation)
@@ -197,6 +201,17 @@ class FocusService : AccessibilityService() {
             }
         }
         focus.publishCover()
+        publishVisit()
+    }
+
+    private fun publishVisit() {
+        val time = focus.time()
+        val next = focus.engine.visit(time.now, time.zone)
+        if (next == visit) return
+        visit = next
+        mainExecutor.execute {
+            if (receiverOn && next != null) timer.show(next) else timer.hide()
+        }
     }
 
     /** Leaves a blocked screen for direct or for search, by the app's own button and then by link. */

@@ -32,6 +32,7 @@ What was built in the night of 2026-12-25, how it was proven and what is still a
 | Emulator, Android 17, size of the S25 Ultra (384 × 832 dp), fake apps | Install from a file, denied access and its release, update keeping the permission, blocking, wait, redirect to direct and search, next Reel, incoming call, stories pause, warning, sleep, browser sites, capture, date change, reboot |
 
 ## Not confirmed
+- The visit timer over the real apps ([[show-visit-timer]]), added in 0.2.0.
 - Every element name of Instagram, YouTube, Chrome and Samsung Internet.
 - Skipping the feed or the YouTube home with a click or a link.
 - Pausing YouTube, picture-in-picture, split screen and DeX.
