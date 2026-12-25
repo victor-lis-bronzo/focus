@@ -6,14 +6,18 @@ updated: 2026-12-25
 
 # Index
 
-> Last updated: 2026-12-25 · 29 pages · 5 sources
+> Last updated: 2026-12-25 · 34 pages · 7 sources
 
 ## Overview
 - [[overview]] — What Focus is and its initial goals.
 
 ## Entities
+- [[local-database]] — Attempts, usage, rules and change requests.
 
 ## Concepts
+- [[architecture]] — Parts of the app, how they talk and the order of work.
+- [[screen-detection]] — How screens are recognised and what happens when they are not.
+- [[development-setup]] — Proven tool versions, build, install and signing.
 - [[blocking-rules]] — What stays reachable and what never opens.
 - [[time-budget]] — Daily, per-time and reserved limits.
 - [[sleep-window]] — Hours when social media is blocked.
@@ -43,6 +47,7 @@ updated: 2026-12-25
 - [[build-blocking-screens]] — Build the attempt, blocked and sleep screens. · vertical: ui · status: planned · issue: #13
 - [[build-today-screen]] — Build the Today screen. · vertical: ui · status: planned · issue: #14
 - [[build-rules-and-request-screens]] — Build the Rules and loosening request screens. · vertical: ui · status: planned · issue: #15
+- [[export-and-restore-backup]] — Export and restore a backup of Focus data. · vertical: core · status: planned · issue: #16
 
 ## Syntheses
 - [[intervention-options]] — Means to reduce use, with evidence and caveats. · sources: 2

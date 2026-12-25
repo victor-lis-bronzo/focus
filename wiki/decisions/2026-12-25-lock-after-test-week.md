@@ -3,7 +3,7 @@ title: "Lock the phone only after one week of real use"
 type: decision
 status: active
 tags: [architecture]
-sources: [raw/2026-12-25-first-version-rules.md, raw/2026-12-25-research-cold-turkey-and-lock.md]
+sources: [raw/2026-12-25-first-version-rules.md, raw/2026-12-25-research-cold-turkey-and-lock.md, raw/2026-12-25-grill-technical.md]
 related: ["[[change-delay]]"]
 created: 2026-12-25
 updated: 2026-12-25
@@ -26,7 +26,8 @@ Ship without the lock, use it for a week, then make Focus device owner after a b
 ## Consequences
 - ✅ Bugs appear while they can still be undone
 - ⚠️ Until then, Android settings can bypass Focus
-- ⚠️ Debugging is blocked under the lock, so updates need another path
+- ✅ USB debugging stays available, so Focus can be updated by cable
+- ⚠️ With a computer and a cable the user may still be able to bypass Focus; accepted by the user
 - ⚠️ Reset from recovery mode may remain possible
 
 ## Origin

@@ -77,3 +77,15 @@ type: log
 
 ## [2026-12-25] ticket:new | Build the Rules and loosening request screens
 - Created: [[build-rules-and-request-screens]] (issue #15, vertical: ui)
+
+## [2026-12-25] grill | Technical follow-up
+- Source: raw/2026-12-25-grill-technical.md
+- Updated: [[2026-12-25-lock-after-test-week]], [[lock-focus-as-device-owner]], [[change-delay]]
+
+## [2026-12-25] ticket:new | Export and restore a backup of Focus data
+- Created: [[export-and-restore-backup]] (issue #16, vertical: core)
+
+## [2026-12-25] wiki:add | Technical documentation and setup
+- Source: raw/2026-12-25-grill-updates-and-setup.md
+- Created: [[architecture]], [[screen-detection]], [[local-database]], [[development-setup]]
+- Updated: [[overview]], README.md

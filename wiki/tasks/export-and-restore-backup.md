@@ -1,0 +1,33 @@
+---
+title: "Export and restore a backup of Focus data"
+type: task
+status: planned
+tags: [core]
+vertical: core
+priority: low
+depends_on: ["[[delay-rule-loosening]]"]
+github_issue: 16
+implements: []
+sources: [raw/2026-12-25-grill-technical.md]
+related: ["[[change-delay]]", "[[2026-12-25-native-android-app]]"]
+created: 2026-12-25
+updated: 2026-12-25
+---
+
+# Export and restore a backup of Focus data
+
+## Context and Goal
+Lets the user change phone or reinstall Focus without losing history. Requested by the user as an optional feature.
+See [[change-delay]].
+
+## Acceptance Criteria
+- [ ] A button exports usage, attempts, rules and pending requests to one file, in a place the user picks
+- [ ] The file can be restored on a new installation or another phone
+- [ ] The file records its format version
+- [ ] Export and restore work without internet
+
+## Edge Cases and Errors (TDD Targets)
+- [ ] Restoring never loosens current rules, clears time spent today or skips a 24 h wait
+- [ ] Damaged file or one from a newer version is refused without changing data
+- [ ] The code that turns Focus off is not in the file
+- [ ] The user is told that the file contains personal usage data
