@@ -1,0 +1,119 @@
+package dev.focus.app.service
+
+import android.accessibilityservice.AccessibilityService
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.telecom.TelecomManager
+import android.view.accessibility.AccessibilityNodeInfo
+import android.view.accessibility.AccessibilityWindowInfo
+import dev.focus.core.Detector
+import dev.focus.core.ElementNames
+import dev.focus.core.Foreground
+import dev.focus.core.Screen
+import dev.focus.core.SiteMatcher
+import dev.focus.core.TargetApp
+import dev.focus.core.UiNode
+
+/** One application window, reduced to what is needed to decide. */
+class AppWindow(
+    val packageName: String,
+    val active: Boolean,
+    val pictureInPicture: Boolean,
+    val root: AccessibilityNodeInfo,
+)
+
+class ScreenReading(
+    val foreground: Foreground,
+    /** Window of the Instagram or YouTube app in front, when there is one. */
+    val targetWindow: AppWindow? = null,
+    val target: TargetApp? = null,
+    val tree: UiNode? = null,
+    /** A limited app is playing in a floating window. */
+    val floating: Boolean = false,
+)
+
+/** Turns the windows on the phone into what the rules understand. */
+class WindowReader(private val context: Context, private val coverShowing: () -> Boolean) {
+    val detector = Detector()
+
+    private val launchers: Set<String> by lazy {
+        val home = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+        context.packageManager.queryIntentActivities(home, PackageManager.ResolveInfoFlags.of(0))
+            .map { it.activityInfo.packageName }
+            // Settings registers a fallback home that is never the real one.
+            .filterTo(HashSet()) { it != "com.android.settings" }
+    }
+
+    private val interruptions: Set<String> by lazy {
+        INTERRUPTIONS + listOfNotNull(context.getSystemService(TelecomManager::class.java)?.defaultDialerPackage)
+    }
+
+    fun windows(service: AccessibilityService): List<AppWindow> {
+        val all = service.windowsOnAllDisplays
+        return (0 until all.size()).flatMap { all.valueAt(it) }
+            .filter { it.type == AccessibilityWindowInfo.TYPE_APPLICATION }
+            .mapNotNull { window ->
+                val root = window.root ?: return@mapNotNull null
+                val name = root.packageName?.toString() ?: return@mapNotNull null
+                AppWindow(name, window.isActive || window.isFocused, window.isInPictureInPictureMode, root)
+            }
+    }
+
+    fun read(windows: List<AppWindow>): ScreenReading {
+        val floating = windows.any { it.pictureInPicture && targetOf(it.packageName) != null }
+        // The window in use comes first; in split screen or DeX a target beside it still counts.
+        val visible = windows.filterNot { it.pictureInPicture }.sortedByDescending { it.active }
+        val front = visible.firstOrNull() ?: return ScreenReading(Foreground.Interruption, floating = floating)
+        if (front.packageName == context.packageName && coverShowing()) return ScreenReading(Foreground.Cover, floating = floating)
+        if (front.packageName in interruptions) return ScreenReading(Foreground.Interruption, floating = floating)
+        for (window in visible) {
+            val app = targetOf(window.packageName)
+            if (app != null) {
+                val tree = NodeReader.read(window.root)
+                return ScreenReading(Foreground.Target(detector.detect(app, tree)), window, app, tree, floating)
+            }
+            if (window.packageName in ElementNames.Packages.BROWSERS) {
+                blockedSite(window)?.let { return ScreenReading(Foreground.Target(it), floating = floating) }
+            }
+        }
+        val foreground = if (front.packageName in launchers) Foreground.Launcher else Foreground.Other
+        return ScreenReading(foreground, floating = floating)
+    }
+
+    /** The only text Focus ever reads: the address bar. It is compared with four sites and forgotten. */
+    private fun blockedSite(window: AppWindow): Screen? {
+        for (id in ElementNames.Browser.ADDRESS_BAR) {
+            val bars = window.root.findAccessibilityNodeInfosByViewId("${window.packageName}:id/$id")
+            for (bar in bars.orEmpty()) {
+                // While the user types, the page behind is still the previous one.
+                if (bar.isFocused) continue
+                bar.text?.toString()?.let(SiteMatcher::match)?.let { return it }
+            }
+        }
+        return null
+    }
+
+    companion object {
+        fun targetOf(packageName: String): TargetApp? = when (packageName) {
+            ElementNames.Packages.INSTAGRAM -> TargetApp.INSTAGRAM
+            ElementNames.Packages.YOUTUBE -> TargetApp.YOUTUBE
+            ElementNames.Packages.THREADS -> TargetApp.THREADS
+            in ElementNames.Packages.TIKTOK -> TargetApp.TIKTOK
+            else -> null
+        }
+
+        /** Things that come over the app without the user leaving it. */
+        private val INTERRUPTIONS = setOf(
+            "android",
+            "com.android.systemui",
+            "com.android.permissioncontroller",
+            "com.google.android.permissioncontroller",
+            "com.android.incallui",
+            "com.samsung.android.incallui",
+            "com.android.deskclock",
+            "com.google.android.deskclock",
+            "com.sec.android.app.clockpackage",
+        )
+    }
+}

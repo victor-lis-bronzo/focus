@@ -9,6 +9,7 @@ data class UiNode(
     val id: String? = null,
     val className: String? = null,
     val selected: Boolean = false,
+    val scrollable: Boolean = false,
     val children: List<UiNode> = emptyList(),
 ) {
     fun walk(): Sequence<UiNode> = sequence {

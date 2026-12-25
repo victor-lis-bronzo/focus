@@ -8,7 +8,6 @@ room = "2.8.5"
 coroutines = "1.10.2"
 junit = "4.13.2"
 robolectric = "4.19-beta-1"
-roborazzi = "1.84.0"
 testCore = "1.7.0"
 
 [libraries]
@@ -26,7 +25,6 @@ room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
 junit = { module = "junit:junit", version.ref = "junit" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
-roborazzi = { module = "io.github.takahirom.roborazzi:roborazzi", version.ref = "roborazzi" }
 test-core = { module = "androidx.test:core-ktx", version.ref = "testCore" }
 
 [plugins]

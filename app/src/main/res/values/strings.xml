@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Focus</string>
+    <string name="service_label">Focus</string>
+    <string name="service_description">Reconhece qual tela do Instagram, do YouTube, do TikTok, do Threads ou do navegador está aberta, para cobrir as que você bloqueou. O Focus não guarda mensagens, títulos nem endereços, e não tem acesso à internet.</string>
+</resources>
