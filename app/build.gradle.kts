@@ -18,8 +18,8 @@ android {
         applicationId = "dev.focus.app"
         minSdk = 37
         targetSdk = 37
-        versionCode = 4
-        versionName = "0.2.1"
+        versionCode = 5
+        versionName = "0.3.0"
         buildConfigField("boolean", "CAPTURE_MODE", providers.gradleProperty("focus.captureMode").getOrElse("false"))
     }
 

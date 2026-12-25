@@ -62,7 +62,8 @@ class BlockingFlowTest {
     private val story = tree("reel_viewer_root")
     private val reel = tree("clips_viewer_view_pager")
 
-    private fun tree(id: String, selected: Boolean = false) = UiNode(children = listOf(UiNode(id = id, selected = selected)))
+    private fun tree(id: String, selected: Boolean = false) = 
+        UiNode(width = 100, height = 200, children = listOf(UiNode(id = id, selected = selected, width = 100, height = 200)))
 
     @Before fun connect() {
         focus.onUserChoice = { choice ->

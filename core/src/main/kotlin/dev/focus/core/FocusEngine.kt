@@ -194,7 +194,7 @@ class FocusEngine(private val store: FocusStore) {
         when (screen.access) {
             Screen.Access.NEVER -> {
                 val justEntered = Duration.between(session.enteredAt, now) < LANDING_GRACE
-                if (justEntered && (screen.isLanding || screen == session.screen)) {
+                if (justEntered && screen == session.screen) {
                     if (!session.landingSkipped) effects += Effect.SkipLanding(app)
                     session.landingSkipped = true
                     count(setOf(appUsage(app)), now)

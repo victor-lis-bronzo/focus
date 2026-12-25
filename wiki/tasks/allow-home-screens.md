@@ -1,0 +1,33 @@
+---
+title: "Allow the Instagram and YouTube home screens"
+type: task
+status: in_progress
+tags: [blocking]
+vertical: blocking
+priority: high
+depends_on: ["[[block-short-videos-and-feeds]]"]
+github_issue: 23
+implements: ["[[2026-12-25-allow-home-screens]]"]
+sources: []
+related: ["[[blocking-rules]]", "[[screen-detection]]"]
+created: 2026-12-25
+updated: 2026-12-25
+---
+
+# Allow the Instagram and YouTube home screens
+
+## Context and Goal
+The user could not stay on the first screen of either app, and friends' stories are opened from there. See [[2026-12-25-allow-home-screens]].
+
+## Acceptance Criteria
+- [ ] After "Entrar mesmo assim", the Instagram feed and the YouTube home stay open
+- [ ] Friends' stories can be opened from the feed, within their time limit
+- [ ] Opening Reels or Shorts from there is blocked at once
+- [ ] Reels tab, Shorts tab and Explore stay blocked
+- [ ] Time on these screens counts in the visit timer and in the total of the app
+
+## Edge Cases and Errors (TDD Targets)
+- [x] App that reopens on Reels or Shorts still leads to direct or search
+
+## Progress
+@@1

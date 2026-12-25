@@ -10,6 +10,9 @@ data class UiNode(
     val className: String? = null,
     val selected: Boolean = false,
     val scrollable: Boolean = false,
+    /** Visible size, in pixels. */
+    val width: Int = 0,
+    val height: Int = 0,
     val children: List<UiNode> = emptyList(),
 ) {
     fun walk(): Sequence<UiNode> = sequence {
@@ -21,6 +24,16 @@ data class UiNode(
         }
     }
 }
+
+/** Whether something is open, and not a preview of it among other things: it, or one page in it, takes up the window. */
+private fun UiNode.fills(window: UiNode): Boolean =
+    spans(window) && height * 100L >= window.height * FILLS_PERCENT && (children.isEmpty() || children.any { it.fills(window) })
+
+private fun UiNode.spans(window: UiNode): Boolean = window.width > 0 && width * 100L >= window.width * SPANS_PERCENT
+
+/** The player loses only the system and tab bars; a portrait video in the feed or a row of Shorts loses much more. */
+private const val FILLS_PERCENT = 75
+private const val SPANS_PERCENT = 90
 
 /** Turns a structure into a known screen. It decides nothing and keeps nothing, except where a Reel was opened from. */
 class Detector {
@@ -46,7 +59,7 @@ class Detector {
         fun has(wanted: Set<String>) = wanted.any { it in ids }
         fun selected(tab: String) = nodes.any { it.id == tab && it.walk().any(UiNode::selected) }
 
-        if (has(names.REEL_VIEWER) && !has(names.STORY)) {
+        if (nodes.any { it.id in names.REEL_VIEWER && it.fills(root) } && !has(names.STORY)) {
             val fromFriend = !selected(names.REELS_TAB) && !movedOn && origin == Screen.INSTAGRAM_DIRECT
             return if (fromFriend) Screen.INSTAGRAM_FRIEND_REEL else Screen.INSTAGRAM_REELS
         }
@@ -74,9 +87,10 @@ class Detector {
         val nodes = root.walk().toList()
         val ids = nodes.mapNotNullTo(HashSet()) { it.id }
         fun has(wanted: Set<String>) = wanted.any { it in ids }
+        val shortsOpen = nodes.any { it.id in names.SHORTS && it.fills(root) || it.id == names.SHORTS_PROGRESS && it.spans(root) }
         val selectedTab = nodes.firstOrNull { it.id == names.BOTTOM_BAR }?.let(::selectedItem)
         return when {
-            has(names.SHORTS) || selectedTab == 1 -> Screen.YOUTUBE_SHORTS
+            shortsOpen || selectedTab == 1 -> Screen.YOUTUBE_SHORTS
             has(names.VIDEO) -> Screen.YOUTUBE_VIDEO
             has(names.SEARCH) -> Screen.YOUTUBE_SEARCH
             selectedTab == 0 -> Screen.YOUTUBE_HOME

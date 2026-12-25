@@ -21,12 +21,14 @@ Apply the always-blocked column of the blocking rules inside the official apps.
 See [[blocking-rules]].
 
 ## Acceptance Criteria
-- [ ] Reels tab, Instagram feed and Explore cannot be used
-- [ ] Shorts, YouTube home and recommendations cannot be used; search works
+- [ ] Reels tab and Explore cannot be used
+- [ ] Shorts cannot be used; home and search work
 - [ ] A Reel sent by a friend opens, and moving to the next is stopped
 - [ ] YouTube does not keep playing in the background
 - [ ] TikTok and Threads cannot be opened
 - [ ] Direct and profiles keep working
+
+The feed and the YouTube home left this list with [[2026-12-25-allow-home-screens]].
 
 ## Edge Cases and Errors (TDD Targets)
 - [x] Unknown screen after an app update is reported to the user, not silently ignored

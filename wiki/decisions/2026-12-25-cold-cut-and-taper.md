@@ -17,6 +17,8 @@ Evidence on abrupt or gradual change is mixed and none tests short videos alone.
 ## Decision
 Block Reels, Shorts and feeds from day one. Reduce long videos by 15 min per week from 90 to 30 min per day.
 
+Changed later the same day: feeds are allowed, see [[2026-12-25-allow-home-screens]].
+
 ## Alternatives considered
 | Alternative | Why not |
 |---|---|

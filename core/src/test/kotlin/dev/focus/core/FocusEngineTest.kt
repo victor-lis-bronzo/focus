@@ -152,14 +152,26 @@ class FocusEngineTest {
         }
     }
 
-    @Test fun `entering from the feed leads to direct and staying on it is blocked`() {
-        show(Screen.INSTAGRAM_FEED)
-        assertEquals(listOf(Effect.SkipLanding(TargetApp.INSTAGRAM)), waitAndEnter())
-        assertTrue(show(Screen.INSTAGRAM_FEED).isEmpty())
-        assertNull(engine.cover)
-        clock.pass(seconds(6))
-        show(Screen.INSTAGRAM_FEED)
-        assertEquals(Cover.Never(Screen.INSTAGRAM_FEED, 1), engine.cover)
+    @Test fun `the home screens stay open after entering and count as time in the app`() {
+        for ((screen, app) in listOf(Screen.INSTAGRAM_FEED to UsageKind.APP_INSTAGRAM, Screen.YOUTUBE_HOME to UsageKind.APP_YOUTUBE)) {
+            show(screen)
+            assertTrue("nowhere else to go", waitAndEnter().isEmpty())
+            show(screen)
+            use(10)
+            assertNull("$screen", engine.cover)
+            assertEquals(600L, store.allUsage().filter { it.kind == app }.sumOf { it.seconds })
+            goHome()
+        }
+        assertTrue(store.allAttempts().none { it.outcome == AttemptOutcome.BLOCKED })
+    }
+
+    @Test fun `opening Reels or Shorts from the home screen is blocked at once`() {
+        listOf(Screen.INSTAGRAM_FEED to Screen.INSTAGRAM_REELS, Screen.YOUTUBE_HOME to Screen.YOUTUBE_SHORTS).forEach { (home, short) ->
+            open(home)
+            show(short)
+            assertEquals(Cover.Never(short, 1), engine.cover)
+            goHome()
+        }
     }
 
     @Test fun `an app that reopens on Reels or Shorts still leads to direct or search`() {
@@ -176,7 +188,7 @@ class FocusEngineTest {
     }
 
     @Test fun `the time to leave does not open other blocked screens`() {
-        show(Screen.INSTAGRAM_FEED)
+        show(Screen.INSTAGRAM_EXPLORE)
         waitAndEnter()
         show(Screen.INSTAGRAM_REELS)
         assertEquals(Cover.Never(Screen.INSTAGRAM_REELS, 1), engine.cover)

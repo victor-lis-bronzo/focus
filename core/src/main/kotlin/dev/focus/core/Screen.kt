@@ -4,7 +4,7 @@ enum class TargetApp { INSTAGRAM, YOUTUBE, TIKTOK, THREADS }
 
 /** Every screen the rules can tell apart. */
 enum class Screen(val app: TargetApp, val access: Access) {
-    INSTAGRAM_FEED(TargetApp.INSTAGRAM, Access.NEVER),
+    INSTAGRAM_FEED(TargetApp.INSTAGRAM, Access.FREE),
     INSTAGRAM_REELS(TargetApp.INSTAGRAM, Access.NEVER),
     INSTAGRAM_EXPLORE(TargetApp.INSTAGRAM, Access.NEVER),
     INSTAGRAM_DIRECT(TargetApp.INSTAGRAM, Access.FREE),
@@ -14,7 +14,7 @@ enum class Screen(val app: TargetApp, val access: Access) {
     INSTAGRAM_UNKNOWN(TargetApp.INSTAGRAM, Access.FREE),
 
     YOUTUBE_SHORTS(TargetApp.YOUTUBE, Access.NEVER),
-    YOUTUBE_HOME(TargetApp.YOUTUBE, Access.NEVER),
+    YOUTUBE_HOME(TargetApp.YOUTUBE, Access.FREE),
     YOUTUBE_SEARCH(TargetApp.YOUTUBE, Access.FREE),
     YOUTUBE_VIDEO(TargetApp.YOUTUBE, Access.LIMITED),
     YOUTUBE_UNKNOWN(TargetApp.YOUTUBE, Access.FREE),
@@ -32,7 +32,4 @@ enum class Screen(val app: TargetApp, val access: Access) {
 
     val isWeb get() = name.startsWith("WEB_")
     val isUnknown get() = name.endsWith("_UNKNOWN")
-
-    /** Where the official app opens by itself. The user cannot choose it, so entering leads somewhere else. */
-    val isLanding get() = this == INSTAGRAM_FEED || this == YOUTUBE_HOME
 }

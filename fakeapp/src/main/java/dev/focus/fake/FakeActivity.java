@@ -45,14 +45,34 @@ public class FakeActivity extends Activity {
             case "direct": page.addView(label(R.id.message_list, "SEGREDO conversa")); break;
             case "story": page.addView(label(R.id.reel_viewer_root, "SEGREDO story")); break;
             case "reel": page.addView(pager()); break;
+            case "feedreel":
+                sized(page, R.id.clips_video_container, 1f, 0.6f);
+                tabs(page, R.id.feed_tab);
+                break;
             case "home": bar(page, 0); break;
-            case "shorts": page.addView(label(R.id.reel_progress_bar, "short")); break;
+            case "homeshelf": shelf(page); bar(page, 0); break;
+            case "videoshelf": sized(page, R.id.watch_player, 1f, 0.25f); shelf(page); break;
+            case "shorts": sized(page, R.id.reel_recycler, 1f, 0.85f); break;
             case "search": page.addView(label(R.id.search_query, "SEGREDO busca")); break;
             case "video": page.addView(label(R.id.watch_player, "SEGREDO video")); break;
             case "site": page.addView(label(R.id.url_bar, getIntent().getStringExtra("address"))); break;
             default: page.addView(label(R.id.something_new, "novo"));
         }
         setContentView(page);
+    }
+
+    private void sized(LinearLayout page, int id, float width, float height) {
+        android.graphics.Rect window = getWindowManager().getCurrentWindowMetrics().getBounds();
+        page.addView(label(id, "SEGREDO"), new LinearLayout.LayoutParams((int) (window.width() * width), (int) (window.height() * height)));
+    }
+
+    /** A row of Shorts among other things, with the same names as the player. */
+    private void shelf(LinearLayout page) {
+        LinearLayout row = new LinearLayout(this);
+        row.setId(R.id.reel_recycler);
+        sized(row, R.id.reel_progress_bar, 0.45f, 0.35f);
+        sized(row, R.id.reel_progress_bar, 0.45f, 0.35f);
+        page.addView(row);
     }
 
     private void tabs(LinearLayout page, int selected) {

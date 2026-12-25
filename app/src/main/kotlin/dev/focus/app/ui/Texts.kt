@@ -58,20 +58,18 @@ object Texts {
     }
 
     fun blockedHeading(screen: Screen) = when (screen) {
-        Screen.INSTAGRAM_FEED -> "Isso é o feed do Instagram"
         Screen.INSTAGRAM_REELS -> "Isso é Reels"
         Screen.INSTAGRAM_EXPLORE -> "Isso é o Explorar"
         Screen.YOUTUBE_SHORTS -> "Isso é Shorts"
-        Screen.YOUTUBE_HOME -> "Isso é o início do YouTube"
         else -> if (screen.isWeb) "Isso é o ${name(screen.app)} no navegador" else "Isso é o ${name(screen.app)}"
     }
 
     fun blockedDetail(cover: Cover.Never): String {
         val count = "${cover.number}ª tentativa hoje."
         return when (cover.screen) {
-            Screen.INSTAGRAM_FEED, Screen.INSTAGRAM_REELS, Screen.INSTAGRAM_EXPLORE ->
+            Screen.INSTAGRAM_REELS, Screen.INSTAGRAM_EXPLORE ->
                 "$count O direct continua aberto, e um Reel que um amigo mandar também abre."
-            Screen.YOUTUBE_SHORTS, Screen.YOUTUBE_HOME -> "$count A busca continua aberta para vídeos longos."
+            Screen.YOUTUBE_SHORTS -> "$count Os vídeos longos continuam abertos."
             else -> count
         }
     }

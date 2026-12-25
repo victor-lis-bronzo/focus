@@ -15,10 +15,12 @@ What stays reachable and what never opens, as approved in the grill ([source](..
 
 | Target | Allowed | Always blocked |
 |---|---|---|
-| Instagram | Direct (no limit), profiles, stories and Reels sent by friends (see [[time-budget]]) | Feed, Reels tab, Explore, moving on from a sent Reel to the next |
-| YouTube | Long videos reached by search (see [[time-budget]]) | Shorts, home feed, recommendations, background playback |
+| Instagram | Direct, feed and profiles (no limit), stories and Reels sent by friends (see [[time-budget]]) | Reels, Explore, moving on from a sent Reel to the next |
+| YouTube | Home, search and long videos (videos: see [[time-budget]]) | Shorts, background playback |
 | TikTok, Threads | Nothing | Whole app |
 | Chrome, Samsung Internet | Everything else | Instagram, YouTube, TikTok and Threads sites |
+
+Feed and home were blocked until 0.2.1; see [[2026-12-25-allow-home-screens]]. The Firefox extension still blocks them ([[allow-youtube-home-in-firefox]]).
 
 ## Uncertainties
 - Telling these screens apart is unproven, stories above all; FeedLock could not keep them ([[src-initial-research]]).

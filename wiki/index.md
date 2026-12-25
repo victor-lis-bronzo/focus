@@ -6,7 +6,7 @@ updated: 2026-12-25
 
 # Index
 
-> Last updated: 2026-12-25 · 36 pages · 7 sources
+> Last updated: 2026-12-25 · 40 pages · 7 sources
 
 ## Overview
 - [[overview]] — What Focus is and its initial goals.
@@ -27,6 +27,7 @@ updated: 2026-12-25
 ## Decisions
 - [[2026-12-25-native-android-app]] — Native app over the official apps. · status: active
 - [[2026-12-25-cold-cut-and-taper]] — Short videos cut at once, long videos tapered. · status: active
+- [[2026-12-25-allow-home-screens]] — Home screens allowed; short videos blocked when opened. · status: active
 - [[2026-12-25-lock-after-test-week]] — Full lock only after a test week. · status: active
 
 ## UI Specs
@@ -50,6 +51,9 @@ updated: 2026-12-25
 - [[build-rules-and-request-screens]] — Build the Rules and loosening request screens. · vertical: ui · status: in_progress · issue: #15
 - [[export-and-restore-backup]] — Export and restore a backup of Focus data. · vertical: core · status: in_progress · issue: #16
 - [[show-visit-timer]] — Show how long the current visit has lasted. · vertical: ui · status: in_progress · issue: #18
+- [[allow-home-screens]] — Allow the Instagram and YouTube home screens. · vertical: blocking · status: in_progress · issue: #23
+- [[avoid-false-short-video-blocks]] — Block Reels and Shorts only when one is really open. · vertical: detection · status: in_progress · issue: #24
+- [[allow-youtube-home-in-firefox]] — Open the YouTube home in the Firefox extension. · vertical: desktop · status: planned · issue: #25
 
 ## Syntheses
 - [[intervention-options]] — Means to reduce use, with evidence and caveats. · sources: 2
