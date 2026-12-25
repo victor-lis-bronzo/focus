@@ -109,6 +109,14 @@ class FocusEngineTest {
         assertEquals(2, attempt().number)
     }
 
+    @Test fun `minutes without any event do not end the entry`() {
+        open(Screen.YOUTUBE_VIDEO)
+        clock.pass(minutes(10))
+        show(Screen.YOUTUBE_VIDEO)
+        assertNull(engine.cover)
+        assertEquals(600L, store.allUsage().filter { it.kind == UsageKind.YOUTUBE_VIDEO }.sumOf { it.seconds })
+    }
+
     @Test fun `counting starts again at midnight and survives a restart`() {
         store.saveRules(store.rules().with(RuleKey.SLEEP_START, 2 * 60, DAY))
         clock.now = at("23:58")

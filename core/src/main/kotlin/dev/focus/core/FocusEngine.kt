@@ -78,6 +78,8 @@ class FocusEngine(private val store: FocusStore) {
         front = foreground
         extendUsage(now)
         trackInterruption(previous, foreground, now)
+        // It was in front until now, however long ago the last event was.
+        if (previous is Foreground.Target) sessions[previous.screen.app]?.lastSeen = now
         val effects = mutableListOf<Effect>()
         when (foreground) {
             is Foreground.Target -> onTarget(foreground.screen, now, zone, effects)

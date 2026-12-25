@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -118,7 +119,7 @@ fun TodayScreen(ui: TodayUi, onTab: (Tab) -> Unit, onWarning: () -> Unit = {}, o
 private fun YouTubeCard(ui: TodayUi) = FocusCard(gap = 14.dp) {
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp)) {
         Heading("YouTube", Type.section, Modifier.alignByBaseline().weight(1f))
-        Label(ui.youtubeSpent, archivo(17.sp, 700, 1.2f), Modifier.alignByBaseline())
+        Label(ui.youtubeSpent, archivo(17.sp, 700, 1.09f), Modifier.alignByBaseline())
     }
     TokenRow(ui.limitMinutes, ui.spentMinutes, ui.reservedMinutes)
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -136,7 +137,7 @@ private fun Fact(name: String, value: String) = Row(Modifier.fillMaxWidth(), Arr
 @Composable
 private fun NumberCard(number: String, caption: String, modifier: Modifier) =
     FocusCard(modifier.fillMaxHeight().semantics(mergeDescendants = true) { }, gap = 6.dp) {
-        GiantText(number, 40.dp, 1f, 100, (-1).dp, Brasa.ink)
+        Label(number, archivo(40.dp.fixedSp(), 900, 1f, spacing = (-1).sp), Modifier.lineOf(40.dp))
         Label(caption, archivo(15.sp, 500, 1.35f), color = Brasa.muted)
     }
 
@@ -153,7 +154,7 @@ fun AttemptsCard(bars: List<TodayUi.Bar>, onClick: (() -> Unit)? = null) = Focus
     val perAttempt = 106.6.dp / most
     val small = archivo(14.sp, 400, 1.25f).copy(textAlign = TextAlign.Center)
     Row(
-        Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = Texts.chart(bars) },
+        Modifier.fillMaxWidth().heightIn(min = 156.dp).clearAndSetSemantics { contentDescription = Texts.chart(bars) },
         Arrangement.spacedBy(if (bars.size > 7) 2.dp else 8.dp),
         Alignment.Bottom,
     ) {
@@ -178,5 +179,5 @@ private fun Segment(height: Dp, color: Color) {
 @Composable
 private fun Legend(color: Color, name: String) = Row(verticalAlignment = Alignment.CenterVertically) {
     Box(Modifier.size(12.dp).clip(RoundedCornerShape(3.dp)).background(color))
-    Label(name, archivo(14.sp, 400, 1.2f), Modifier.padding(start = 6.dp))
+    Label(name, archivo(14.sp, 400, 1.09f), Modifier.padding(start = 6.dp))
 }

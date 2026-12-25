@@ -8,6 +8,7 @@ import androidx.room.Room
 import dev.focus.app.capture.CaptureMode
 import dev.focus.app.data.FocusDatabase
 import dev.focus.app.data.RoomStore
+import dev.focus.core.ClockReading
 import dev.focus.core.ClockState
 import dev.focus.core.Cover
 import dev.focus.core.FocusEngine
@@ -18,9 +19,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
+import java.io.File
 
-class FocusApp : Application() {
-    val focus: Focus by lazy { Focus.create(this) }
+open class FocusApp : Application() {
+    val focus: Focus by lazy { createFocus() }
+
+    /** Tests replace it to control the clock. */
+    protected open fun createFocus() = Focus.create(this)
 }
 
 val Context.focus: Focus get() = (applicationContext as FocusApp).focus
@@ -29,8 +34,8 @@ val Context.focus: Focus get() = (applicationContext as FocusApp).focus
 class Focus(
     db: Lazy<FocusDatabase>,
     val handler: Handler,
-    private val readClock: () -> dev.focus.core.ClockReading,
-    captureDir: java.io.File,
+    private val readClock: () -> ClockReading,
+    captureDir: File,
 ) {
     val dispatcher: CoroutineDispatcher = handler.asCoroutineDispatcher("focus")
 
@@ -66,7 +71,7 @@ class Focus(
                 db = lazy { Room.databaseBuilder(context, FocusDatabase::class.java, "focus.db").build() },
                 handler = Handler(thread.looper),
                 readClock = { PhoneClock.readPhone(context) },
-                captureDir = java.io.File(context.getExternalFilesDir(null) ?: context.filesDir, "captures"),
+                captureDir = File(context.getExternalFilesDir(null) ?: context.filesDir, "captures"),
             )
         }
     }

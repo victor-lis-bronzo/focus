@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -44,6 +45,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -56,6 +58,16 @@ fun Label(text: String, style: TextStyle, modifier: Modifier = Modifier, color: 
 @Composable
 fun Heading(text: String, style: TextStyle, modifier: Modifier = Modifier, color: Color = LocalInk.current) =
     Label(text, style, modifier.semantics { heading() }, color)
+
+/**
+ * Gives one line of text the height it would have in the browser. Compose does not go below the natural height
+ * of the letters; the approved design does.
+ */
+fun Modifier.lineOf(height: Dp) = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints.copy(minHeight = 0, maxHeight = Constraints.Infinity))
+    val line = height.roundToPx()
+    layout(placeable.width, line) { placeable.place(0, (line - placeable.height) / 2) }
+}
 
 /**
  * One line of very large text. It shrinks to the space it has, so three digits or a small window still fit.
@@ -84,7 +96,7 @@ fun GiantText(
         val wide = measurer.measure(AnnotatedString(text), style(1f), softWrap = false, maxLines = 1).size.width
         if (wide <= limit) 1f else limit / wide
     }
-    BasicText(text, Modifier.wrapContentWidth(Alignment.Start, unbounded = true), style(scale), softWrap = false, maxLines = 1)
+    BasicText(text, Modifier.lineOf(size * scale * lineHeight).wrapContentWidth(Alignment.Start, unbounded = true), style(scale), softWrap = false, maxLines = 1)
 }
 
 @Composable
@@ -136,7 +148,8 @@ fun ValueRow(name: String, value: String, onClick: (() -> Unit)? = null, valueCo
         .drawBehind {
             val y = size.height - 0.5.dp.toPx()
             drawLine(Brasa.line, Offset(0f, y), Offset(size.width, y), 1.dp.toPx())
-        },
+        }
+        .padding(bottom = 1.dp),
     horizontalArrangement = Arrangement.spacedBy(16.dp),
     verticalAlignment = Alignment.CenterVertically,
 ) {

@@ -101,7 +101,7 @@ fun AttemptScreen(
         level = level,
         bottom = {
             Column(
-                Modifier.heightIn(min = 156.dp).fillMaxWidth(),
+                Modifier.heightIn(min = if (secondsLeft > 0) 156.dp else 0.dp).fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.Bottom),
             ) {
                 if (secondsLeft > 0) {
@@ -134,7 +134,7 @@ fun AttemptScreen(
                 "${number}ª", 248.dp * scale, 0.84f, 85, (-14).dp * scale, Brasa.accent,
                 Modifier.offset(x = (-8).dp), overhang = sides,
             )
-            Label("vez hoje", archivo((52.dp * scale).fixedSp(), 800, 1f, spacing = (-1).sp), Modifier.padding(top = 4.dp))
+            Label("vez hoje", archivo((52.dp * scale).fixedSp(), 800, 1f, spacing = (-1).sp), Modifier.padding(top = 4.dp).lineOf(52.dp * scale))
         }
         Label(detail, Type.body, Modifier.padding(top = 28.dp * scale))
     }
@@ -146,7 +146,8 @@ fun BlockedScreen(heading: String, title: String, detail: String, onLeave: () ->
     bottom = { MainButton("Sair", onLeave) },
 ) { scale ->
     Heading(title, archivo((84.dp * scale).fixedSp(), 900, 0.92f, 85, (-3).sp * scale))
-    Label(detail, Type.body, Modifier.padding(top = 20.dp * scale))
+    // The last line keeps its natural height, 8 dp more than in the browser.
+    Label(detail, Type.body, Modifier.padding(top = 12.dp * scale, bottom = 8.dp * scale))
 }
 
 @Composable
@@ -155,7 +156,7 @@ fun SleepScreen(heading: String, opensAt: String, onLeave: () -> Unit) = Interru
     bottom = { MainButton("Sair", onLeave) },
 ) { scale ->
     Column(Modifier.clearAndSetSemantics { contentDescription = "Só depois das $opensAt"; heading() }) {
-        Label("Só depois das", archivo((46.dp * scale).fixedSp(), 800, 1f, spacing = (-1).sp))
+        Label("Só depois das", archivo((46.dp * scale).fixedSp(), 800, 1f, spacing = (-1).sp), Modifier.lineOf(46.dp * scale))
         GiantText(opensAt, 220.dp * scale, 0.95f, 85, (-10).dp * scale, Brasa.accent, Modifier.offset(x = (-6).dp))
     }
     Label(
@@ -198,7 +199,7 @@ fun RequestScreen(
 ) { scale ->
     CompositionLocalProvider(LocalInk provides Brasa.ink) {
         Column(Modifier.clearAndSetSemantics { contentDescription = "$day $time"; heading() }) {
-            Label(day, archivo((52.dp * scale).fixedSp(), 900, 1f, spacing = (-1).sp))
+            Label(day, archivo((52.dp * scale).fixedSp(), 900, 1f, spacing = (-1).sp), Modifier.lineOf(52.dp * scale))
             GiantText(time, 148.dp * scale, 0.95f, 80, (-7).dp * scale, Brasa.accent, Modifier.offset(x = (-4).dp))
         }
         Label(

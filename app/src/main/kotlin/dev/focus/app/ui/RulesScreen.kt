@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -53,7 +54,7 @@ fun RulesScreen(
     lineAboveTabs = true,
 ) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
-        Heading("Regras", archivo(52.sp, 900, 1f, 88, (-2).sp), Modifier.weight(1f))
+        Heading("Regras", archivo(52.sp, 900, 1f, 88, (-2).sp), Modifier.weight(1f).lineOf(with(LocalDensity.current) { 52.sp.toDp() }))
         Label(
             "Ajustes",
             archivo(16.sp, 500, 1.2f).copy(textDecoration = TextDecoration.Underline),

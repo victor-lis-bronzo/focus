@@ -87,7 +87,7 @@ fun BrasaTheme(content: @Composable () -> Unit) = CompositionLocalProvider(Local
 object Type {
     val heading = archivo(20.sp, 600, 1.3f)
     val body = archivo(20.sp, 500, 1.4f)
-    val section = archivo(20.sp, 800, 1.2f)
+    val section = archivo(20.sp, 800, 1.09f)
     val row = archivo(17.sp, 400, 1.3f)
     val rowValue = archivo(17.sp, 800, 1.3f)
     val text = archivo(17.sp, 400, 1.4f)
