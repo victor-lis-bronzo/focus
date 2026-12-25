@@ -47,6 +47,12 @@ Type: Archivo, weight 900 and slightly condensed for large numbers.
 | Sleep | "Só depois das 8h", what keeps working, only "Sair" | [[sleep-window]] |
 | Visit timer | Small strip above Instagram and YouTube after entering: time of this visit, then today | [[show-visit-timer]]. Not in the approved images |
 
+## Icon
+The bored eye, chosen by the user on 2026-12-25 from their own design: a heavy red lid over half an eye. "Ele viu você pegar o celular. E não ficou impressionado." It replaces the three bars.
+- Ground background, ink eye, accent lid. The drawing is 75% of the original, to fit the 66 dp circle that no launcher cuts.
+- The one-colour version has a gap below the lid, and the pupil is a hole.
+- The same design also proposes the eye on the attempt screen and closed on the sleep screen. Not built.
+
 ## YouTube tokens
 One square per 10 minutes. Filled red is spent, grey is free, outlined is reserved until 18:00. The count follows the daily limit, from 9 down to 3.
 
