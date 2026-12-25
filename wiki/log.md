@@ -124,4 +124,5 @@ type: log
 ## [2026-12-25] raw-source:add | Bored eye export
 - Created: [[src-bored-eye]]
 - Updated: [[focus-screens]]
-- The attempt and sleep screens now show the eye
+- The attempt and sleep screens now show the eye; seen on the emulator with fake apps
+- Images of the README made again
