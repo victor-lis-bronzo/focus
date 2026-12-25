@@ -131,3 +131,7 @@ type: log
 - Created: [[2026-12-25-allow-home-screens]], [[allow-home-screens]] (issue #23), [[avoid-false-short-video-blocks]] (issue #24), [[allow-youtube-home-in-firefox]] (issue #25, planned)
 - Updated: [[blocking-rules]], [[screen-detection]], [[first-version]], [[2026-12-25-cold-cut-and-taper]], [[block-short-videos-and-feeds]], README.md
 - Requested by the user after using 0.2.1 on the real apps; built in 0.4.0
+
+## [2026-12-25] fix | Home pages allowed in the Firefox extension
+- Updated: [[allow-youtube-home-in-firefox]], [[add-basic-firefox-blocking]], [[blocking-rules]], [[first-version]]
+- Extension 0.2.0, loaded in Firefox for the first time

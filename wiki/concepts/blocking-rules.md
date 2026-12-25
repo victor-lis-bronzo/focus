@@ -20,7 +20,7 @@ What stays reachable and what never opens, as approved in the grill ([source](..
 | TikTok, Threads | Nothing | Whole app |
 | Chrome, Samsung Internet | Everything else | Instagram, YouTube, TikTok and Threads sites |
 
-Feed and home were blocked until 0.2.1; see [[2026-12-25-allow-home-screens]]. The Firefox extension still blocks them ([[allow-youtube-home-in-firefox]]).
+Feed and home were blocked until 0.2.1; see [[2026-12-25-allow-home-screens]]. The Firefox extension follows the same rule since its 0.2.0 ([[allow-youtube-home-in-firefox]]).
 
 ## Uncertainties
 - Telling these screens apart is unproven, stories above all; FeedLock could not keep them ([[src-initial-research]]).

@@ -1,6 +1,6 @@
 # Focus para Firefox
 
-Bloqueio básico no notebook: feed, Reels e Explorar do Instagram, início e Shorts do YouTube, TikTok e Threads. Das 23h às 8h, tudo isso fecha por inteiro. Não há limites de tempo nem gráficos.
+Bloqueio básico no notebook: Reels e Explorar do Instagram, Shorts do YouTube, TikTok e Threads. O feed do Instagram e o início do YouTube ficam abertos. Das 23h às 8h, tudo isso fecha por inteiro. Não há limites de tempo nem gráficos.
 
 ## Instalar para testar
 

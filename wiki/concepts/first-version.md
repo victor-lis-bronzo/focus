@@ -38,7 +38,7 @@ What was built in the night of 2026-12-25, how it was proven and what is still a
 - Telling an open Short or Reel from a preview by its size ([[avoid-false-short-video-blocks]]), added in 0.4.0.
 - Pausing YouTube, picture-in-picture, split screen and DeX.
 - Samsung battery management over days.
-- The extension inside Firefox; only its rules were tested.
+- The extension in the user's own Firefox, signed in and in private windows. It was loaded in a separate Firefox 158 ([[allow-youtube-home-in-firefox]]).
 
 ## Decisions taken without the user
 | Subject | Choice |

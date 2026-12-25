@@ -17,7 +17,7 @@ function siteOf(host) {
   return found ? SITES[found] : null;
 }
 
-/** Returns why the page is blocked, or null: "sleep", "always", "reels", "shorts", "feed", "explore" or "home". */
+/** Returns why the page is blocked, or null: "sleep", "always", "reels", "shorts" or "explore". */
 function reasonToBlock(address, now) {
   let url;
   try {
@@ -35,13 +35,11 @@ function reasonToBlock(address, now) {
   const path = url.pathname.replace(/\/+$/, "") || "/";
   const under = (prefix) => path === prefix || path.startsWith(prefix + "/");
   if (site === "instagram") {
-    if (path === "/") return "feed";
     if (under("/reels") || under("/reel")) return "reels";
     if (under("/explore")) return "explore";
     return null;
   }
   if (!["youtube.com", "www.youtube.com", "m.youtube.com"].includes(url.hostname)) return null;
-  if (path === "/" || path === "/feed/recommended" || path === "/feed/trending") return "home";
   if (under("/shorts")) return "shorts";
   return null;
 }
