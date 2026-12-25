@@ -42,7 +42,7 @@ What was built in the night of 2026-12-25, how it was proven and what is still a
 ## Decisions taken without the user
 | Subject | Choice |
 |---|---|
-| Entering Instagram or YouTube | "Entrar mesmo assim" leads to direct or to search, since the apps open on a blocked screen, or reopen on Reels or Shorts. There are 5 s to leave that screen |
+| Entering Instagram or YouTube | "Entrar mesmo assim" leads to direct or to search, since the apps open on a blocked screen, or reopen on Reels or Shorts. There are 5 s to leave that screen; only the phone home, another limited app or a block ends the attempt to leave it sooner (since 0.2.1) |
 | Phones narrower than the approved images | Everything shrinks together to keep the proportions |
 | Attempt already in progress | Up to 60 s in another app is the same entry; the phone home always ends it; calls and alarms never do |
 | Blocked screens and the attempt count | Counted apart, per screen; they do not make the wait longer |

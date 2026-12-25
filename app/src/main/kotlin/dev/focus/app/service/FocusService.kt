@@ -13,7 +13,6 @@ import android.os.PowerManager
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
-import dev.focus.core.Screen
 import dev.focus.app.MainActivity
 import dev.focus.app.BuildConfig
 import dev.focus.app.Focus
@@ -23,6 +22,7 @@ import dev.focus.app.ui.Texts
 import dev.focus.core.Effect
 import dev.focus.core.ElementNames
 import dev.focus.core.Foreground
+import dev.focus.core.LandingSkip
 import dev.focus.core.TargetApp
 import dev.focus.core.Visit
 import java.time.Duration
@@ -47,8 +47,7 @@ class FocusService : AccessibilityService() {
 
     private var visit: Visit? = null
     private var evaluationPending = false
-    private var skipping: TargetApp? = null
-    private var skipTries = 0
+    private val landing = LandingSkip()
     private var unknownSince: Instant? = null
     private var unlocked = false
     private var lastUseSaved: Instant = Instant.EPOCH
@@ -175,9 +174,9 @@ class FocusService : AccessibilityService() {
         reportUnknown(effects, time.now)
         carryOut(effects)
         if (focus.engine.cover != null && reading.foreground is Foreground.Target) startActivity(BlockingActivity.intent(this))
-        skipLanding(reading)
+        skipLanding(reading, time.now)
         if (reading.floating && audio.isMusicActive) pauseMedia()
-        if (focus.engine.needsTicks || reading.floating || skipping != null) schedule(TICK_MILLIS)
+        if (focus.engine.needsTicks || reading.floating || landing.pending) schedule(TICK_MILLIS)
     }
 
     private fun onChoice(choice: Focus.Choice) {
@@ -190,7 +189,7 @@ class FocusService : AccessibilityService() {
         for (effect in effects) {
             when (effect) {
                 is Effect.Warn -> notice(Texts.warning(effect.screen, effect.secondsLeft))
-                is Effect.SkipLanding -> { skipping = effect.app; skipTries = 0 }
+                is Effect.SkipLanding -> landing.start(effect.app, focus.time().now)
                 Effect.GoHome -> performGlobalAction(GLOBAL_ACTION_HOME)
                 Effect.PauseMedia -> {
                     if (audio.isMusicActive) pauseMedia()
@@ -215,24 +214,15 @@ class FocusService : AccessibilityService() {
     }
 
     /** Leaves a blocked screen for direct or for search, by the app's own button and then by link. */
-    private fun skipLanding(reading: ScreenReading) {
-        val app = skipping ?: return
-        val screen = (reading.foreground as? Foreground.Target)?.screen
-        val window = reading.targetWindow
-        if (screen == null || window == null) {
-            if (reading.foreground != Foreground.Cover) skipping = null
-            return
-        }
-        if (screen.app != app || !(screen.access == Screen.Access.NEVER || screen.isUnknown) || focus.engine.cover != null) {
-            skipping = null
-            return
-        }
-        if (screen.access != Screen.Access.NEVER) return
-        skipTries++
+    private fun skipLanding(reading: ScreenReading, now: Instant) {
+        val app = reading.target
+        val step = landing.next(reading.foreground, focus.engine.cover != null, now)
+        if (step == LandingSkip.Step.WAIT || app == null) return
         val buttons = if (app == TargetApp.YOUTUBE) ElementNames.YouTube.OPEN_SEARCH else ElementNames.Instagram.OPEN_DIRECT
-        if (skipTries <= 2 && buttons.any { click(window, it) }) return
+        val window = reading.targetWindow
+        if (step == LandingSkip.Step.BUTTON && window != null && buttons.any { click(window, it) }) return
         openLink(app)
-        skipping = null
+        landing.stop()
     }
 
     private fun click(window: AppWindow, id: String): Boolean {
