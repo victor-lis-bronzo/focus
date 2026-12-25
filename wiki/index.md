@@ -53,7 +53,7 @@ updated: 2026-12-25
 - [[show-visit-timer]] — Show how long the current visit has lasted. · vertical: ui · status: in_progress · issue: #18
 - [[allow-home-screens]] — Allow the Instagram and YouTube home screens. · vertical: blocking · status: in_progress · issue: #23
 - [[avoid-false-short-video-blocks]] — Block Reels and Shorts only when one is really open. · vertical: detection · status: in_progress · issue: #24
-- [[allow-youtube-home-in-firefox]] — Open the YouTube home in the Firefox extension. · vertical: desktop · status: planned · issue: #25
+- [[allow-youtube-home-in-firefox]] — Open the YouTube home in the Firefox extension. · vertical: desktop · status: in_progress · issue: #25
 
 ## Syntheses
 - [[intervention-options]] — Means to reduce use, with evidence and caveats. · sources: 2

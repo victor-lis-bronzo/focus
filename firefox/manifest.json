@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Focus",
-  "version": "0.1.0",
-  "description": "Bloqueia Reels, Shorts, feeds e as redes no horário de sono.",
+  "version": "0.2.0",
+  "description": "Bloqueia Reels, Shorts e as redes no horário de sono.",
   "permissions": ["webNavigation", "alarms", "tabs"],
   "host_permissions": [
     "*://*.instagram.com/*",

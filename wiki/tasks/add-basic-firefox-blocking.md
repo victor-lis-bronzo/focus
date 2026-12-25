@@ -21,14 +21,16 @@ Stop the use from moving from the phone to the notebook. Basic only; limits and 
 See [[blocking-rules]], [[sleep-window]].
 
 ## Acceptance Criteria
-- [ ] Shorts, Reels, the Instagram feed and the YouTube home are blocked in Firefox
-- [ ] Instagram and YouTube are blocked from 23:00 to 08:00
+- [x] Shorts, Reels and Explore are blocked in Firefox; the home pages open since 0.2.0 ([[allow-youtube-home-in-firefox]])
+- [x] Instagram and YouTube are blocked from 23:00 to 08:00
 - [ ] Direct and YouTube search work outside those hours
 - [x] Setup and removal are documented
 
 ## Edge Cases and Errors (TDD Targets)
-- [ ] In-page navigation without a reload
+- [x] In-page navigation without a reload
 - [ ] Private windows
 
 ## Progress
 2026-12-25: The rules pass in Node. The extension was not loaded in Firefox. A permanent install needs signing by Mozilla with an account of the user. Details in [[first-version]].
+
+2026-12-25, extension 0.2.0: Loaded in a separate Firefox 158 with the real sites, signed out. Results in [[allow-youtube-home-in-firefox]]. Direct, search and private windows were not opened there.

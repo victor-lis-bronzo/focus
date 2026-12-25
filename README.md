@@ -64,7 +64,7 @@ O app ainda não é distribuído pronto: é preciso compilar. Requer **Android 1
 git clone https://github.com/victor-lis-bronzo/focus.git
 ```
 
-O passo a passo está em [Instalação](docs/instalacao.md). Para o notebook, há uma [extensão básica para Firefox](firefox/README.md), que ainda bloqueia também o feed do Instagram e o início do YouTube.
+O passo a passo está em [Instalação](docs/instalacao.md). Para o notebook, há uma [extensão básica para Firefox](firefox/README.md).
 
 ## Projeto
 

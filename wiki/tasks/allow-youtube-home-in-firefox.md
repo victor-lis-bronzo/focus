@@ -1,7 +1,7 @@
 ---
 title: "Open the YouTube home in the Firefox extension"
 type: task
-status: planned
+status: in_progress
 tags: [blocking]
 vertical: desktop
 priority: medium
@@ -17,16 +17,16 @@ updated: 2026-12-25
 # Open the YouTube home in the Firefox extension
 
 ## Context and Goal
-The extension blocks the address of the YouTube home by rule, so YouTube closes as soon as it opens. The user expects it to close only when a Short is opened. The Instagram feed is blocked the same way; whether it opens too is still to be decided.
+The extension blocks the address of the YouTube home by rule, so YouTube closes as soon as it opens. The user expects it to close only when a Short is opened. The Instagram feed is blocked the same way; the user agreed to open both.
 
 ## Acceptance Criteria
-- [ ] The YouTube home opens in Firefox outside sleep hours
-- [ ] Opening a Short is still blocked
-- [ ] Instagram Reels and Explore are still blocked
-- [ ] Sleep hours still block everything
+- [x] The YouTube home and the Instagram feed open in Firefox outside sleep hours
+- [x] Opening a Short is still blocked
+- [x] Instagram Reels and Explore are still blocked
+- [x] Sleep hours still block everything
 
 ## Edge Cases and Errors (TDD Targets)
-- [ ] Short opened without a page reload
+- [x] Short opened without a page reload
 
 ## Progress
-Not started.
+2026-12-25: Done in the extension 0.2.0. Checked in a separate Firefox 158, headless and signed out, with the real sites: both home pages and a long video open; Shorts, Reels, Explore and TikTok are blocked; a Short opened without a reload is blocked; at 02:35 everything is blocked. Not checked in the user's own Firefox.
