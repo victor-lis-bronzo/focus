@@ -112,3 +112,8 @@ type: log
 ## [2026-12-25] ui | Bored eye as the app icon
 - Updated: [[focus-screens]]
 - Checked by `IconTest`; not yet seen on a real launcher
+- Seen on the emulator launcher in 0.2.1; not yet on the phone
+
+## [2026-12-25] fix | Entering sometimes ended in the blocked screen
+- Updated: [[show-attempt-screen]], [[first-version]]
+- Present in 0.1.1 and 0.2.0, seen on the emulator; fixed in 0.2.1
