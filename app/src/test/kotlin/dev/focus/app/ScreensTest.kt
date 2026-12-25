@@ -29,6 +29,7 @@ import dev.focus.core.RuleKey
 import dev.focus.core.RuleSet
 import dev.focus.core.Screen
 import dev.focus.core.TodayStats
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -76,7 +77,15 @@ class ScreensTest {
     @Test fun sleep() = matches("sleep", EYE) { SleepScreen(Texts.nowIs(at("23:40"), zone), Texts.hour(at("08:00"), zone)) {} }
 
     @Test fun rules() = matches("rules") {
-        RulesScreen(Presenters.rules(RuleSet(today), listOf(request), at("10:00"), zone), {}, {}, {}, {})
+        // The image was approved when the feed was still blocked. Only this sentence is older than the rules.
+        val ui = Presenters.rules(RuleSet(today), listOf(request), at("10:00"), zone)
+            .copy(alwaysBlocked = "Reels, Shorts, feed, Explorar, TikTok e Threads. Vale também nos navegadores.")
+        RulesScreen(ui, {}, {}, {}, {})
+    }
+
+    @Test fun `the rules name what is always blocked`() {
+        val ui = Presenters.rules(RuleSet(today), emptyList(), at("10:00"), zone)
+        assertEquals("Reels, Shorts, Explorar, TikTok e Threads. Vale também nos navegadores.", ui.alwaysBlocked)
     }
 
     @Test fun looseningRequest() = matches("loosening-request") {

@@ -31,6 +31,7 @@ object ElementNames {
 
         /** Stories are called "reel" inside the app; Reels are called "clips". */
         val STORY = setOf("reel_viewer_root", "reel_viewer_media_layout", "reel_viewer_header", "reel_viewer_progress_bar")
+        /** The feed and direct may show a Reel in place with these names, so they count only when they take up the window. */
         val REEL_VIEWER = setOf("clips_viewer_view_pager", "clips_viewer_video_layout", "clips_video_container", "clips_viewer_container")
         val REEL_PAGER = setOf("clips_viewer_view_pager")
         val DIRECT = setOf(
@@ -43,19 +44,23 @@ object ElementNames {
         )
         val PROFILE = setOf("profile_header_container", "row_profile_header", "profile_viewpager", "profile_tab_layout")
 
-        /** Clicked to leave the feed for direct. */
+        /** Clicked to leave a blocked screen for direct. */
         val OPEN_DIRECT = listOf(DIRECT_TAB, "action_bar_inbox_button")
     }
 
     object YouTube {
-        val SHORTS = setOf("reel_progress_bar", "reel_recycler", "reel_player_page_container", "reel_watch_player")
+        /** Also used for rows of Shorts on other pages, so they count only when they take up the window. */
+        val SHORTS = setOf("reel_recycler", "reel_player_page_container", "reel_watch_player")
+
+        /** Too thin to take up the window; in the player it goes from side to side. */
+        const val SHORTS_PROGRESS = "reel_progress_bar"
         val VIDEO = setOf("watch_player", "watch_panel", "player_fragment_container", "watch_while_time_bar_view")
         val SEARCH = setOf("search_edit_text", "search_query", "search_results_container")
 
         /** Bottom bar; its first item is the home feed and the second is Shorts. */
         const val BOTTOM_BAR = "pivot_bar"
 
-        /** Clicked to leave the home feed for search. */
+        /** Clicked to leave a blocked screen for search. */
         val OPEN_SEARCH = listOf("menu_item_search", "search_button")
     }
 

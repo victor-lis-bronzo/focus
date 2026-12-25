@@ -1,5 +1,6 @@
 package dev.focus.app.service
 
+import android.graphics.Rect
 import android.view.accessibility.AccessibilityNodeInfo
 import dev.focus.core.UiNode
 
@@ -26,11 +27,14 @@ object NodeReader {
                     if (child.isVisibleToUser) children += copy(child, depth + 1)
                 }
             }
+            val bounds = Rect().also(node::getBoundsInScreen)
             return UiNode(
                 id = elementName(node.viewIdResourceName),
                 className = node.className?.toString()?.takeIf(javaClass::matches),
                 selected = node.isSelected,
                 scrollable = node.isScrollable,
+                width = bounds.width(),
+                height = bounds.height(),
                 children = children,
             )
         }

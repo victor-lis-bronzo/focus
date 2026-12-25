@@ -9,7 +9,7 @@ import org.junit.Test
 class LandingSkipTest {
     private val clock = FakeClock(at("09:00"))
     private val skip = LandingSkip().apply { start(TargetApp.INSTAGRAM, clock.now) }
-    private val feed = Foreground.Target(Screen.INSTAGRAM_FEED)
+    private val reels = Foreground.Target(Screen.INSTAGRAM_REELS)
 
     private fun next(foreground: Foreground, covered: Boolean = false) = skip.next(foreground, covered, clock.now)
 
@@ -18,32 +18,33 @@ class LandingSkipTest {
             skip.start(TargetApp.INSTAGRAM, clock.now)
             assertEquals("$between", Step.WAIT, next(between))
             clock.pass(seconds(1))
-            assertEquals("$between", Step.BUTTON, next(feed))
+            assertEquals("$between", Step.BUTTON, next(reels))
         }
     }
 
     @Test fun `the same holds for YouTube and search`() {
         skip.start(TargetApp.YOUTUBE, clock.now)
         next(Foreground.Interruption)
-        assertEquals(Step.BUTTON, next(Foreground.Target(Screen.YOUTUBE_HOME)))
+        assertEquals(Step.BUTTON, next(Foreground.Target(Screen.YOUTUBE_SHORTS)))
     }
 
     @Test fun `the link comes after two tries of the button, once`() {
-        assertEquals(listOf(Step.BUTTON, Step.BUTTON, Step.LINK), List(3) { next(feed) })
+        assertEquals(listOf(Step.BUTTON, Step.BUTTON, Step.LINK), List(3) { next(reels) })
         assertFalse(skip.pending)
-        assertEquals(Step.WAIT, next(feed))
+        assertEquals(Step.WAIT, next(reels))
     }
 
     @Test fun `a screen still loading is waited for`() {
         assertEquals(Step.WAIT, next(Foreground.Target(Screen.INSTAGRAM_UNKNOWN)))
-        assertEquals(Step.BUTTON, next(feed))
+        assertEquals(Step.BUTTON, next(reels))
     }
 
     @Test fun `it ends on an allowed screen, another limited app, a block or the phone home`() {
         val ends = listOf(
             Foreground.Target(Screen.INSTAGRAM_DIRECT) to false,
+            Foreground.Target(Screen.INSTAGRAM_FEED) to false,
             Foreground.Target(Screen.YOUTUBE_HOME) to false,
-            feed to true,
+            reels to true,
             Foreground.Launcher to false,
         )
         for ((foreground, covered) in ends) {
@@ -59,7 +60,7 @@ class LandingSkipTest {
         next(Foreground.Other)
         assertTrue(skip.pending)
         clock.pass(seconds(1))
-        assertEquals(Step.WAIT, next(feed))
+        assertEquals(Step.WAIT, next(reels))
         assertFalse(skip.pending)
     }
 }

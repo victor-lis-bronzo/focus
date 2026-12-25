@@ -39,7 +39,7 @@ object Presenters {
     fun rules(rules: RuleSet, requests: List<ChangeRequest>, now: Instant, zone: ZoneId): RulesUi {
         val today = now.atZone(zone).toLocalDate()
         fun value(key: RuleKey) = Texts.value(key, rules.effective(key, today))
-        val blocked = listOf("Reels", "Shorts", "feed", "Explorar") +
+        val blocked = listOf("Reels", "Shorts", "Explorar") +
             listOfNotNull("TikTok".takeIf { rules[RuleKey.BLOCK_TIKTOK] == 1 }, "Threads".takeIf { rules[RuleKey.BLOCK_THREADS] == 1 })
         return RulesUi(
             requests = requests.map { request ->

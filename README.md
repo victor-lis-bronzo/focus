@@ -1,8 +1,8 @@
-![Focus: bloqueia Reels, Shorts e feeds, e o direct continua aberto](docs/imagens/capa.png)
+![Focus: bloqueia Reels e Shorts, e o direct continua aberto](docs/imagens/capa.png)
 
 # Focus
 
-App para Android que bloqueia Reels, Shorts e feeds, limita vídeos longos e cria uma espera antes de cada entrada no Instagram e no YouTube. O direct, a busca do YouTube e os stories dos amigos continuam disponíveis.
+App para Android que bloqueia Reels e Shorts, limita vídeos longos e cria uma espera antes de cada entrada no Instagram e no YouTube. As telas iniciais, o direct, a busca do YouTube e os stories dos amigos continuam disponíveis.
 
 ![Android 17](https://img.shields.io/badge/Android-17-100e0e?style=flat-square)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack_Compose-e2402f?style=flat-square)
@@ -33,8 +33,8 @@ As imagens são do Focus rodando no emulador, com dados de exemplo. No contador,
 
 | Onde | Continua aberto | Fica fechado |
 |---|---|---|
-| Instagram | Direct e perfis, sem limite. Stories e Reels enviados por amigos, 10 min por dia | Feed, aba Reels, Explorar e passar para o próximo Reel |
-| YouTube | Busca, sem limite. Vídeos longos, 90 min por dia no começo | Shorts e página inicial |
+| Instagram | Feed, direct e perfis, sem limite. Stories e Reels enviados por amigos, 10 min por dia | Aba Reels, Explorar e passar para o próximo Reel |
+| YouTube | Página inicial e busca, sem limite. Vídeos longos, 90 min por dia no começo | Shorts |
 | TikTok e Threads | Nada | O app inteiro |
 | Chrome e Samsung Internet | Todos os outros sites | Os sites dessas quatro redes |
 

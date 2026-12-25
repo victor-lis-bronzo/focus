@@ -8,8 +8,9 @@ import org.junit.Test
 class DetectorTest {
     private val detector = Detector()
 
-    private fun node(id: String?, vararg children: UiNode, selected: Boolean = false) =
-        UiNode(id = id, selected = selected, children = children.toList())
+    /** Sizes in percent of the window. */
+    private fun node(id: String?, vararg children: UiNode, selected: Boolean = false, width: Int = 100, height: Int = 100) =
+        UiNode(id = id, selected = selected, width = width, height = height, children = children.toList())
 
     private fun tabs(selected: String) = node(
         "tab_bar",
@@ -60,9 +61,27 @@ class DetectorTest {
     @Test fun `tells the YouTube screens apart`() {
         assertEquals(Screen.YOUTUBE_HOME, youtube(bar(0)))
         assertEquals(Screen.YOUTUBE_SHORTS, youtube(bar(1)))
-        assertEquals(Screen.YOUTUBE_SHORTS, youtube(node("reel_progress_bar")))
+        assertEquals(Screen.YOUTUBE_SHORTS, youtube(node("reel_progress_bar", height = 1), bar(0)))
+        assertEquals(Screen.YOUTUBE_SHORTS, youtube(node("reel_recycler", node("reel_player_page_container", height = 90), height = 90), bar(0)))
         assertEquals(Screen.YOUTUBE_SEARCH, youtube(node("search_query"), bar(0)))
         assertEquals(Screen.YOUTUBE_VIDEO, youtube(node("watch_player"), bar(0)))
+    }
+
+    @Test fun `a row of Shorts on another page is not Shorts`() {
+        val card = node("reel_player_page_container", node("reel_progress_bar", width = 45, height = 1), width = 45, height = 35)
+        val row = node("reel_recycler", card, card, height = 35)
+        assertEquals(Screen.YOUTUBE_VIDEO, youtube(node("watch_player", height = 25), row))
+        assertEquals(Screen.YOUTUBE_HOME, youtube(row, bar(0)))
+        assertEquals(Screen.YOUTUBE_SEARCH, youtube(node("search_query", height = 5), row, bar(0)))
+        val grid = node("reel_recycler", card, card, card, card, height = 80)
+        assertEquals("tall, but made of small ones", Screen.YOUTUBE_HOME, youtube(grid, bar(0)))
+    }
+
+    @Test fun `a Reel playing inside the feed or a conversation is not Reels`() {
+        val reel = node("clips_video_container", height = 62)
+        assertEquals(Screen.INSTAGRAM_FEED, instagram(reel, tabs("feed_tab")))
+        assertEquals("opened from the feed", Screen.INSTAGRAM_REELS, instagram(node("clips_viewer_view_pager", height = 88), tabs("feed_tab")))
+        assertEquals(Screen.INSTAGRAM_DIRECT, instagram(node("message_list", node("clips_video_container", width = 60, height = 45))))
     }
 
     @Test fun `what it does not know is unknown`() {

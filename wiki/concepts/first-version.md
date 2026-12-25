@@ -34,7 +34,8 @@ What was built in the night of 2026-12-25, how it was proven and what is still a
 ## Not confirmed
 - The visit timer over the real apps ([[show-visit-timer]]), added in 0.2.0.
 - Every element name of Instagram, YouTube, Chrome and Samsung Internet.
-- Skipping the feed or the YouTube home with a click or a link.
+- Skipping Reels, Shorts or Explore with a click or a link.
+- Telling an open Short or Reel from a preview by its size ([[avoid-false-short-video-blocks]]), added in 0.4.0.
 - Pausing YouTube, picture-in-picture, split screen and DeX.
 - Samsung battery management over days.
 - The extension inside Firefox; only its rules were tested.
@@ -42,7 +43,7 @@ What was built in the night of 2026-12-25, how it was proven and what is still a
 ## Decisions taken without the user
 | Subject | Choice |
 |---|---|
-| Entering Instagram or YouTube | "Entrar mesmo assim" leads to direct or to search, since the apps open on a blocked screen, or reopen on Reels or Shorts. There are 5 s to leave that screen; only the phone home, another limited app or a block ends the attempt to leave it sooner (since 0.2.1) |
+| Entering Instagram or YouTube | "Entrar mesmo assim" leads to direct or to search, when the app reopened on Reels, Shorts or Explore; before 0.4.0, also from the feed and the YouTube home. There are 5 s to leave that screen; only the phone home, another limited app or a block ends the attempt to leave it sooner (since 0.2.1) |
 | Phones narrower than the approved images | Everything shrinks together to keep the proportions |
 | Attempt already in progress | Up to 60 s in another app is the same entry; the phone home always ends it; calls and alarms never do |
 | Blocked screens and the attempt count | Counted apart, per screen; they do not make the wait longer |
