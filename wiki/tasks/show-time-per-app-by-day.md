@@ -37,3 +37,5 @@ Focus already stores the time in Instagram and YouTube separately, so past days 
 2026-12-26: Built in 0.6.0. A day in the history opens a page with the total, the pie chart and the attempts; "Hoje" shows the chart at once. Instagram is red and YouTube is blue, checked for colour-blind people on the card colour. A very small slice is drawn with at least 6 degrees; the text keeps the exact value.
 
 Only Instagram and YouTube are measured. Every app on the phone would need Android's usage access permission.
+
+2026-12-26: Confirmed on the real phone with 0.6.0. The attempts broke in the middle of a line with larger numbers; since 0.6.1, given up and entered have a line each.

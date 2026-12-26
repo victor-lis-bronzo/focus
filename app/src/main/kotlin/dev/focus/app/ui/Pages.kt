@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.focus.app.capture.CaptureMode
 import dev.focus.app.capture.CaptureTarget
+import dev.focus.core.AttemptCount
 import dev.focus.core.Baseline
 import dev.focus.core.DayStats
 import dev.focus.core.RuleKey
@@ -240,8 +241,8 @@ fun HistoryScreen(days: List<DayStats>, incomplete: Set<LocalDate>, onBack: () -
         }
         Column {
             Heading("Tentativas no período", Type.section)
-            ValueRow("Instagram", Texts.attempts(used.map { it.instagram }.reduce { a, b -> a + b }))
-            ValueRow("YouTube", Texts.attempts(used.map { it.youtube }.reduce { a, b -> a + b }))
+            AttemptsRow("Instagram", used.map { it.instagram }.reduce { a, b -> a + b })
+            AttemptsRow("YouTube", used.map { it.youtube }.reduce { a, b -> a + b })
             ValueRow("Sem entrada", "${used.sumOf { it.blocked }}")
         }
         if (period == Period.TODAY) {
@@ -268,8 +269,8 @@ fun DayScreen(day: DayStats, incomplete: Boolean, onBack: () -> Unit) = Page(Tex
     AppsCard(day)
     Column {
         Heading("Tentativas", Type.section)
-        ValueRow("Instagram", Texts.attempts(day.instagram))
-        ValueRow("YouTube", Texts.attempts(day.youtube))
+        AttemptsRow("Instagram", day.instagram)
+        AttemptsRow("YouTube", day.youtube)
         ValueRow("Sem entrada", "${day.blocked}")
     }
 }
@@ -285,6 +286,10 @@ private fun weeks(days: List<DayStats>, incomplete: Set<LocalDate>) =
             incomplete = week.any { it.day in incomplete },
         )
     }
+
+/** Each count has its own line, so large numbers never break in the middle. */
+@Composable
+private fun AttemptsRow(name: String, count: AttemptCount) = ValueRow(name, Texts.attempts(count).replace(", ", "\n"))
 
 @Composable
 private fun TimeRow(name: String, seconds: Long, before: Long) =
