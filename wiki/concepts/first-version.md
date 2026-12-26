@@ -27,6 +27,7 @@ What was built in the night of 2026-12-25, how it was proven and what is still a
 |---|---|
 | Unit tests with a fake clock | Limits, 18:00 reserve, pause, weekly cut, day change, sleep, waking at 06:30 and 10:30, waits, 24 h requests, date and zone changes, reboot |
 | Image comparison | The seven Brasa screens against the approved images, each under 4% different pixels |
+| Image comparison, 0.7.0 | The nine screens of [[src-app-choice]], each under 4%. Lines may be up to 6 dp higher or lower than in the image, 16 in Today and 24 in Day, because Android gives them another height; the words are checked apart |
 | Simulated structures with Room and the blocking screen | Detector, rules, database and cover together |
 | Screen sizes | Today and Settings at 320, 360, 384 and 412 dp, with normal and large font: no broken numbers, nothing cut or overlapping |
 | Emulator, Android 17, size of the S25 Ultra (384 × 832 dp), fake apps | Install from a file, denied access and its release, update keeping the permission, blocking, wait, redirect to direct and search, next Reel, incoming call, stories pause, warning, sleep, browser sites, capture, date change, reboot |

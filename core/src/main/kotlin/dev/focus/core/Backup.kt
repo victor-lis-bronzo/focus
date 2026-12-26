@@ -25,6 +25,9 @@ object BackupRules {
      * - Open requests start their 24 h again.
      */
     fun restore(store: FocusStore, backup: Backup, now: Instant, today: LocalDate) = store.transaction {
+        // Also apps already removed, so that their history keeps its name.
+        val names = backup.rules.values.keys.filterIsInstance<AppLimit>().filter { it !in store.rules().values }
+        store.saveRules(names.fold(store.rules()) { rules, key -> rules.with(key, AppLimit.NONE, today) })
         // Without a limit here, the sleep option has nothing to loosen yet.
         val chosen = backup.rules.chosenApps().values.filter { store.rules()[AppLimit(it)] == AppLimit.NONE }
         for (app in chosen) store.saveRules(store.rules().with(AppSleep(app), backup.rules[AppSleep(app)], today))

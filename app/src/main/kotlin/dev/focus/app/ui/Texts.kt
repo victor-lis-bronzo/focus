@@ -99,9 +99,20 @@ object Texts {
         return when (cover.reason) {
             LimitReason.PAUSE -> "Você usou um bloco inteiro. O próximo abre $next."
             LimitReason.RESERVED -> "Um terço do dia fica guardado para depois das 18h."
-            LimitReason.DAY -> if (next == null) "O limite por dia é zero." else "O tempo de hoje foi todo usado. Abre de novo $next."
+            LimitReason.DAY -> if (next == null) "O limite por dia é zero." else "${usedUp(cover.dayMinutes)} Abre de novo $next."
         }
     }
+
+    private fun usedUp(minutes: Int?) = when {
+        minutes == null -> "O tempo de hoje foi todo usado."
+        minutes < 60 -> "Os $minutes minutos de hoje foram todos usados."
+        minutes < 120 -> "A ${hours(minutes)} de hoje foi toda usada."
+        else -> "As ${hours(minutes)} de hoje foram todas usadas."
+    }
+
+    /** What happens when the request is not confirmed. */
+    fun unchanged(request: ChangeRequest) =
+        if (request.key is AppLimit) "continua ${if (request.oldValue > 0) "em " else ""}${limit(request.oldValue)}." else "nada muda."
 
     fun warning(screen: Place, seconds: Long): String {
         val chosen = screen.app as? ChosenApp

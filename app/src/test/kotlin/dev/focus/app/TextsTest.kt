@@ -7,6 +7,8 @@ import dev.focus.core.AttemptCount
 import dev.focus.core.ChangeRequest
 import dev.focus.core.ChosenApp
 import dev.focus.core.ChosenPlace
+import dev.focus.core.Cover
+import dev.focus.core.LimitReason
 import dev.focus.core.Rule
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -52,6 +54,12 @@ class TextsTest {
         assertEquals("Você pediu 1 hora de Filmes por dia, em vez de 30 min.", Texts.requestSummary(request(AppLimit(films), 30, 60)))
         assertEquals("Você pediu para tirar o Filmes da lista.", Texts.requestSummary(request(AppLimit(films), 30, AppLimit.NONE)))
         assertEquals("Você pediu para o Filmes não fechar no sono.", Texts.requestSummary(request(AppSleep(films), 1, 0)))
+        assertEquals("continua em 30 min.", Texts.unchanged(request(AppLimit(films), 30, 60)))
+        assertEquals("continua sempre bloqueado.", Texts.unchanged(request(AppLimit(films), 0, 60)))
+        fun over(minutes: Int) = Texts.limitDetail(Cover.Limit(ChosenPlace(films), LimitReason.DAY, at("00:00", DAY.plusDays(1)), minutes), at("09:00"), ZONE)
+        assertEquals("Os 45 minutos de hoje foram todos usados. Abre de novo amanhã.", over(45))
+        assertEquals("A 1h30 de hoje foi toda usada. Abre de novo amanhã.", over(90))
+        assertEquals("As 2 horas de hoje foram todas usadas. Abre de novo amanhã.", over(120))
         assertEquals("Faltam 10 min de Filmes hoje.", Texts.warning(ChosenPlace(films), 600))
         assertEquals("Das 23h às 8h e 1 hora depois de acordar", Texts.sleepTimes(23 * 60, 8 * 60, 60))
         assertEquals("Das 23h às 8h", Texts.sleepTimes(23 * 60, 8 * 60, 0))

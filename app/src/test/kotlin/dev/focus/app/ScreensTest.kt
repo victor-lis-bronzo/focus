@@ -86,6 +86,17 @@ class ScreensTest {
 
     @Test fun attemptAfter() = matches("attempt-after", EYE) { Attempt(0) }
 
+    /** Games and films open with the phone on its side. */
+    @Config(qualifiers = "w832dp-h384dp-land-xhdpi")
+    @Test fun attemptOnItsSide() {
+        compose.setContent { BrasaTheme { Attempt(0) } }
+        val detail = compose.onNodeWithText(Texts.attemptDetail(attempt)).fetchSemanticsNode()
+        val leave = compose.onNodeWithText("Sair").fetchSemanticsNode()
+        assertTrue("nothing is cut", detail.boundsInRoot.height >= detail.size.height && detail.boundsInRoot.bottom <= leave.boundsInRoot.top)
+        val out = File(System.getProperty("focus.repo")!!, "app/build/screens").apply { mkdirs() }
+        File(out, "attempt-side.png").outputStream().use { compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
     @Test fun blocked() = matches("blocked") {
         val cover = Cover.Never(Screen.INSTAGRAM_REELS, 4)
         BlockedScreen(Texts.blockedHeading(cover.screen), "Aqui não tem entrada.", Texts.blockedDetail(cover)) {}
@@ -119,12 +130,12 @@ class ScreensTest {
         val waiting = ChangeRequest(AppLimit(films), 30, 60, at("09:12"), id = 1)
         RequestScreen(
             Texts.requestSummary(waiting), Texts.requestDay(waiting, at("10:00"), zone), Texts.hour(waiting.confirmableAt, zone),
-            false, {}, {}, {},
+            false, Texts.unchanged(waiting), {}, {}, {},
         )
     }
 
     @Test fun limitOver() = matches("over", CHOICE) {
-        val cover = Cover.Limit(ChosenPlace(game), LimitReason.DAY, at("00:00", today.plusDays(1)))
+        val cover = Cover.Limit(ChosenPlace(game), LimitReason.DAY, at("00:00", today.plusDays(1)), 45)
         BlockedScreen(Texts.limitHeading(cover.screen), Texts.limitTitle(cover.reason), Texts.limitDetail(cover, at("14:00"), zone)) {}
     }
 
@@ -168,7 +179,7 @@ class ScreensTest {
         val now = at("10:00")
         RequestScreen(
             Texts.requestSummary(request), Texts.requestDay(request, now, zone), Texts.hour(request.confirmableAt, zone),
-            request.canConfirm(now), {}, {}, {},
+            request.canConfirm(now), Texts.unchanged(request), {}, {}, {},
         )
     }
 

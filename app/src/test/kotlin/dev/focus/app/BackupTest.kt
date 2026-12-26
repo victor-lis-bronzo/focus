@@ -92,6 +92,19 @@ class BackupTest {
         }
     }
 
+    @Test fun `an app already removed keeps its name in the history`() {
+        val game = ChosenApp("com.game", "Jogo")
+        val store = roomStore().apply {
+            RuleBook(this).limit(game, 45, true, now, today)
+            saveRules(rules().with(AppLimit(game), AppLimit.NONE, today))
+            addUsage(UsageSegment(ChosenUsage(game), at("09:01"), 600))
+        }
+        val restored = roomStore()
+        BackupRules.restore(restored, BackupFile.read(file(store)), now, today)
+        assertEquals("Jogo", (restored.usage(at("00:00"), now).single().kind as ChosenUsage).app.label)
+        assertTrue(restored.rules().chosenApps().isEmpty())
+    }
+
     @Test fun `a file from before the chosen apps is still read`() {
         val old = JSONObject(file(full())).put("format", 1).apply { remove("apps") }.toString()
         assertEquals(10, BackupFile.read(old).rules[RuleKey.YOUTUBE_PER_TIME])
