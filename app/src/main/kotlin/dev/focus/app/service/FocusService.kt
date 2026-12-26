@@ -7,6 +7,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.graphics.Rect
 import android.media.AudioManager
 import android.net.Uri
 import android.os.PowerManager
@@ -21,10 +22,15 @@ import dev.focus.app.focus
 import dev.focus.app.ui.Texts
 import dev.focus.core.Effect
 import dev.focus.core.ElementNames
+import dev.focus.core.FeedStop
 import dev.focus.core.Foreground
 import dev.focus.core.LandingSkip
+import dev.focus.core.Screen
+import dev.focus.core.SleepWindow
 import dev.focus.core.TargetApp
+import dev.focus.core.UiNode
 import dev.focus.core.Visit
+import dev.focus.core.WakeWatch
 import java.time.Duration
 import java.time.Instant
 
@@ -43,14 +49,14 @@ class FocusService : AccessibilityService() {
     private val audio by lazy { getSystemService(AudioManager::class.java) }
 
     private val banner by lazy { Banner(this) }
+    private val feedPanel by lazy { FeedPanel(this) }
     private val timer by lazy { VisitTimer(this) }
 
     private var visit: Visit? = null
     private var evaluationPending = false
     private val landing = LandingSkip()
     private var unknownSince: Instant? = null
-    private var unlocked = false
-    private var lastUseSaved: Instant = Instant.EPOCH
+    private val waking by lazy { WakeWatch(focus.store) }
     private var receiverOn = false
 
     private val evaluation = Runnable {
@@ -86,14 +92,11 @@ class FocusService : AccessibilityService() {
         receiverOn = true
         focus.serviceRunning.value = true
         focus.handler.post {
-            val restarted = focus.store.clock()?.bootCount
+            val lastBoot = focus.store.clock()?.bootCount
             val time = focus.time()
-            markDaysWithoutService(restarted == time.bootCount, time.now)
-            unlocked = !keyguard.isKeyguardLocked
-            if (unlocked) {
-                // After a restart the service starts later than the unlock and would miss it.
-                if (restarted != null && restarted != time.bootCount) onUnlocked() else used(time.now, always = true)
-            }
+            markDaysWithoutService(lastBoot == time.bootCount, time.now)
+            // The service may start later than the unlock and would miss it.
+            if (power.isInteractive && !keyguard.isKeyguardLocked) waking.inUse(time.now)
         }
         schedule(0)
     }
@@ -129,6 +132,7 @@ class FocusService : AccessibilityService() {
         unregisterReceiver(screenEvents)
         banner.hide()
         timer.hide()
+        feedPanel.hide()
         focus.serviceRunning.value = false
         focus.onUserChoice = null
         focus.handler.removeCallbacks(evaluation)
@@ -161,12 +165,14 @@ class FocusService : AccessibilityService() {
         val time = focus.time()
         if (!power.isInteractive || keyguard.isKeyguardLocked) {
             carryOut(focus.engine.show(Foreground.Other, time.now, time.zone))
+            hideFeedPanel()
             return
         }
-        used(time.now)
+        waking.inUse(time.now)
         val reading = reader.read(reader.windows(this))
         if (BuildConfig.CAPTURE_MODE && captureInProgress(reading, time.now)) {
             carryOut(focus.engine.show(Foreground.Other, time.now, time.zone))
+            hideFeedPanel()
             schedule(TICK_MILLIS)
             return
         }
@@ -175,6 +181,7 @@ class FocusService : AccessibilityService() {
         carryOut(effects)
         if (focus.engine.cover != null && reading.foreground is Foreground.Target) startActivity(BlockingActivity.intent(this))
         skipLanding(reading, time.now)
+        stopFeed(reading)
         if (reading.floating && audio.isMusicActive) pauseMedia()
         if (focus.engine.needsTicks || reading.floating || landing.pending) schedule(TICK_MILLIS)
     }
@@ -211,6 +218,44 @@ class FocusService : AccessibilityService() {
         mainExecutor.execute {
             if (receiverOn && next != null) timer.show(next) else timer.hide()
         }
+    }
+
+    private fun stopFeed(reading: ScreenReading) {
+        val root = reading.targetWindow?.root
+        val tree = reading.tree
+        val onFeed = (reading.foreground as? Foreground.Target)?.screen == Screen.INSTAGRAM_FEED && focus.engine.cover == null
+        if (!onFeed || root == null || tree == null) return hideFeedPanel()
+        when (val step = FeedStop.step(tree)) {
+            is FeedStop.Step.Cover -> {
+                val window = Rect().also(root::getBoundsInScreen)
+                val area = Rect(window.left, step.top, window.right, step.bottom)
+                mainExecutor.execute { if (receiverOn) feedPanel.show(area) }
+                // The row may be only partly in sight.
+                if (scrollBack(root, tree)) schedule(SCROLL_MILLIS)
+            }
+            // The panel stays where it was until the stories are back.
+            FeedStop.Step.ScrollBack -> if (scrollBack(root, tree)) schedule(SCROLL_MILLIS) else hideFeedPanel()
+            null -> hideFeedPanel()
+        }
+    }
+
+    private fun hideFeedPanel() = mainExecutor.execute { feedPanel.hide() }
+
+    /** Lists offer this action only while there is something above. */
+    private fun scrollBack(root: AccessibilityNodeInfo, tree: UiNode): Boolean {
+        val list = feedList(root, tree) ?: return false
+        val back = AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD
+        return back in list.actionList && list.performAction(back.id)
+    }
+
+    private fun feedList(root: AccessibilityNodeInfo, tree: UiNode): AccessibilityNodeInfo? {
+        val pending = ArrayDeque(listOf(root))
+        while (pending.isNotEmpty()) {
+            val node = pending.removeFirst()
+            if (FeedStop.isList(NodeReader.readAlone(node), tree)) return node
+            for (index in 0 until node.childCount) node.getChild(index)?.takeIf { it.isVisibleToUser }?.let(pending::add)
+        }
+        return null
     }
 
     /** Leaves a blocked screen for direct or for search, by the app's own button and then by link. */
@@ -278,25 +323,14 @@ class FocusService : AccessibilityService() {
     }
 
     private fun onUnlocked() {
-        if (unlocked) return
-        unlocked = true
-        val now = focus.time().now
-        focus.store.saveWakeState(focus.store.wakeState().unlocked(now))
-        lastUseSaved = now
+        waking.inUse(focus.time().now)
         schedule(0)
     }
 
     private fun onScreenOff() {
         val time = focus.time()
-        if (unlocked) used(time.now, always = true)
-        unlocked = false
+        waking.screenOff(time.now, SleepWindow(focus.store.rules(), time.zone).isNight(time.now))
         carryOut(focus.engine.screenOff(time.now, time.zone))
-    }
-
-    private fun used(now: Instant, always: Boolean = false) {
-        if (!always && Duration.between(lastUseSaved, now) < USE_SAVED_EVERY) return
-        lastUseSaved = now
-        focus.store.saveWakeState(focus.store.wakeState().used(now))
     }
 
     /** In the same boot, a long silence before this start means that the service was off, not the phone. */
@@ -321,8 +355,8 @@ class FocusService : AccessibilityService() {
 
     private companion object {
         const val TICK_MILLIS = 1_000L
+        const val SCROLL_MILLIS = 300L
         val UNKNOWN_FOR: Duration = Duration.ofSeconds(5)
-        val USE_SAVED_EVERY: Duration = Duration.ofMinutes(5)
         val SERVICE_GAP: Duration = Duration.ofMinutes(30)
     }
 }

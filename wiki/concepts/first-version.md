@@ -6,7 +6,7 @@ tags: [architecture, detection]
 sources: []
 related: ["[[architecture]]", "[[screen-detection]]", "[[local-database]]", "[[recognise-instagram-and-youtube-screens]]"]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # First version
@@ -36,6 +36,7 @@ What was built in the night of 2026-12-25, how it was proven and what is still a
 - Every element name of Instagram, YouTube, Chrome and Samsung Internet.
 - Skipping Reels, Shorts or Explore with a click or a link.
 - Telling an open Short or Reel from a preview by its size ([[avoid-false-short-video-blocks]]), added in 0.4.0.
+- Finding the row of stories and covering the posts below it ([[stop-instagram-feed-at-stories]]), and waking after a real night ([[detect-waking-reliably]]), both added in 0.5.0.
 - Pausing YouTube, picture-in-picture, split screen and DeX.
 - Samsung battery management over days.
 - The extension in the user's own Firefox, signed in and in private windows. It was loaded in a separate Firefox 158 ([[allow-youtube-home-in-firefox]]).

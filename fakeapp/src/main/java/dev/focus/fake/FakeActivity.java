@@ -39,6 +39,9 @@ public class FakeActivity extends Activity {
         page.addView(label(View.NO_ID, "SEGREDO " + screen));
         switch (screen) {
             case "feed": tabs(page, R.id.feed_tab); break;
+            case "longfeed": longFeed(page, R.id.reels_tray_container, 0); break;
+            case "longfeedrenamed": longFeed(page, R.id.renamed_row, 0); break;
+            case "longfeeddown": longFeed(page, R.id.reels_tray_container, 6); break;
             case "reels": tabs(page, R.id.clips_tab); break;
             case "explore": tabs(page, R.id.search_tab); break;
             case "profile": tabs(page, R.id.profile_tab); break;
@@ -59,6 +62,41 @@ public class FakeActivity extends Activity {
             default: page.addView(label(R.id.something_new, "novo"));
         }
         setContentView(page);
+    }
+
+    /** Stories that scroll sideways and open, then posts, like a real feed. */
+    private void longFeed(LinearLayout page, int storiesId, int first) {
+        int height = getWindowManager().getCurrentWindowMetrics().getBounds().height();
+        ListView list = new ListView(this);
+        list.setAdapter(new android.widget.BaseAdapter() {
+            @Override public int getCount() { return 40; }
+            @Override public Object getItem(int position) { return position; }
+            @Override public long getItemId(int position) { return position; }
+            @Override public int getViewTypeCount() { return 2; }
+            @Override public int getItemViewType(int position) { return position == 0 ? 0 : 1; }
+            @Override public View getView(int position, View old, android.view.ViewGroup parent) {
+                if (position > 0) {
+                    TextView post = label(View.NO_ID, "SEGREDO post " + position);
+                    post.setMinHeight(height / 2);
+                    return post;
+                }
+                LinearLayout row = new LinearLayout(FakeActivity.this);
+                for (int i = 1; i <= 12; i++) {
+                    TextView story = label(View.NO_ID, "story " + i);
+                    story.setHeight(height / 8);
+                    story.setOnClickListener(v -> show("story"));
+                    row.addView(story);
+                }
+                android.widget.HorizontalScrollView stories = new android.widget.HorizontalScrollView(FakeActivity.this);
+                stories.setId(storiesId);
+                stories.addView(row);
+                return stories;
+            }
+        });
+        page.addView(list, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+        tabs(page, R.id.feed_tab);
+        page.setFitsSystemWindows(true);
+        list.setSelection(first);
     }
 
     private void sized(LinearLayout page, int id, float width, float height) {

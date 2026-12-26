@@ -31,6 +31,10 @@ object ElementNames {
 
         /** Stories are called "reel" inside the app; Reels are called "clips". */
         val STORY = setOf("reel_viewer_root", "reel_viewer_media_layout", "reel_viewer_header", "reel_viewer_progress_bar")
+
+        /** Row of stories at the top of the feed. */
+        val STORIES = setOf("reels_tray_container")
+
         /** The feed and direct may show a Reel in place with these names, so they count only when they take up the window. */
         val REEL_VIEWER = setOf("clips_viewer_view_pager", "clips_viewer_video_layout", "clips_video_container", "clips_viewer_container")
         val REEL_PAGER = setOf("clips_viewer_view_pager")

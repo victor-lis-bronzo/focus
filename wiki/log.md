@@ -146,3 +146,7 @@ type: log
 ## [2026-12-26] task | Feedback after a day with 0.4.0
 - Created: [[stop-instagram-feed-at-stories]] (issue #32), [[detect-waking-reliably]] (issue #33), [[show-time-per-app-by-day]] (issue #34), [[choose-apps-to-limit]] (issue #35)
 - Requested by the user after using the app on the phone; nothing built yet
+
+## [2026-12-26] fix | Waking noticed and the Instagram feed stopped at the stories
+- Updated: [[stop-instagram-feed-at-stories]], [[detect-waking-reliably]], [[blocking-rules]], [[sleep-window]], [[screen-detection]], [[first-version]], [[2026-12-25-allow-home-screens]], README.md
+- Built in 0.5.0; not confirmed on the real apps

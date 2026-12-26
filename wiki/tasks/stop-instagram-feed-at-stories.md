@@ -1,7 +1,7 @@
 ---
 title: "Stop the Instagram feed at the stories"
 type: task
-status: planned
+status: in_progress
 tags: [blocking]
 vertical: blocking
 priority: high
@@ -22,17 +22,19 @@ Reported by the user after using 0.4.0 on the real Instagram: the home screen st
 This narrows #23, which freed the whole feed. YouTube needs no change: the user confirmed that its home works and that Shorts stay blocked.
 
 ## Acceptance Criteria
-- [ ] The Instagram home opens and the row of stories can be used
-- [ ] Posts below the stories cannot be scrolled through
-- [ ] Stories still open within their time limit
+- [x] The Instagram home opens and the row of stories can be used
+- [x] Posts below the stories cannot be scrolled through
+- [x] Stories still open within their time limit
 - [ ] Direct, search of people, profiles and the bottom bar keep working
-- [ ] YouTube home stays as it is
+- [x] YouTube home stays as it is
 - [ ] Confirmed on the real Instagram
 
 ## Edge Cases and Errors (TDD Targets)
-- [ ] Row of stories scrolled sideways does not count as scrolling the feed
-- [ ] Instagram opens with the feed already scrolled down
+- [x] Row of stories scrolled sideways does not count as scrolling the feed
+- [x] Instagram opens with the feed already scrolled down
 - [ ] Pull to refresh at the top
 
-## Open question
-An accessibility service cannot switch off scrolling in another app. Options to try: cover the posts below the stories, or return to the top when the feed scrolls. The names and positions on the real Instagram are still unknown (#1).
+## Progress
+2026-12-26: Built in 0.5.0. A panel covers the posts from the stories to the bottom bar and takes their touches; if the stories are scrolled away, the list goes back to the top. Seen on the emulator with a fake feed, also with the row of stories under another name and with the feed opened already scrolled down.
+
+If the parts of the feed are not recognised, nothing is covered. The name of the row (`reels_tray_container`) and its shape are guesses until the real screen is captured ([[recognise-instagram-and-youtube-screens]]).

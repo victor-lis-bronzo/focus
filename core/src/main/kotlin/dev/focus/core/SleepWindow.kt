@@ -28,6 +28,8 @@ class SleepWindow(
         return nightEnd(until) ?: until
     }
 
+    fun isNight(now: Instant) = nightEnd(now) != null
+
     private fun nightEnd(at: Instant): Instant? {
         val local = at.atZone(zone)
         val time = local.toLocalTime()

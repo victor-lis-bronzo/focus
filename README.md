@@ -33,7 +33,7 @@ As imagens são do Focus rodando no emulador, com dados de exemplo. No contador,
 
 | Onde | Continua aberto | Fica fechado |
 |---|---|---|
-| Instagram | Feed, direct e perfis, sem limite. Stories e Reels enviados por amigos, 10 min por dia | Aba Reels, Explorar e passar para o próximo Reel |
+| Instagram | Direct e perfis, sem limite. O feed para nos stories. Stories e Reels enviados por amigos, 10 min por dia | Aba Reels, Explorar e passar para o próximo Reel |
 | YouTube | Página inicial e busca, sem limite. Vídeos longos, 90 min por dia no começo | Shorts |
 | TikTok e Threads | Nada | O app inteiro |
 | Chrome e Samsung Internet | Todos os outros sites | Os sites dessas quatro redes |

@@ -40,7 +40,7 @@ class CaptureMode(private val dir: File) {
         dir.mkdirs()
         val file = File(dir, "${target.name.lowercase()}.json")
         val json = JSONObject()
-            .put("format", 2)
+            .put("format", 3)
             .put("screen", target.name)
             .put("app_version", version)
             .put("recognised_as", recognisedAs)
@@ -55,7 +55,7 @@ class CaptureMode(private val dir: File) {
     private fun encode(node: UiNode): JSONObject = JSONObject().apply {
         node.id?.let { put("id", it) }
         node.className?.let { put("class", it) }
-        put("width", node.width).put("height", node.height)
+        put("width", node.width).put("height", node.height).put("top", node.top)
         if (node.selected) put("selected", true)
         if (node.scrollable) put("scrollable", true)
         if (node.children.isNotEmpty()) put("children", JSONArray(node.children.map(::encode)))
