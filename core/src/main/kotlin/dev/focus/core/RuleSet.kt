@@ -6,10 +6,18 @@ import java.time.temporal.ChronoUnit
 private const val MINUTES_PER_DAY = 24 * 60
 
 /**
- * Everything the user can configure, stored as whole numbers.
+ * Something the user can configure, stored as a whole number under [key].
  * [looseness] orders the values: a change to a looser value has to wait.
  */
-enum class RuleKey(val default: Int, val choices: List<Int>, private val direction: Direction) {
+sealed interface Rule {
+    val key: String
+    val default: Int
+    val choices: List<Int>
+    fun looseness(value: Int): Int
+    fun isLooser(newValue: Int, than: Int) = looseness(newValue) > looseness(than)
+}
+
+enum class RuleKey(override val default: Int, override val choices: List<Int>, private val direction: Direction) : Rule {
     YOUTUBE_DAILY(90, (0..180 step 15).toList(), Direction.HIGHER_IS_LOOSER),
     YOUTUBE_PER_TIME(20, (5..60 step 5).toList(), Direction.HIGHER_IS_LOOSER),
     YOUTUBE_PAUSE(60, (15..180 step 15).toList(), Direction.LOWER_IS_LOOSER),
@@ -30,13 +38,13 @@ enum class RuleKey(val default: Int, val choices: List<Int>, private val directi
 
     enum class Direction { HIGHER_IS_LOOSER, LOWER_IS_LOOSER, LATER_IS_LOOSER }
 
-    fun looseness(value: Int): Int = when (direction) {
+    override val key get() = name
+
+    override fun looseness(value: Int): Int = when (direction) {
         Direction.HIGHER_IS_LOOSER -> value
         Direction.LOWER_IS_LOOSER -> -value
         Direction.LATER_IS_LOOSER -> (value + MINUTES_PER_DAY / 2) % MINUTES_PER_DAY
     }
-
-    fun isLooser(newValue: Int, than: Int) = looseness(newValue) > looseness(than)
 }
 
 /**
@@ -46,12 +54,12 @@ enum class RuleKey(val default: Int, val choices: List<Int>, private val directi
 data class RuleSet(
     val programStart: LocalDate,
     val youtubeSetWeek: Int = 0,
-    val values: Map<RuleKey, Int> = emptyMap(),
+    val values: Map<Rule, Int> = emptyMap(),
 ) {
     /** Stored value, or the default. For the YouTube day use [effective], which applies the weekly cut. */
-    operator fun get(key: RuleKey): Int = values[key] ?: key.default
+    operator fun get(key: Rule): Int = values[key] ?: key.default
 
-    fun effective(key: RuleKey, today: LocalDate): Int {
+    fun effective(key: Rule, today: LocalDate): Int {
         val stored = get(key)
         if (key != RuleKey.YOUTUBE_DAILY) return stored
         val cuts = (weekOf(today) - youtubeSetWeek).coerceAtLeast(0)
@@ -59,7 +67,7 @@ data class RuleSet(
         return maxOf(floor, stored - cuts * get(RuleKey.YOUTUBE_WEEKLY_CUT))
     }
 
-    fun with(key: RuleKey, value: Int, today: LocalDate): RuleSet = when (key) {
+    fun with(key: Rule, value: Int, today: LocalDate): RuleSet = when (key) {
         RuleKey.YOUTUBE_DAILY -> copy(youtubeSetWeek = weekOf(today), values = values + (key to value))
         // Freeze the day at today's value first, otherwise the new cut would rewrite past weeks.
         RuleKey.YOUTUBE_WEEKLY_CUT -> copy(

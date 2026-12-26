@@ -25,7 +25,7 @@ class LandingSkip {
         // While the cover closes Android may report no window, or another one, for an instant. The user did not leave.
         val screen = (foreground as? Foreground.Target)?.screen ?: return Step.WAIT
         if (screen.app != app || covered) return stop()
-        if (screen.isUnknown) return Step.WAIT
+        if (screen is Screen && screen.isUnknown) return Step.WAIT
         if (screen.access != Screen.Access.NEVER) return stop()
         tries++
         if (tries <= BUTTON_TRIES) return Step.BUTTON

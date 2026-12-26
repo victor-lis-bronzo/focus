@@ -14,7 +14,7 @@ enum class AttemptOutcome {
 
 data class Attempt(
     val at: Instant,
-    val screen: Screen,
+    val screen: Place,
     val outcome: AttemptOutcome,
     val waitedSeconds: Int = 0,
     val id: Long = 0,
