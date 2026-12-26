@@ -6,6 +6,7 @@
     <item name="message_list" type="id" /><item name="reel_viewer_root" type="id" />
     <item name="clips_viewer_view_pager" type="id" /><item name="something_new" type="id" />
     <item name="reel_recycler" type="id" /><item name="clips_video_container" type="id" />
+    <item name="reels_tray_container" type="id" /><item name="renamed_row" type="id" />
     <item name="url_bar" type="id" />
     <item name="pivot_bar" type="id" /><item name="menu_item_search" type="id" />
     <item name="search_query" type="id" /><item name="watch_player" type="id" /><item name="reel_progress_bar" type="id" />

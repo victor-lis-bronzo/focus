@@ -13,6 +13,8 @@ data class UiNode(
     /** Visible size, in pixels. */
     val width: Int = 0,
     val height: Int = 0,
+    /** Distance from the top of the screen, in pixels. */
+    val top: Int = 0,
     val children: List<UiNode> = emptyList(),
 ) {
     fun walk(): Sequence<UiNode> = sequence {

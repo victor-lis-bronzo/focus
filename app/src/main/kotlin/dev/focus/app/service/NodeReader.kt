@@ -27,18 +27,23 @@ object NodeReader {
                     if (child.isVisibleToUser) children += copy(child, depth + 1)
                 }
             }
-            val bounds = Rect().also(node::getBoundsInScreen)
-            return UiNode(
-                id = elementName(node.viewIdResourceName),
-                className = node.className?.toString()?.takeIf(javaClass::matches),
-                selected = node.isSelected,
-                scrollable = node.isScrollable,
-                width = bounds.width(),
-                height = bounds.height(),
-                children = children,
-            )
+            return readAlone(node).copy(children = children)
         }
         return copy(root, 0)
+    }
+
+    /** The node without what is inside it. */
+    fun readAlone(node: AccessibilityNodeInfo): UiNode {
+        val bounds = Rect().also(node::getBoundsInScreen)
+        return UiNode(
+            id = elementName(node.viewIdResourceName),
+            className = node.className?.toString()?.takeIf(javaClass::matches),
+            selected = node.isSelected,
+            scrollable = node.isScrollable,
+            width = bounds.width(),
+            height = bounds.height(),
+            top = bounds.top,
+        )
     }
 
     fun elementName(viewId: String?): String? = viewId?.let(resourceName::matchEntire)?.groupValues?.get(1)

@@ -98,6 +98,8 @@ object Texts {
         return if (minutes == 1L) "Falta 1 min $what neste bloco." else "Faltam $minutes min $what neste bloco."
     }
 
+    const val FEED_ENDS = "O feed acaba aqui.\n\nOs stories e o direct continuam abertos."
+
     fun unknownScreen(app: TargetApp) = "O Focus não reconheceu esta tela do ${name(app)} e liberou o acesso."
     fun captureSaved(label: String) = "Capturado: $label."
     fun captureMissed(app: TargetApp) = "Nada foi salvo: o ${name(app)} não estava aberto."

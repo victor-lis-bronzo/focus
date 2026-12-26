@@ -6,7 +6,7 @@ tags: [rules]
 sources: []
 related: ["[[blocking-rules]]", "[[2026-12-25-cold-cut-and-taper]]", "[[screen-detection]]"]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Allow the home screens and block short videos only when opened
@@ -25,6 +25,7 @@ The Instagram feed and the YouTube home are allowed after the wait. Reels and Sh
 
 ## Consequences
 - ✅ Stories are reached the usual way
+- Narrowed on 2026-12-26: the user could scroll the whole feed, so it now stops at the stories ([[stop-instagram-feed-at-stories]])
 - ⚠️ The feed has no limit of its own; it only counts in the visit timer and in the total of the day
 - ⚠️ Muted previews on the YouTube home do not spend the long video limit
 - Replaces the part about feeds in [[2026-12-25-cold-cut-and-taper]]
