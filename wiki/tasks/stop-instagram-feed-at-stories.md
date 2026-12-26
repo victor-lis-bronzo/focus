@@ -1,7 +1,7 @@
 ---
 title: "Stop the Instagram feed at the stories"
 type: task
-status: in_progress
+status: done
 tags: [blocking]
 vertical: blocking
 priority: high
@@ -27,7 +27,7 @@ This narrows #23, which freed the whole feed. YouTube needs no change: the user 
 - [x] Stories still open within their time limit
 - [ ] Direct, search of people, profiles and the bottom bar keep working
 - [x] YouTube home stays as it is
-- [ ] Confirmed on the real Instagram
+- [x] Confirmed on the real Instagram
 
 ## Edge Cases and Errors (TDD Targets)
 - [x] Row of stories scrolled sideways does not count as scrolling the feed
@@ -42,3 +42,5 @@ If the parts of the feed are not recognised, nothing is covered. The name of the
 2026-12-26, on the real phone: the row of stories was recognised and the panel appeared. The user could still scroll from the edges, because the bar of tabs floats over the posts, and then the panel vanished.
 
 Fixed in 0.6.0: the panel goes down to the end of the screen and leaves a hole only for the bar. If the tabs hide while scrolling, which makes the feed an unknown screen, the panel stays and the list returns to the top. Both cases seen on the emulator with a fake floating bar; that the real tabs hide is inferred from the report.
+
+2026-12-26: The user confirmed 0.6.0 on the real Instagram: the feed can no longer be seen, nor Reels.

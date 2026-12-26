@@ -15,6 +15,7 @@ import androidx.compose.ui.text.TextLayoutResult
 import dev.focus.app.ui.AttemptScreen
 import dev.focus.app.ui.BrasaTheme
 import dev.focus.app.ui.DayScreen
+import dev.focus.app.ui.HistoryScreen
 import dev.focus.app.ui.Presenters
 import dev.focus.app.ui.SettingsScreen
 import dev.focus.app.ui.SettingsUi
@@ -74,6 +75,10 @@ class ScreenSizesTest(private val size: String, private val fontScale: Float) {
     private fun day(instagram: Long, youtube: Long) = DayStats(today, instagram, youtube, AttemptCount(12, 3), AttemptCount(4, 10), 7)
 
     @Test fun dayWithBothApps() = check("day-both") { DayScreen(day(5 * 3600L + 59 * 60, 3 * 3600L + 48 * 60), true) {} }
+    @Test fun historyWithManyAttempts() = check("history") {
+        val days = (6L downTo 0L).map { DayStats(today.minusDays(it), 7200, 9000, AttemptCount(129, 109), AttemptCount(108, 114), 114) }
+        HistoryScreen(days, emptySet()) {}
+    }
     @Test fun dayWithOneApp() = check("day-one") { DayScreen(day(0, 1800), false) {} }
     @Test fun dayWithAThinSlice() = check("day-thin") { DayScreen(day(30, 9000), false) {} }
     @Test fun dayWithoutUse() = check("day-none") { DayScreen(day(0, 0), false) {} }
@@ -105,6 +110,7 @@ class ScreenSizesTest(private val size: String, private val fontScale: Float) {
             }.filter { it.box.width > 0 && it.box.height > 0 } // What is scrolled away has no box.
         assertTrue("${texts.size} texts", texts.size >= atLeast)
         texts.filter { Regex("""\d+( min)?|\d+h\d*""").matches(it.text) }.forEach { assertEquals("lines of '${it.text}'", 1, it.layout.lineCount) }
+        texts.filter { it.text.contains("desist") && it.text.contains('\n') }.forEach { assertEquals("lines of '${it.text}'", 2, it.layout.lineCount) }
         // Measured on the letters: didOverflowWidth is also true for whole texts with negative letter spacing.
         val screen = compose.onRoot().fetchSemanticsNode().size.width
         texts.forEach { drawn ->

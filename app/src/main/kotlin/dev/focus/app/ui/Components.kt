@@ -149,7 +149,8 @@ fun ValueRow(name: String, value: String, onClick: (() -> Unit)? = null, valueCo
             val y = size.height - 0.5.dp.toPx()
             drawLine(Brasa.line, Offset(0f, y), Offset(size.width, y), 1.dp.toPx())
         }
-        .padding(bottom = 1.dp),
+        // Room for a value of two lines; one line is centred in the height above.
+        .padding(top = 8.dp, bottom = 9.dp),
     horizontalArrangement = Arrangement.spacedBy(16.dp),
     verticalAlignment = Alignment.CenterVertically,
 ) {

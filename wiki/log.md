@@ -154,3 +154,7 @@ type: log
 ## [2026-12-26] feat | Time per app in a day, and the feed closed around the floating bar
 - Updated: [[show-time-per-app-by-day]], [[stop-instagram-feed-at-stories]], [[focus-screens]], [[screen-detection]], [[first-version]]
 - Built in 0.6.0
+
+## [2026-12-26] fix | Attempt rows with large numbers
+- Updated: [[show-time-per-app-by-day]], [[stop-instagram-feed-at-stories]] (done), [[first-version]]
+- Built in 0.6.1; the feed panel and the pie chart were confirmed by the user on the phone
