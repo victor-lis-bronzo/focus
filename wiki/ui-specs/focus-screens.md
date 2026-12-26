@@ -34,15 +34,16 @@ The screens to choose and limit apps, and their effect on Today and the history,
 | accent | `#e2402f` | Spent tokens, entries, key number, main button (dark text on it) |
 | accent text | `#f27a5c` | Small red text |
 | given up | `#7a6d6a` | Attempts abandoned |
-| instagram, youtube | `#e2402f`, `#4f8fd9` | The two apps in the pie chart |
+| instagram, youtube | `#e2402f`, `#4f8fd9` | These apps in the pie chart |
+| chosen | `#f0c04a`, `#d9efe4`, `#9c7be0` | Chosen apps in the pie chart, by use; beyond three, the least used become "Outros" |
 
 Type: Archivo, weight 900 and slightly condensed for large numbers.
 
 ## Screens
 | Screen | Content, in order | Rules |
 |---|---|---|
-| Today | Total time and difference from the baseline; YouTube card; stories left; attempts given up; attempts per day | [[time-budget]] |
-| Rules | Pending request; always blocked; limits; sleep | [[blocking-rules]], [[change-delay]] |
+| Today | Total time and difference from the baseline; YouTube card; chosen apps; stories left; attempts given up; attempts per day | [[time-budget]] |
+| Rules | Pending request; always blocked; limits; chosen apps; sleep | [[blocking-rules]], [[change-delay]] |
 | Loosening request | Time when it can be confirmed; Cancel is the main button | [[change-delay]] |
 | Attempt, waiting | Open eye, "15ª vez hoje", time spent, seconds left; the surface level falls with the wait; no way to close | [[show-attempt-screen]] |
 | Attempt, after | Same top; large "Sair", small "Entrar mesmo assim" | [[show-attempt-screen]] |
