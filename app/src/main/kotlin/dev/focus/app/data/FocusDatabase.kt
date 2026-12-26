@@ -82,6 +82,7 @@ interface FocusDao {
 
     @Upsert fun upsert(row: MetaRow)
     @Query("SELECT value FROM meta WHERE `key` = :key") fun meta(key: String): String?
+    @Query("SELECT * FROM meta WHERE `key` >= :from AND `key` < :to") fun metaBetween(from: String, to: String): List<MetaRow>
 }
 
 /** Any change here needs a new version and a migration: history is never dropped. */
