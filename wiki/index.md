@@ -6,7 +6,7 @@ updated: 2026-12-26
 
 # Index
 
-> Last updated: 2026-12-26 · 45 pages · 8 sources
+> Last updated: 2026-12-26 · 52 pages · 9 sources
 
 ## Overview
 - [[overview]] — What Focus is and its initial goals.
@@ -29,6 +29,7 @@ updated: 2026-12-26
 - [[2026-12-25-cold-cut-and-taper]] — Short videos cut at once, long videos tapered. · status: active
 - [[2026-12-25-allow-home-screens]] — Home screens allowed; short videos blocked when opened. · status: active
 - [[2026-12-25-lock-after-test-week]] — Full lock only after a test week. · status: active
+- [[2026-12-26-limit-chosen-apps]] — Any app can have a daily limit; loosening waits 24 h. · status: active
 
 ## UI Specs
 - [[focus-screens]] — Approved screens and the Brasa theme. · status: active
@@ -58,6 +59,11 @@ updated: 2026-12-26
 - [[detect-waking-reliably]] — Start the hour after waking on the real phone. · vertical: limits · status: in_progress · issue: #33
 - [[show-time-per-app-by-day]] — Open a day in the history and see a pie chart per app. · vertical: ui · status: in_progress · issue: #34
 - [[choose-apps-to-limit]] — Give any installed app a daily limit. · vertical: limits · status: planned · issue: #35
+- [[build-app-choice-screens]] — Choose an app, set its limit, change it and remove it. · vertical: ui · status: planned · issue: #39
+- [[count-chosen-apps-in-statistics]] — Total, attempts and pie chart with every chosen app. · vertical: ui · status: planned · issue: #40
+- [[show-app-version]] — Small line with the version at the end of Ajustes. · vertical: ui · status: planned · issue: #41
+- [[limit-all-apps-together]] — One daily ceiling for all apps, on top of each limit. · vertical: limits · status: planned · issue: #42
+- [[notice-substitute-apps]] — Suggest a limit when an app without a rule grows. · vertical: limits · status: planned · issue: #43
 
 ## Syntheses
 - [[intervention-options]] — Means to reduce use, with evidence and caveats. · sources: 2
@@ -68,6 +74,7 @@ updated: 2026-12-26
 - [[src-cold-turkey-and-lock]] — Abrupt or gradual reduction; Android lock restrictions.
 - [[src-brasa-theme]] — Approved screens as images and code.
 - [[src-bored-eye]] — The logo, and the attempt and sleep screens with it.
+- [[src-app-choice]] — Screens to choose apps and limit them.
 
 ## Gaps
 - Who holds the code that turns Focus off.

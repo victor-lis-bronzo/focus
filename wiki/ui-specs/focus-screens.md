@@ -3,7 +3,7 @@ title: "Focus screens and Brasa theme"
 type: ui-spec
 status: active
 tags: [ui, theme]
-sources: [raw/2026-12-25-first-version-rules.md, raw/2026-12-25-brasa-theme.md, raw/2026-12-25-bored-eye.md]
+sources: [raw/2026-12-25-first-version-rules.md, raw/2026-12-25-brasa-theme.md, raw/2026-12-25-bored-eye.md, raw/2026-12-26-app-choice.md]
 related: ["[[blocking-rules]]", "[[time-budget]]", "[[sleep-window]]", "[[change-delay]]", "[[show-attempt-screen]]", "[[build-settings-and-charts]]"]
 created: 2026-12-25
 updated: 2026-12-26
@@ -18,6 +18,8 @@ Approved by the user on 2026-12-25. Visual reference: [Telas do Focus](https://c
 Images, HTML and source: [[src-brasa-theme]]. The attempt and sleep screens follow the later design in [[src-bored-eye]].
 
 Images of the built app, with sample data, are in `docs/imagens/`. They come from the emulator at 384 × 832 dp, without the status bar.
+
+The screens to choose and limit apps, and their effect on Today and the history, were approved on 2026-12-26: [[src-app-choice]].
 
 ## Theme
 60/30/10: black ground, graphite surfaces, red only where it matters. Blocking screens may exceed the 10% on purpose.
@@ -47,6 +49,9 @@ Type: Archivo, weight 900 and slightly condensed for large numbers.
 | Blocked | "Aqui não tem entrada.", only "Sair" | [[blocking-rules]] |
 | Sleep | Closed eye, "Só depois das 8h", "Nem o logo está acordado.", what keeps working, only "Sair" | [[sleep-window]] |
 | Day | Total, pie chart of the time per app, attempts. Opened from a day in the history | [[show-time-per-app-by-day]]. Not in the approved images |
+| Choose app | Search, installed apps without a rule, apps that already have one | [[build-app-choice-screens]] |
+| Limit of an app | Daily limit, always blocked, sleep option, what applies now and what waits | [[build-app-choice-screens]] |
+| Change of an app | Each option marked as at once or 24 h; sleep; removing the app | [[change-delay]] |
 | Visit timer | Small strip above Instagram and YouTube after entering: time of this visit, then today | [[show-visit-timer]]. Not in the approved images |
 
 ## Icon
@@ -73,3 +78,6 @@ One square per 10 minutes. Filled red is spent, grey is free, outlined is reserv
 - [[build-blocking-screens]]
 - [[build-today-screen]]
 - [[build-rules-and-request-screens]]
+- [[build-app-choice-screens]]
+- [[count-chosen-apps-in-statistics]]
+- [[show-app-version]]

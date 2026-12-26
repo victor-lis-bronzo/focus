@@ -1,0 +1,38 @@
+---
+title: "Build the screens to choose and limit apps"
+type: task
+status: planned
+tags: [ui]
+vertical: ui
+priority: high
+depends_on: ["[[choose-apps-to-limit]]"]
+github_issue: 39
+implements: []
+sources: [raw/2026-12-26-app-choice.md]
+related: ["[[focus-screens]]", "[[change-delay]]"]
+created: 2026-12-26
+updated: 2026-12-26
+---
+
+# Build the screens to choose and limit apps
+
+## Context and Goal
+The screens for #35: a list of chosen apps in Rules, the choice of an installed app, its daily limit, and the change or removal of that limit.
+
+Proposal, screens 1 to 5 and 7 (approved on 2026-12-26): https://claude.ai/artifact/HCo9urcHH7VzQDoF4Wj4Qx
+
+## Acceptance Criteria
+- [ ] Rules shows the chosen apps with their daily limit and a button to add one
+- [ ] The choice lists the installed apps, can be searched, and shows which ones already have a rule
+- [ ] The limit screen says, before confirming, that it applies now and that undoing it takes 24 h
+- [ ] The limit screen has a switch to also close the app during sleep and after waking, on by default
+- [ ] The change screen marks each option as at once or 24 h, and includes the sleep option and removing the app
+- [ ] A waiting request for a chosen app appears in Rules and can be cancelled
+- [ ] The limit screen that covers the app names it
+
+## Edge Cases and Errors (TDD Targets)
+- [ ] No app chosen yet
+- [ ] Search with no result
+- [ ] Two apps with the same name
+- [ ] Very long app name, large system font and a 320 dp phone
+- [ ] Chosen app no longer installed

@@ -6,7 +6,7 @@ tags: [rules, lock]
 sources: [raw/2026-12-25-first-version-rules.md]
 related: ["[[blocking-rules]]", "[[2026-12-25-lock-after-test-week]]"]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Change delay
@@ -24,3 +24,4 @@ Rules can be loosened, but never on impulse ([source](../../raw/2026-12-25-first
 - [[delay-rule-loosening]]
 - [[lock-focus-as-device-owner]]
 - [[export-and-restore-backup]]
+- [[choose-apps-to-limit]]

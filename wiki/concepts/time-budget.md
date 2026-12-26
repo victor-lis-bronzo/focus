@@ -6,7 +6,7 @@ tags: [rules]
 sources: [raw/2026-12-25-first-version-rules.md]
 related: ["[[blocking-rules]]", "[[change-delay]]"]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Time budget
@@ -32,3 +32,4 @@ Limits that cannot be spent in one go ([source](../../raw/2026-12-25-first-versi
 ## Tasks
 - [[enforce-time-budgets]]
 - [[build-settings-and-charts]]
+- [[choose-apps-to-limit]]
