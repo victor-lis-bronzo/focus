@@ -44,6 +44,7 @@ class ChosenAppTest {
         val effects = use(1)
         val cover = engine.cover as Cover.Limit
         assertEquals(LimitReason.DAY to at("00:00", DAY.plusDays(1)), cover.reason to cover.nextAt)
+        assertEquals(45, cover.dayMinutes)
         assertTrue(Effect.PauseMedia in effects)
         goHome()
         show(game)

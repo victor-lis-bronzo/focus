@@ -165,6 +165,7 @@ private fun FocusPages(focus: Focus, visit: Int) {
                         day = Texts.requestDay(found, time.now, time.zone),
                         time = Texts.hour(found.confirmableAt, time.zone),
                         ready = found.canConfirm(time.now),
+                        unchanged = Texts.unchanged(found),
                         onCancel = { change { ruleBook.cancel(page.id) } },
                         onConfirm = { change { ruleBook.confirm(page.id, it.now, it.now.atZone(it.zone).toLocalDate()) } },
                         onBack = ::back,

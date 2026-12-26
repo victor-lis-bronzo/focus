@@ -32,7 +32,13 @@ sealed interface Cover {
 
     data class Never(override val screen: Place, val number: Int) : Cover
     data class Asleep(override val screen: Place, val until: Instant) : Cover
-    data class Limit(override val screen: Place, val reason: LimitReason, val nextAt: Instant?) : Cover
+    data class Limit(
+        override val screen: Place,
+        val reason: LimitReason,
+        val nextAt: Instant?,
+        /** Minutes per day of a chosen app. */
+        val dayMinutes: Int? = null,
+    ) : Cover
 }
 
 /** Time in an app since "Entrar mesmo assim", and in the whole day. */
@@ -189,7 +195,7 @@ class FocusEngine(private val store: FocusStore) {
             if (limited != null && pendingSession(app) == null) {
                 val status = budget(limited, rules, now, zone)
                 if (status.reason != null) {
-                    return block(Cover.Limit(limited, status.reason, status.nextAt), now, effects)
+                    return block(Cover.Limit(limited, status.reason, status.nextAt, dayMinutes(limited, rules)), now, effects)
                 }
             }
             cover = pendingSession(app)?.cover ?: startAttempt(screen, now, zone)
@@ -211,7 +217,7 @@ class FocusEngine(private val store: FocusStore) {
             Screen.Access.LIMITED -> {
                 val status = budget(screen, rules, now, zone)
                 if (status.reason != null) {
-                    block(Cover.Limit(screen, status.reason, status.nextAt), now, effects)
+                    block(Cover.Limit(screen, status.reason, status.nextAt, dayMinutes(screen, rules)), now, effects)
                 } else {
                     cover = null
                     count(setOf(appUsage(app), limitedUsage(screen)), now)
@@ -310,6 +316,8 @@ class FocusEngine(private val store: FocusStore) {
         store.resolveAttempt(session.attemptId, AttemptOutcome.LEFT, secondsBetween(session.startedAt, now))
         sessions.remove(app)
     }
+
+    private fun dayMinutes(screen: Place, rules: RuleSet) = (screen as? ChosenPlace)?.let { rules[AppLimit(it.app)] }
 
     private fun isOff(app: App, rules: RuleSet) =
         (app is ChosenApp && rules[AppLimit(app)] == AppLimit.NONE) ||
