@@ -22,3 +22,4 @@ Social media and YouTube are fully blocked from 23:00 to 08:00 and for one hour 
 - [[enforce-sleep-window]]
 - [[detect-waking-reliably]]
 - [[add-basic-firefox-blocking]]
+- [[choose-apps-to-limit]]
