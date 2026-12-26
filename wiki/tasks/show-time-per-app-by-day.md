@@ -1,7 +1,7 @@
 ---
 title: "Show the time per app when a day is opened"
 type: task
-status: planned
+status: in_progress
 tags: [ui]
 vertical: ui
 priority: medium
@@ -22,16 +22,18 @@ Suggested by the user: the history shows the total time of each day, but not how
 Focus already stores the time in Instagram and YouTube separately, so past days can be shown too.
 
 ## Acceptance Criteria
-- [ ] Tapping a day in the history opens its details
-- [ ] The details show the total and a pie chart with the time per app
-- [ ] Each slice has the name of the app and its time in text, not only a colour
-- [ ] Past days already stored are shown
+- [x] Tapping a day in the history opens its details
+- [x] The details show the total and a pie chart with the time per app
+- [x] Each slice has the name of the app and its time in text, not only a colour
+- [x] Past days already stored are shown
 
 ## Edge Cases and Errors (TDD Targets)
-- [ ] Day with no use
-- [ ] Day with only one app
-- [ ] Day marked as incomplete
-- [ ] Very small slice
+- [x] Day with no use
+- [x] Day with only one app
+- [x] Day marked as incomplete
+- [x] Very small slice
 
-## Open question
-Only Instagram and YouTube are measured today. Showing every app on the phone would need Android's usage access permission.
+## Progress
+2026-12-26: Built in 0.6.0. A day in the history opens a page with the total, the pie chart and the attempts; "Hoje" shows the chart at once. Instagram is red and YouTube is blue, checked for colour-blind people on the card colour. A very small slice is drawn with at least 6 degrees; the text keeps the exact value.
+
+Only Instagram and YouTube are measured. Every app on the phone would need Android's usage access permission.

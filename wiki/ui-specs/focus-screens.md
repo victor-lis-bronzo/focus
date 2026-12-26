@@ -6,7 +6,7 @@ tags: [ui, theme]
 sources: [raw/2026-12-25-first-version-rules.md, raw/2026-12-25-brasa-theme.md, raw/2026-12-25-bored-eye.md]
 related: ["[[blocking-rules]]", "[[time-budget]]", "[[sleep-window]]", "[[change-delay]]", "[[show-attempt-screen]]", "[[build-settings-and-charts]]"]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Focus screens and Brasa theme
@@ -32,6 +32,7 @@ Images of the built app, with sample data, are in `docs/imagens/`. They come fro
 | accent | `#e2402f` | Spent tokens, entries, key number, main button (dark text on it) |
 | accent text | `#f27a5c` | Small red text |
 | given up | `#7a6d6a` | Attempts abandoned |
+| instagram, youtube | `#e2402f`, `#4f8fd9` | The two apps in the pie chart |
 
 Type: Archivo, weight 900 and slightly condensed for large numbers.
 
@@ -45,6 +46,7 @@ Type: Archivo, weight 900 and slightly condensed for large numbers.
 | Attempt, after | Same top; large "Sair", small "Entrar mesmo assim" | [[show-attempt-screen]] |
 | Blocked | "Aqui não tem entrada.", only "Sair" | [[blocking-rules]] |
 | Sleep | Closed eye, "Só depois das 8h", "Nem o logo está acordado.", what keeps working, only "Sair" | [[sleep-window]] |
+| Day | Total, pie chart of the time per app, attempts. Opened from a day in the history | [[show-time-per-app-by-day]]. Not in the approved images |
 | Visit timer | Small strip above Instagram and YouTube after entering: time of this visit, then today | [[show-visit-timer]]. Not in the approved images |
 
 ## Icon

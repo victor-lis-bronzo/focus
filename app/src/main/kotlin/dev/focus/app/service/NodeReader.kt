@@ -43,6 +43,7 @@ object NodeReader {
             width = bounds.width(),
             height = bounds.height(),
             top = bounds.top,
+            left = bounds.left,
         )
     }
 

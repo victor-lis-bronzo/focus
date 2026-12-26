@@ -32,7 +32,7 @@ Screens to tell apart: Instagram feed, Reels tab, Explore, direct, profile, stor
 ## In the code
 - Element names are only in `core/src/main/kotlin/dev/focus/core/ElementNames.kt`, each one a hypothesis.
 - `NodeReader` copies names, classes and selection. It has no place for text, and a test proves it.
-- On the feed, the row of stories is found by name, or as a row near the top that scrolls sideways; posts are covered from there to the bottom bar ([[stop-instagram-feed-at-stories]]).
+- On the feed, the row of stories is found by name, or as a row near the top that scrolls sideways; posts are covered from there to the end of the screen, except a floating bar ([[stop-instagram-feed-at-stories]]).
 - Reels and Shorts count only when they take up the window: 90% of its width and 75% of its height, by one page and not by a grid. A row of Shorts or a Reel inside the feed is ignored.
 - A screen is reported as unknown after 5 s, once per app version.
 - In browsers the address bar is read, compared with the blocked sites and forgotten.

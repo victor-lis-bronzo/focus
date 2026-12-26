@@ -38,6 +38,10 @@ object Brasa {
     val accentText = Color(0xFFF27A5C)
     val givenUp = Color(0xFF7A6D6A)
 
+    /** One colour per app in the charts, told apart by colour-blind people too. */
+    val instagram = accent
+    val youtube = Color(0xFF4F8FD9)
+
     /** Text on the full-screen interruptions. */
     val white = Color.White
 }

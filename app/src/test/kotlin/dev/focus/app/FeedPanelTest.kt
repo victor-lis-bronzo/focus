@@ -34,6 +34,18 @@ class FeedPanelTest {
         assertTrue(windows.views.isEmpty())
     }
 
+    @Test fun `a floating bar stays free and everything around it does not`() {
+        panel.show(Rect(0, 630, 1080, 2340), Rect(45, 2158, 1035, 2298))
+        val closed = (windows.views.single() as dev.focus.app.service.Curtain).closed
+        fun stops(x: Int, y: Int) = closed.contains(x, y - 630)
+        assertTrue("posts", stops(540, 1400))
+        assertTrue("left of the bar", stops(20, 2230))
+        assertTrue("right of the bar", stops(1060, 2230))
+        assertTrue("below the bar", stops(540, 2320))
+        assertTrue("outside its round corner", stops(48, 2161))
+        listOf(120, 540, 960).forEach { org.junit.Assert.assertFalse("tab at $it", stops(it, 2228)) }
+    }
+
     @Test fun `it takes the touches but not the keyboard`() {
         panel.show(Rect(0, 630, 1080, 2150))
         val view = windows.views.single()

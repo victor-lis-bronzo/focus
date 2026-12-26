@@ -9,10 +9,10 @@ import org.junit.Test
 class FeedStopTest {
     private fun node(
         id: String? = null, top: Int = 0, height: Int = 0, width: Int = 1080,
-        scrollable: Boolean = false, className: String? = null, vararg children: UiNode,
-    ) = UiNode(id, className, false, scrollable, width, height, top, children.toList())
+        scrollable: Boolean = false, className: String? = null, left: Int = 0, vararg children: UiNode,
+    ) = UiNode(id, className, false, scrollable, width, height, top, left, children.toList())
 
-    private val tabs = node("tab_bar", 2150, 190, children = arrayOf(node("feed_tab", 2150, 190, 216)))
+    private val tabs = node("tab_bar", 2150, 190, children = Array(5) { node(if (it == 0) "feed_tab" else "tab$it", 2150, 190, 216, left = it * 216) })
     private val post = node("post", 700, 1400)
     private fun window(vararg children: UiNode) = node(height = 2340, children = children)
     private fun list(vararg children: UiNode) = node("list", 300, 1850, scrollable = true, className = "RecyclerView", children = children)
@@ -20,6 +20,29 @@ class FeedStopTest {
     @Test fun `covers from the stories to the bottom bar`() {
         val stories = node("reels_tray_container", 300, 330)
         assertEquals(FeedStop.Step.Cover(630, 2150), FeedStop.step(window(list(stories, post), tabs)))
+    }
+
+    /** The bar seen on the real phone, and only one of its names is known. */
+    private fun floating(holder: String, left: Int, width: Int) = node(holder, 2158, 140, width, left = left, children = Array(5) {
+        node(if (it == 0) "feed_tab" else "tab$it", 2158, 140, 200, left = 45 + it * 198)
+    })
+
+    @Test fun `around a floating bar the posts are covered down to the end`() {
+        val content = list(node("reels_tray_container", 300, 330), post)
+        assertEquals(
+            FeedStop.Step.Cover(630, 2340, FeedStop.Box(45, 2158, 1035, 2298)),
+            FeedStop.step(window(content, floating("bar", 45, 990))),
+        )
+        assertEquals(
+            "a holder from side to side, with the tabs floating inside",
+            FeedStop.Step.Cover(630, 2340, FeedStop.Box(45, 2158, 1037, 2298)),
+            FeedStop.step(window(content, floating("holder", 0, 1080))),
+        )
+    }
+
+    @Test fun `a bar from side to side is left alone`() {
+        val bar = node("bar", 2150, 190, children = Array(5) { node(if (it == 0) "feed_tab" else "tab$it", 2150, 190, 216, left = it * 216) })
+        assertEquals(FeedStop.Step.Cover(630, 2150), FeedStop.step(window(list(node("reels_tray_container", 300, 330), post), bar)))
     }
 
     @Test fun `the cover follows stories partly scrolled away`() {

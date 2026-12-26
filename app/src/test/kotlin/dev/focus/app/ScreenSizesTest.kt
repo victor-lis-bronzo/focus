@@ -14,6 +14,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.text.TextLayoutResult
 import dev.focus.app.ui.AttemptScreen
 import dev.focus.app.ui.BrasaTheme
+import dev.focus.app.ui.DayScreen
 import dev.focus.app.ui.Presenters
 import dev.focus.app.ui.SettingsScreen
 import dev.focus.app.ui.SettingsUi
@@ -69,6 +70,13 @@ class ScreenSizesTest(private val size: String, private val fontScale: Float) {
     }
 
     @Test fun sleepWithEye() = check("sleep", atLeast = 5, roomDp = 12) { SleepScreen("Agora são 23h42", "10h45") {} }
+
+    private fun day(instagram: Long, youtube: Long) = DayStats(today, instagram, youtube, AttemptCount(12, 3), AttemptCount(4, 10), 7)
+
+    @Test fun dayWithBothApps() = check("day-both") { DayScreen(day(5 * 3600L + 59 * 60, 3 * 3600L + 48 * 60), true) {} }
+    @Test fun dayWithOneApp() = check("day-one") { DayScreen(day(0, 1800), false) {} }
+    @Test fun dayWithAThinSlice() = check("day-thin") { DayScreen(day(30, 9000), false) {} }
+    @Test fun dayWithoutUse() = check("day-none") { DayScreen(day(0, 0), false) {} }
 
     @Composable private fun Today(left: Int, entered: Int, instagram: Long, youtube: Long) {
         val week = (6L downTo 0L).map { DayStats(today.minusDays(it), instagram, youtube, AttemptCount(left, entered), AttemptCount(0, 0), 0) }

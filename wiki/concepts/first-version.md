@@ -59,6 +59,7 @@ What was built in the night of 2026-12-25, how it was proven and what is still a
 | Extra pages | "Ajustes" link on Rules leads to permissions, history, backup and capture |
 
 ## Known gaps
+- Android can stop letting the service open the blocking screen, seen once on the emulator, without a known trigger; switching the service off and on brings it back. Since 0.6.0 the phone goes home after 3 s without the cover and a notice says what to do.
 - Recommendations under a long video and autoplay are not blocked.
 - Explorar is blocked whole, so profiles are reached from direct.
 - A Reel link opened from another app counts as Reels, not as sent by a friend.

@@ -12,6 +12,8 @@ import android.media.AudioManager
 import android.net.Uri
 import android.os.PowerManager
 import android.view.KeyEvent
+import android.view.WindowInsets
+import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import dev.focus.app.MainActivity
@@ -20,6 +22,7 @@ import dev.focus.app.Focus
 import dev.focus.app.block.BlockingActivity
 import dev.focus.app.focus
 import dev.focus.app.ui.Texts
+import dev.focus.core.CoverWatch
 import dev.focus.core.Effect
 import dev.focus.core.ElementNames
 import dev.focus.core.FeedStop
@@ -53,8 +56,11 @@ class FocusService : AccessibilityService() {
     private val timer by lazy { VisitTimer(this) }
 
     private var visit: Visit? = null
+    private var feedLists: List<AccessibilityNodeInfo> = emptyList()
+    private var homeTapped: Instant = Instant.EPOCH
     private var evaluationPending = false
     private val landing = LandingSkip()
+    private val coverWatch = CoverWatch()
     private var unknownSince: Instant? = null
     private val waking by lazy { WakeWatch(focus.store) }
     private var receiverOn = false
@@ -165,21 +171,26 @@ class FocusService : AccessibilityService() {
         val time = focus.time()
         if (!power.isInteractive || keyguard.isKeyguardLocked) {
             carryOut(focus.engine.show(Foreground.Other, time.now, time.zone))
-            hideFeedPanel()
+            leaveFeed()
             return
         }
         waking.inUse(time.now)
         val reading = reader.read(reader.windows(this))
         if (BuildConfig.CAPTURE_MODE && captureInProgress(reading, time.now)) {
             carryOut(focus.engine.show(Foreground.Other, time.now, time.zone))
-            hideFeedPanel()
+            leaveFeed()
             schedule(TICK_MILLIS)
             return
         }
         val effects = focus.engine.show(reading.foreground, time.now, time.zone)
         reportUnknown(effects, time.now)
         carryOut(effects)
-        if (focus.engine.cover != null && reading.foreground is Foreground.Target) startActivity(BlockingActivity.intent(this))
+        val uncovered = focus.engine.cover != null && reading.foreground is Foreground.Target
+        if (uncovered) startActivity(BlockingActivity.intent(this))
+        if (coverWatch.gaveUp(uncovered && !BlockingActivity.showing, time.now)) {
+            performGlobalAction(GLOBAL_ACTION_HOME)
+            notice(Texts.COVER_REFUSED)
+        }
         skipLanding(reading, time.now)
         stopFeed(reading)
         if (reading.floating && audio.isMusicActive) pauseMedia()
@@ -223,39 +234,72 @@ class FocusService : AccessibilityService() {
     private fun stopFeed(reading: ScreenReading) {
         val root = reading.targetWindow?.root
         val tree = reading.tree
-        val onFeed = (reading.foreground as? Foreground.Target)?.screen == Screen.INSTAGRAM_FEED && focus.engine.cover == null
-        if (!onFeed || root == null || tree == null) return hideFeedPanel()
+        val screen = (reading.foreground as? Foreground.Target)?.screen
+        if (root == null || tree == null || focus.engine.cover != null) return leaveFeed()
+        // Scrolling down hides the tabs, and without them the feed is an unknown screen.
+        if (screen == Screen.INSTAGRAM_UNKNOWN) return if (scrollBack()) schedule(SCROLL_MILLIS) else hideFeedPanel()
+        if (screen != Screen.INSTAGRAM_FEED) return leaveFeed()
         when (val step = FeedStop.step(tree)) {
             is FeedStop.Step.Cover -> {
                 val window = Rect().also(root::getBoundsInScreen)
-                val area = Rect(window.left, step.top, window.right, step.bottom)
-                mainExecutor.execute { if (receiverOn) feedPanel.show(area) }
+                val bar = step.bar?.let { Rect(it.left, it.top, it.right, it.bottom) }
+                val area = Rect(window.left, step.top, window.right, if (bar == null) step.bottom else minOf(step.bottom, aboveButtons()))
+                mainExecutor.execute { if (receiverOn) feedPanel.show(area, bar) }
+                feedLists = lists(root, tree)
                 // The row may be only partly in sight.
-                if (scrollBack(root, tree)) schedule(SCROLL_MILLIS)
+                if (scrollBack()) schedule(SCROLL_MILLIS)
             }
             // The panel stays where it was until the stories are back.
-            FeedStop.Step.ScrollBack -> if (scrollBack(root, tree)) schedule(SCROLL_MILLIS) else hideFeedPanel()
-            null -> hideFeedPanel()
+            FeedStop.Step.ScrollBack -> {
+                val seen = feedLists.isNotEmpty()
+                if (!seen) feedLists = lists(root, tree)
+                if (scrollBack() || seen && tapHome(reading.targetWindow)) schedule(SCROLL_MILLIS) else hideFeedPanel()
+            }
+            null -> leaveFeed()
         }
+    }
+
+    private fun leaveFeed() {
+        feedLists = emptyList()
+        hideFeedPanel()
     }
 
     private fun hideFeedPanel() = mainExecutor.execute { feedPanel.hide() }
 
-    /** Lists offer this action only while there is something above. */
-    private fun scrollBack(root: AccessibilityNodeInfo, tree: UiNode): Boolean {
-        val list = feedList(root, tree) ?: return false
-        val back = AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD
-        return back in list.actionList && list.performAction(back.id)
+    /** Back, home and recent buttons, when the phone has them on screen, must stay free. */
+    private fun aboveButtons(): Int {
+        val screen = getSystemService(WindowManager::class.java).maximumWindowMetrics
+        return screen.bounds.bottom - screen.windowInsets.getInsets(WindowInsets.Type.tappableElement()).bottom
     }
 
-    private fun feedList(root: AccessibilityNodeInfo, tree: UiNode): AccessibilityNodeInfo? {
+    /**
+     * True while the feed is away from the top. Lists offer this action only while there is something above, so a
+     * feed left at the top behind another screen does nothing. A finger still on the feed can undo the scroll.
+     */
+    private fun scrollBack(): Boolean {
+        val back = AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD
+        val list = feedLists.firstOrNull { it.refresh() && it.isVisibleToUser && back in it.actionList } ?: return false
+        list.performAction(back.id)
+        return true
+    }
+
+    /** In Instagram, the tab of the page already open goes back to its top. */
+    private fun tapHome(window: AppWindow): Boolean {
+        val now = focus.time().now
+        if (Duration.between(homeTapped, now) < HOME_TAP_EVERY) return true
+        homeTapped = now
+        return click(window, ElementNames.Instagram.FEED_TAB)
+    }
+
+    private fun lists(root: AccessibilityNodeInfo, tree: UiNode): List<AccessibilityNodeInfo> {
         val pending = ArrayDeque(listOf(root))
+        val found = mutableListOf<AccessibilityNodeInfo>()
         while (pending.isNotEmpty()) {
             val node = pending.removeFirst()
-            if (FeedStop.isList(NodeReader.readAlone(node), tree)) return node
+            if (FeedStop.isList(NodeReader.readAlone(node), tree)) found += node
             for (index in 0 until node.childCount) node.getChild(index)?.takeIf { it.isVisibleToUser }?.let(pending::add)
         }
-        return null
+        return found
     }
 
     /** Leaves a blocked screen for direct or for search, by the app's own button and then by link. */
@@ -356,6 +400,7 @@ class FocusService : AccessibilityService() {
     private companion object {
         const val TICK_MILLIS = 1_000L
         const val SCROLL_MILLIS = 300L
+        val HOME_TAP_EVERY: Duration = Duration.ofMillis(1500)
         val UNKNOWN_FOR: Duration = Duration.ofSeconds(5)
         val SERVICE_GAP: Duration = Duration.ofMinutes(30)
     }
