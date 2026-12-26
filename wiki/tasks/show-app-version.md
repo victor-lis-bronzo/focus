@@ -1,7 +1,7 @@
 ---
 title: "Show the installed version in Settings"
 type: task
-status: planned
+status: in_progress
 tags: [ui]
 vertical: ui
 priority: medium
@@ -22,8 +22,8 @@ Requested by the user: a discreet line at the end of Ajustes with the version of
 Screen 9 of the proposal: https://claude.ai/artifact/HCo9urcHH7VzQDoF4Wj4Qx
 
 ## Acceptance Criteria
-- [ ] Ajustes ends with a small line such as "Versão 0.6.1 (9)"
-- [ ] The version name and code come from the build, never written by hand
+- [x] Ajustes ends with a small line such as "Versão 0.6.1 (9)"
+- [x] The version name and code come from the build, never written by hand
 
 ## Edge Cases and Errors (TDD Targets)
-- [ ] Large system font and a 320 dp phone
+- [x] Large system font and a 320 dp phone

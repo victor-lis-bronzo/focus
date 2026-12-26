@@ -172,3 +172,7 @@ type: log
 - Created: [[src-app-choice]], [[2026-12-26-limit-chosen-apps]], [[limit-all-apps-together]], [[notice-substitute-apps]]
 - Updated: [[focus-screens]], [[choose-apps-to-limit]], [[build-app-choice-screens]], [[count-chosen-apps-in-statistics]], [[show-app-version]]
 - Approved by the user, who asked to document first and then build
+
+## [2026-12-26] feat | Daily limit for chosen apps, and the version in Settings
+- Updated: [[choose-apps-to-limit]], [[build-app-choice-screens]], [[count-chosen-apps-in-statistics]], [[show-app-version]], [[blocking-rules]], [[time-budget]], [[sleep-window]], [[local-database]], [[first-version]], [[focus-screens]], README.md, docs/privacidade.md
+- Built in 0.7.0; tried on the emulator, not yet on the phone

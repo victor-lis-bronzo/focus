@@ -20,6 +20,8 @@ Limits that cannot be spent in one go ([source](../../raw/2026-12-25-first-versi
 | Pause after a full block | 60 min | 60 min |
 | Reserved until 18:00 | One third of the day | None |
 
+Apps chosen by the user have only a limit per day, from 15 min to 2 h, or none at all when always blocked. No pause and no reserve, so a film is not cut in the middle. Notices come 10 and 2 minutes before the end. See [[2026-12-26-limit-chosen-apps]].
+
 ## Edge cases
 | Case | Expected behaviour |
 |---|---|

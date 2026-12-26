@@ -1,7 +1,7 @@
 ---
 title: "Count the chosen apps in Today and the history"
 type: task
-status: planned
+status: in_progress
 tags: [ui]
 vertical: ui
 priority: high
@@ -24,15 +24,15 @@ The comparison with the time before Focus only knows Instagram and YouTube. If t
 Proposal, screens 6 and 8 (approved on 2026-12-26): https://claude.ai/artifact/HCo9urcHH7VzQDoF4Wj4Qx
 
 ## Acceptance Criteria
-- [ ] The total of the day includes every chosen app
-- [ ] Today shows the time spent and the limit of each chosen app
-- [ ] The comparison with before Focus uses only Instagram and YouTube, and says so
-- [ ] The history, the pie chart and the attempts include every chosen app
-- [ ] Each slice has the name, the share and the time in text, not only a colour
+- [x] The total of the day includes every chosen app
+- [x] Today shows the time spent and the limit of each chosen app
+- [x] The comparison with before Focus uses only Instagram and YouTube, and says so
+- [x] The history, the pie chart and the attempts include every chosen app
+- [x] Each slice has the name, the share and the time in text, not only a colour
 
 ## Edge Cases and Errors (TDD Targets)
-- [ ] More apps than colours: the smallest ones are joined as others
+- [x] More apps than colours: the smallest ones are joined as others
 - [ ] App added in the middle of the day: earlier use is not known
-- [ ] App removed from the list: its past days stay in the history
-- [ ] Shares add up to 100% with any number of apps
-- [ ] Days stored before the update
+- [x] App removed from the list: its past days stay in the history
+- [x] Shares add up to 100% with any number of apps
+- [x] Days stored before the update

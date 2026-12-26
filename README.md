@@ -2,7 +2,7 @@
 
 # Focus
 
-App para Android que bloqueia Reels e Shorts, limita vídeos longos e cria uma espera antes de cada entrada no Instagram e no YouTube. As telas iniciais, o direct, a busca do YouTube e os stories dos amigos continuam disponíveis.
+App para Android que bloqueia Reels e Shorts, limita vídeos longos e os apps que você escolher, e cria uma espera antes de cada entrada. As telas iniciais, o direct, a busca do YouTube e os stories dos amigos continuam disponíveis.
 
 ![Android 17](https://img.shields.io/badge/Android-17-100e0e?style=flat-square)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack_Compose-e2402f?style=flat-square)
@@ -36,12 +36,13 @@ As imagens são do Focus rodando no emulador, com dados de exemplo. No contador,
 | Instagram | Direct e perfis, sem limite. O feed para nos stories. Stories e Reels enviados por amigos, 10 min por dia | Aba Reels, Explorar e passar para o próximo Reel |
 | YouTube | Página inicial e busca, sem limite. Vídeos longos, 90 min por dia no começo | Shorts |
 | TikTok e Threads | Nada | O app inteiro |
+| Apps que você escolher | De 15 min a 2 h por dia, para cada um | O app inteiro, se você preferir |
 | Chrome e Samsung Internet | Todos os outros sites | Os sites dessas quatro redes |
 
 - **Limite que não acaba de uma vez:** no máximo 20 min de vídeo seguidos, depois 60 min de pausa. Um terço do dia fica guardado para depois das 18h.
 - **Redução gradual:** o limite do YouTube cai 15 min por semana, até chegar a 30.
 - **Tempo à vista:** o contador aparece no Instagram e no YouTube, e não atrapalha os toques.
-- **Sono:** Instagram, YouTube, TikTok e Threads fecham das 23h às 8h e na primeira hora depois de acordar. Ligações, alarmes e os outros apps continuam funcionando.
+- **Sono:** Instagram, YouTube, TikTok e Threads fecham das 23h às 8h e na primeira hora depois de acordar. Em cada app escolhido, isso é opcional. Ligações, alarmes e os outros apps continuam funcionando.
 - **Sem atalho no impulso:** afrouxar uma regra leva 24h e pede uma segunda confirmação. Mudar a data do celular não adianta.
 
 ## Como funciona
