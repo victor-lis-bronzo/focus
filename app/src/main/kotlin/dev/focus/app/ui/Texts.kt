@@ -28,6 +28,8 @@ object Texts {
         return if (hours == 0L) "%d:%02d".format(minutes, rest) else "%d:%02d:%02d".format(hours, minutes, rest)
     }
 
+    fun version(name: String, code: Int) = "Versão $name ($code)"
+
     fun today(seconds: Long) = "hoje ${duration(seconds)}"
 
     fun hour(at: Instant, zone: ZoneId): String = at.atZone(zone).let { clock(it.hour * 60 + it.minute) }

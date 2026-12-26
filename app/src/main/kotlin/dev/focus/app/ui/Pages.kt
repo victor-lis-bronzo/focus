@@ -24,6 +24,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.focus.app.capture.CaptureMode
@@ -108,6 +109,7 @@ data class SettingsUi(
     val batteryFree: Boolean,
     val unknown: List<String>,
     val captureAvailable: Boolean,
+    val version: String,
 ) {
     val ready get() = serviceOn && serviceRunning && batteryFree
 }
@@ -122,7 +124,10 @@ fun SettingsScreen(
     onBackup: () -> Unit,
     onCapture: () -> Unit,
     onBack: () -> Unit,
-) = Page("Ajustes", onBack) {
+) = Page(
+    "Ajustes", onBack,
+    bottom = { Label(ui.version, Type.note.copy(textAlign = TextAlign.Center), Modifier.fillMaxWidth().padding(top = 8.dp), color = Brasa.muted) },
+) {
     Column {
         Heading("Permissões", Type.section)
         ValueRow(
