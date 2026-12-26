@@ -58,7 +58,11 @@ data class TodayUi(
     val week: List<Bar>,
     /** Something that needs the user, such as a missing permission. */
     val warning: String? = null,
+    val apps: List<AppUse> = emptyList(),
 ) {
+    /** [part] of the limit already used, from 0 to 1. */
+    data class AppUse(val name: String, val use: String, val part: Float)
+
     data class Bar(val label: String, val left: Int, val entered: Int, val incomplete: Boolean = false)
 }
 
@@ -114,6 +118,7 @@ fun TodayScreen(ui: TodayUi, onTab: (Tab) -> Unit, onWarning: () -> Unit = {}, o
         FocusCard(onClick = onWarning) { Label(it, Type.text, color = Brasa.accentText) }
     }
     YouTubeCard(ui)
+    if (ui.apps.isNotEmpty()) ChosenAppsCard(ui.apps)
     BoxWithConstraints {
         val inside = (maxWidth - 12.dp) / 2 - cardPadding * 2
         val size = numberSize(listOf(ui.friendsLeft, "${ui.gaveUp}"), inside)
@@ -135,6 +140,22 @@ private fun YouTubeCard(ui: TodayUi) = FocusCard(gap = 14.dp) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Fact("Próximo bloco", ui.nextBlock)
         ui.reserved?.let { Fact("Guardado para depois das 18h", it) }
+    }
+}
+
+@Composable
+private fun ChosenAppsCard(apps: List<TodayUi.AppUse>) = FocusCard(gap = 16.dp) {
+    Heading("Seus apps", Type.section)
+    apps.forEach { app ->
+        Column(Modifier.semantics(mergeDescendants = true) { }, Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp)) {
+                Label(app.name, Type.row, Modifier.alignByBaseline().weight(1f))
+                Label(app.use, archivo(17.sp, 700, 1.3f), Modifier.alignByBaseline())
+            }
+            Box(Modifier.fillMaxWidth().height(12.dp).clip(RoundedCornerShape(4.dp)).background(Brasa.line)) {
+                if (app.part > 0f) Box(Modifier.fillMaxWidth(app.part).height(12.dp).background(Brasa.accent))
+            }
+        }
     }
 }
 

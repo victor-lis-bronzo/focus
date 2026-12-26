@@ -56,7 +56,7 @@ android {
             isIncludeAndroidResources = true
             all {
                 it.maxHeapSize = "1536m"
-                it.maxParallelForks = 2
+                it.maxParallelForks = 3
                 it.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
                 it.systemProperty("focus.repo", rootDir.absolutePath)
             }
