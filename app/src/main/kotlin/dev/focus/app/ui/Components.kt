@@ -154,7 +154,12 @@ fun ValueRow(name: String, value: String, onClick: (() -> Unit)? = null, valueCo
     verticalAlignment = Alignment.CenterVertically,
 ) {
     Label(name, Type.row, Modifier.weight(1f))
-    Label(value, Type.rowValue.copy(textAlign = TextAlign.End), color = valueColor)
+    // A long value goes to a second line before it breaks the name in pieces.
+    val part = Modifier.layout { measurable, constraints ->
+        val placeable = measurable.measure(constraints.copy(maxWidth = (constraints.maxWidth * 0.62f).toInt()))
+        layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+    }
+    Label(value, Type.rowValue.copy(textAlign = TextAlign.End), part, valueColor)
 }
 
 enum class Tab(val label: String) { TODAY("Hoje"), RULES("Regras") }

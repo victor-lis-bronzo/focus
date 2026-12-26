@@ -1,5 +1,6 @@
 package dev.focus.app.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -33,11 +35,11 @@ import java.time.LocalDate
 
 /** Pages reached from Rules. They follow the Brasa theme but have no approved image. */
 @Composable
-private fun Page(title: String, onBack: () -> Unit, bottom: @Composable ColumnScope.() -> Unit = {}, content: @Composable ColumnScope.() -> Unit) {
+private fun Page(title: String, onBack: () -> Unit, bottom: @Composable ColumnScope.() -> Unit = {}, scroll: ScrollState = rememberScrollState(), content: @Composable ColumnScope.() -> Unit) {
     val insets = WindowInsets.safeDrawing.asPaddingValues()
     Column(Modifier.fillMaxSize().background(Brasa.ground), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(
-            Modifier.weight(1f).padding(top = insets.calculateTopPadding()).verticalScroll(rememberScrollState())
+            Modifier.weight(1f).padding(top = insets.calculateTopPadding()).verticalScroll(scroll)
                 .widthIn(max = 640.dp).fillMaxWidth()
                 .padding(start = 20.dp, end = 20.dp, top = maxOf(36.dp - insets.calculateTopPadding(), 8.dp), bottom = 20.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
@@ -211,8 +213,15 @@ enum class Period(val label: String, val days: Int) { TODAY("Hoje", 1), WEEK("7 
 @Composable
 fun HistoryScreen(days: List<DayStats>, incomplete: Set<LocalDate>, onBack: () -> Unit) {
     var period by rememberSaveable { mutableStateOf(Period.WEEK) }
+    var opened by rememberSaveable { mutableStateOf<Long?>(null) }
+    // Kept here, so that coming back from a day finds the same place.
+    val scroll = rememberScrollState()
     val shown = days.takeLast(period.days)
-    Page("Histórico", onBack) {
+    days.firstOrNull { it.day.toEpochDay() == opened }?.let { day ->
+        BackHandler { opened = null }
+        return DayScreen(day, day.day in incomplete) { opened = null }
+    }
+    Page("Histórico", onBack, scroll = scroll) {
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
             Period.entries.forEach { Choice(it.label, it == period, Modifier.weight(1f)) { period = it } }
         }
@@ -235,16 +244,33 @@ fun HistoryScreen(days: List<DayStats>, incomplete: Set<LocalDate>, onBack: () -
             ValueRow("YouTube", Texts.attempts(used.map { it.youtube }.reduce { a, b -> a + b }))
             ValueRow("Sem entrada", "${used.sumOf { it.blocked }}")
         }
-        if (period != Period.TODAY) {
+        if (period == Period.TODAY) {
+            AppsCard(used.last())
+        } else {
             AttemptsCard(if (period == Period.WEEK) Presenters.bars(shown, incomplete) else weeks(shown, incomplete))
             Column {
                 Heading("Tempo por dia", Type.section)
                 used.asReversed().forEach { day ->
                     val mark = if (day.day in incomplete) " (incompleto)" else ""
-                    ValueRow("${Texts.weekday(day.day)}, ${day.day.dayOfMonth}/${day.day.monthValue}$mark", Texts.duration(day.totalSeconds))
+                    ValueRow("${Texts.day(day.day)}$mark", "${Texts.duration(day.totalSeconds)}  ›", { opened = day.day.toEpochDay() })
                 }
             }
         }
+    }
+}
+
+@Composable
+fun DayScreen(day: DayStats, incomplete: Boolean, onBack: () -> Unit) = Page(Texts.day(day.day), onBack) {
+    Column {
+        ValueRow("Total", Texts.duration(day.totalSeconds))
+        if (incomplete) Label("Dia incompleto: o Focus ficou desligado.", Type.note, Modifier.padding(top = 8.dp), color = Brasa.muted)
+    }
+    AppsCard(day)
+    Column {
+        Heading("Tentativas", Type.section)
+        ValueRow("Instagram", Texts.attempts(day.instagram))
+        ValueRow("YouTube", Texts.attempts(day.youtube))
+        ValueRow("Sem entrada", "${day.blocked}")
     }
 }
 

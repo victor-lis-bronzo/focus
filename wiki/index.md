@@ -56,7 +56,7 @@ updated: 2026-12-26
 - [[allow-youtube-home-in-firefox]] — Open the YouTube home in the Firefox extension. · vertical: desktop · status: in_progress · issue: #25
 - [[stop-instagram-feed-at-stories]] — Keep the stories reachable without scrolling the feed. · vertical: blocking · status: in_progress · issue: #32
 - [[detect-waking-reliably]] — Start the hour after waking on the real phone. · vertical: limits · status: in_progress · issue: #33
-- [[show-time-per-app-by-day]] — Open a day in the history and see a pie chart per app. · vertical: ui · status: planned · issue: #34
+- [[show-time-per-app-by-day]] — Open a day in the history and see a pie chart per app. · vertical: ui · status: in_progress · issue: #34
 - [[choose-apps-to-limit]] — Give any installed app a daily limit. · vertical: limits · status: planned · issue: #35
 
 ## Syntheses

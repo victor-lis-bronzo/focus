@@ -15,6 +15,8 @@ data class UiNode(
     val height: Int = 0,
     /** Distance from the top of the screen, in pixels. */
     val top: Int = 0,
+    /** Distance from the left of the screen, in pixels. */
+    val left: Int = 0,
     val children: List<UiNode> = emptyList(),
 ) {
     fun walk(): Sequence<UiNode> = sequence {

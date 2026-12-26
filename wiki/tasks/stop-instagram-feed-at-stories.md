@@ -38,3 +38,7 @@ This narrows #23, which freed the whole feed. YouTube needs no change: the user 
 2026-12-26: Built in 0.5.0. A panel covers the posts from the stories to the bottom bar and takes their touches; if the stories are scrolled away, the list goes back to the top. Seen on the emulator with a fake feed, also with the row of stories under another name and with the feed opened already scrolled down.
 
 If the parts of the feed are not recognised, nothing is covered. The name of the row (`reels_tray_container`) and its shape are guesses until the real screen is captured ([[recognise-instagram-and-youtube-screens]]).
+
+2026-12-26, on the real phone: the row of stories was recognised and the panel appeared. The user could still scroll from the edges, because the bar of tabs floats over the posts, and then the panel vanished.
+
+Fixed in 0.6.0: the panel goes down to the end of the screen and leaves a hole only for the bar. If the tabs hide while scrolling, which makes the feed an unknown screen, the panel stays and the list returns to the top. Both cases seen on the emulator with a fake floating bar; that the real tabs hide is inferred from the report.

@@ -32,6 +32,7 @@ public class FakeActivity extends Activity {
     }
 
     private void show(String screen) {
+        if (screen.equals("floatfeed")) { floatingFeed(); return; }
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setGravity(Gravity.CENTER);
@@ -66,6 +67,38 @@ public class FakeActivity extends Activity {
 
     /** Stories that scroll sideways and open, then posts, like a real feed. */
     private void longFeed(LinearLayout page, int storiesId, int first) {
+        page.addView(feedList(storiesId, first), new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+        tabs(page, R.id.feed_tab);
+        page.setFitsSystemWindows(true);
+    }
+
+    /** Like the real app: the tabs float over the posts and hide when the feed goes down. */
+    private void floatingFeed() {
+        android.widget.FrameLayout page = new android.widget.FrameLayout(this);
+        page.setKeepScreenOn(true);
+        ListView list = feedList(R.id.reels_tray_container, 0);
+        list.setPadding(0, 230, 0, 0);
+        page.addView(list);
+        LinearLayout bar = new LinearLayout(this);
+        tabs(bar, R.id.feed_tab);
+        android.graphics.drawable.GradientDrawable pill = new android.graphics.drawable.GradientDrawable();
+        pill.setColor(0xff333355);
+        pill.setCornerRadius(70);
+        bar.setBackground(pill);
+        bar.setGravity(Gravity.CENTER);
+        android.widget.FrameLayout.LayoutParams place = new android.widget.FrameLayout.LayoutParams(990, 140, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+        place.bottomMargin = 42;
+        page.addView(bar, place);
+        list.setOnScrollListener(new android.widget.AbsListView.OnScrollListener() {
+            @Override public void onScrollStateChanged(android.widget.AbsListView view, int state) {}
+            @Override public void onScroll(android.widget.AbsListView view, int first, int visible, int total) {
+                bar.setVisibility(first == 0 ? View.VISIBLE : View.GONE);
+            }
+        });
+        setContentView(page);
+    }
+
+    private ListView feedList(int storiesId, int first) {
         int height = getWindowManager().getCurrentWindowMetrics().getBounds().height();
         ListView list = new ListView(this);
         list.setAdapter(new android.widget.BaseAdapter() {
@@ -93,10 +126,8 @@ public class FakeActivity extends Activity {
                 return stories;
             }
         });
-        page.addView(list, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
-        tabs(page, R.id.feed_tab);
-        page.setFitsSystemWindows(true);
         list.setSelection(first);
+        return list;
     }
 
     private void sized(LinearLayout page, int id, float width, float height) {

@@ -150,3 +150,7 @@ type: log
 ## [2026-12-26] fix | Waking noticed and the Instagram feed stopped at the stories
 - Updated: [[stop-instagram-feed-at-stories]], [[detect-waking-reliably]], [[blocking-rules]], [[sleep-window]], [[screen-detection]], [[first-version]], [[2026-12-25-allow-home-screens]], README.md
 - Built in 0.5.0; not confirmed on the real apps
+
+## [2026-12-26] feat | Time per app in a day, and the feed closed around the floating bar
+- Updated: [[show-time-per-app-by-day]], [[stop-instagram-feed-at-stories]], [[focus-screens]], [[screen-detection]], [[first-version]]
+- Built in 0.6.0

@@ -98,6 +98,22 @@ object Texts {
         return if (minutes == 1L) "Falta 1 min $what neste bloco." else "Faltam $minutes min $what neste bloco."
     }
 
+    /** Whole numbers that add up to 100. A part that exists never shows as 0%, nor as 100% beside another. */
+    fun percents(first: Long, second: Long): Pair<Int, Int> {
+        val total = first + second
+        if (total == 0L) return 0 to 0
+        var share = ((first * 100 + total / 2) / total).toInt()
+        if (first > 0 && second > 0) share = share.coerceIn(1, 99)
+        return share to 100 - share
+    }
+
+    /** Short uses must not look like none. */
+    fun appTime(seconds: Long) = if (seconds in 1..59) "< 1 min" else duration(seconds)
+
+    fun day(day: LocalDate) = "${weekday(day)}, ${day.dayOfMonth}/${day.monthValue}"
+
+    const val COVER_REFUSED = "O Android não deixou o Focus abrir a tela dele. Desligue e ligue o Focus na acessibilidade."
+
     const val FEED_ENDS = "O feed acaba aqui.\n\nOs stories e o direct continuam abertos."
 
     fun unknownScreen(app: TargetApp) = "O Focus não reconheceu esta tela do ${name(app)} e liberou o acesso."
