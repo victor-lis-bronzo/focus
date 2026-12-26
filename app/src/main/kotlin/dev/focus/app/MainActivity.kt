@@ -257,6 +257,7 @@ private fun settingsNow(context: Context, running: Boolean): SettingsUi {
         batteryFree = context.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(context.packageName),
         unknown = emptyList(),
         captureAvailable = BuildConfig.CAPTURE_MODE,
+        version = Texts.version(BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
     )
 }
 

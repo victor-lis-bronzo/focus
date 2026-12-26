@@ -59,7 +59,7 @@ class ScreenSizesTest(private val size: String, private val fontScale: Float) {
     }
 
     @Test fun settingsWithoutPermissions() = check("settings") {
-        SettingsScreen(SettingsUi(false, false, false, emptyList(), true), {}, {}, {}, {}, {}, {}, {})
+        SettingsScreen(SettingsUi(false, false, false, emptyList(), true, "Versão 0.6.1 (9)"), {}, {}, {}, {}, {}, {}, {})
     }
 
     @Test fun attemptWaitingWithEye() = check("attempt-waiting", atLeast = 3, roomDp = 12) {

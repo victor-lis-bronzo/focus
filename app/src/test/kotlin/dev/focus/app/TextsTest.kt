@@ -31,4 +31,6 @@ class TextsTest {
         assertEquals(listOf("0:00", "0:42", "12:05", "59:59", "1:02:03"), listOf(0L, 42, 725, 3599, 3723).map(Texts::timer))
         assertEquals("hoje 48 min", Texts.today(48 * 60 + 59))
     }
+
+    @Test fun `the version says the name and the build`() = assertEquals("Versão 0.6.1 (9)", Texts.version("0.6.1", 9))
 }
