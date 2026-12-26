@@ -142,3 +142,7 @@ type: log
 ## [2026-12-25] docs | MIT license
 - Created outside the wiki: LICENSE
 - Updated: README.md
+
+## [2026-12-26] task | Feedback after a day with 0.4.0
+- Created: [[stop-instagram-feed-at-stories]] (issue #32), [[detect-waking-reliably]] (issue #33), [[show-time-per-app-by-day]] (issue #34), [[choose-apps-to-limit]] (issue #35)
+- Requested by the user after using the app on the phone; nothing built yet
