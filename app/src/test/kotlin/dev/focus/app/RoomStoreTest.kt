@@ -1,9 +1,13 @@
 package dev.focus.app
 
 import dev.focus.app.data.RoomStore
+import dev.focus.core.AppLimit
 import dev.focus.core.Attempt
 import dev.focus.core.AttemptOutcome
 import dev.focus.core.ChangeResult
+import dev.focus.core.ChosenApp
+import dev.focus.core.ChosenPlace
+import dev.focus.core.ChosenUsage
 import dev.focus.core.ClockReading
 import dev.focus.core.RuleBook
 import dev.focus.core.RuleKey
@@ -12,6 +16,7 @@ import dev.focus.core.TargetApp
 import dev.focus.core.UsageKind
 import dev.focus.core.UsageSegment
 import dev.focus.core.WakeState
+import dev.focus.core.chosenApps
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -43,6 +48,25 @@ class RoomStoreTest {
         val kept = again.attempts(at("00:00"), at("23:59")).single()
         assertEquals(AttemptOutcome.LEFT to 7, kept.outcome to kept.waitedSeconds)
         assertEquals(90L, again.usage(at("00:00"), at("23:59")).single().seconds)
+    }
+
+    @Test fun `a chosen app keeps its limit, name and use after the app closes`() {
+        val game = ChosenApp("com.game", "Jogo")
+        val first = openDatabase("chosen.db")
+        roomStore(first).apply {
+            RuleBook(this).limit(game, 30, true, at("09:00"), DAY)
+            RuleBook(this).change(AppLimit(game), AppLimit.NONE, at("09:00"), DAY)
+            addAttempt(Attempt(at("09:00"), ChosenPlace(game), AttemptOutcome.LEFT, 5))
+            addUsage(UsageSegment(ChosenUsage(game), at("10:00"), 90))
+        }
+        first.close()
+
+        val again = RoomStore(openDatabase("chosen.db")).apply { start(DAY) }
+        assertEquals(30, again.rules()[AppLimit(game)])
+        assertEquals("Jogo", again.rules().chosenApps().values.single().label)
+        assertEquals("Jogo", (again.requests().single().key as AppLimit).app.label)
+        assertEquals(ChosenPlace(game), again.attempts(at("00:00"), at("23:59")).single().screen)
+        assertEquals("Jogo", (again.usage(at("00:00"), at("23:59")).single().kind as ChosenUsage).app.label)
     }
 
     @Test fun `use that crosses the start of the interval is found`() {
