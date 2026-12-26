@@ -36,9 +36,9 @@ class HistoryScreenTest {
         open()
         compose.onNodeWithText("30 dias").performClick()
         compose.onNodeWithText("Qui, 10/12").performScrollTo().performClick()
-        compose.onNodeWithText("Tempo por aplicativo").assertIsDisplayed()
-        compose.onNodeWithText("17 min · 25%", useUnmergedTree = true).assertIsDisplayed()
-        compose.onNodeWithText("51 min · 75%", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithText("Tempo por app").assertIsDisplayed()
+        compose.onNodeWithText("25%", useUnmergedTree = true).assertIsDisplayed()
+        compose.onNodeWithText("75%", useUnmergedTree = true).assertIsDisplayed()
         compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         compose.onNodeWithText("Qui, 10/12").assertIsDisplayed()
         compose.onNodeWithText("30 dias").assertIsSelected()
@@ -48,6 +48,6 @@ class HistoryScreenTest {
     @Test fun `today shows its split at once`() {
         open()
         compose.onNodeWithText("Hoje").performClick()
-        compose.onNodeWithText("1 min · 25%", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("25%", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
     }
 }

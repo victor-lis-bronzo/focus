@@ -2,6 +2,7 @@ package dev.focus.app.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -23,6 +24,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.focus.core.ChosenApp
 import dev.focus.core.RuleKey
 
 data class RulesUi(
@@ -30,7 +32,10 @@ data class RulesUi(
     val alwaysBlocked: String,
     val limits: List<Rule>,
     val sleep: List<Rule>,
+    val apps: List<AppRule> = emptyList(),
 ) {
+    data class AppRule(val app: ChosenApp, val value: String)
+
     data class Request(val id: Long, val lead: String, val detail: String)
 
     /** A row can stand for two rules, such as when sleep starts and ends. */
@@ -44,6 +49,8 @@ fun RulesScreen(
     onRequest: (Long) -> Unit,
     onRule: (List<RuleKey>) -> Unit,
     onSettings: () -> Unit,
+    onApp: (ChosenApp) -> Unit,
+    onAddApp: () -> Unit,
 ) = TabbedPage(
     tab = Tab.RULES,
     onTab = onTab,
@@ -78,6 +85,15 @@ fun RulesScreen(
         Label(ui.alwaysBlocked, archivo(17.sp, 400, 1.5f))
     }
     RuleSection("Com limite", ui.limits, onRule)
+    Column {
+        Heading("Seus apps", Type.section)
+        ui.apps.forEach { rule -> ValueRow(rule.app.label, rule.value, onClick = { onApp(rule.app) }) }
+        Box(
+            Modifier.padding(top = 12.dp).fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
+                .background(Brasa.surface).clickable(role = Role.Button, onClick = onAddApp),
+            contentAlignment = Alignment.Center,
+        ) { Label("+ Adicionar app", archivo(17.sp, 700, 1.2f)) }
+    }
     RuleSection("Sono", ui.sleep, onRule)
     Label("Apertar uma regra vale na hora. Afrouxar leva 24h.", Type.note, Modifier.heightIn(min = 21.dp))
 }
