@@ -6,11 +6,15 @@ import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
 
-/** What a stretch of use is counted as. Only the first two have limits. */
-enum class UsageKind { YOUTUBE_VIDEO, FRIENDS_MEDIA, APP_INSTAGRAM, APP_YOUTUBE }
+/** Use of the apps Focus knows from inside. Only the first two have limits. */
+enum class UsageKind : Usage {
+    YOUTUBE_VIDEO, FRIENDS_MEDIA, APP_INSTAGRAM, APP_YOUTUBE;
+
+    override val key get() = name
+}
 
 /** An uninterrupted stretch of use. */
-data class UsageSegment(val kind: UsageKind, val start: Instant, val seconds: Long, val id: Long = 0) {
+data class UsageSegment(val kind: Usage, val start: Instant, val seconds: Long, val id: Long = 0) {
     val end: Instant get() = start.plusSeconds(seconds)
 
     fun secondsWithin(from: Instant, to: Instant): Long {
@@ -46,6 +50,14 @@ data class BudgetLimits(
             daySeconds = rules[RuleKey.FRIENDS_DAILY] * 60L,
             perTimeSeconds = rules[RuleKey.FRIENDS_PER_TIME] * 60L,
             pause = Duration.ofMinutes(rules[RuleKey.FRIENDS_PAUSE].toLong()),
+            reservedSeconds = 0,
+        )
+
+        /** Only a daily limit: a pause would cut a film in the middle. */
+        fun chosen(rules: RuleSet, app: ChosenApp) = BudgetLimits(
+            daySeconds = rules[AppLimit(app)].coerceAtLeast(0) * 60L,
+            perTimeSeconds = Duration.ofDays(1).seconds,
+            pause = Duration.ZERO,
             reservedSeconds = 0,
         )
     }

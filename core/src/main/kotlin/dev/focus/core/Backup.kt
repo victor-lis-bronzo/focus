@@ -25,7 +25,10 @@ object BackupRules {
      * - Open requests start their 24 h again.
      */
     fun restore(store: FocusStore, backup: Backup, now: Instant, today: LocalDate) = store.transaction {
-        for (key in RuleKey.entries) {
+        // Without a limit here, the sleep option has nothing to loosen yet.
+        val chosen = backup.rules.chosenApps().values.filter { store.rules()[AppLimit(it)] == AppLimit.NONE }
+        for (app in chosen) store.saveRules(store.rules().with(AppSleep(app), backup.rules[AppSleep(app)], today))
+        for (key in RuleKey.entries + backup.rules.values.keys.filter { it !is RuleKey }) {
             val current = store.rules()
             val saved = backup.rules.effective(key, today)
             if (key.isLooser(current.effective(key, today), than = saved)) store.saveRules(current.with(key, saved, today))

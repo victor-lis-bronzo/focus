@@ -20,10 +20,19 @@ data class DayStats(
     val youtube: AttemptCount,
     /** Times a target with no entry was opened: Reels, feed, TikTok, sleep, spent limit. */
     val blocked: Int,
+    /** Chosen apps with use or attempts on this day, the most used first. */
+    val chosen: List<AppDay> = emptyList(),
 ) {
-    val totalSeconds get() = instagramSeconds + youtubeSeconds
-    val attempts get() = instagram + youtube
+    /** The only apps with a known time before Focus. */
+    val comparableSeconds get() = instagramSeconds + youtubeSeconds
+    val totalSeconds get() = comparableSeconds + chosen.sumOf { it.seconds }
+    val attempts get() = chosen.fold(instagram + youtube) { sum, app -> sum + app.attempts }
 }
+
+data class AppDay(val app: ChosenApp, val seconds: Long, val attempts: AttemptCount)
+
+/** A chosen app and its limit now. */
+data class AppToday(val app: ChosenApp, val usedSeconds: Long, val limitSeconds: Long)
 
 data class AttemptCount(val left: Int, val entered: Int) {
     val total get() = left + entered
@@ -38,6 +47,7 @@ data class TodayStats(
     val friends: BudgetStatus,
     /** When YouTube opens again, sleep included; null if it is open now. */
     val youtubeNextAt: Instant?,
+    val apps: List<AppToday> = emptyList(),
 )
 
 class Statistics(private val store: FocusStore, private val zone: ZoneId) {
@@ -54,11 +64,12 @@ class Statistics(private val store: FocusStore, private val zone: ZoneId) {
             val dayStart = day.atStartOfDay(zone).toInstant()
             val dayEnd = day.plusDays(1).atStartOfDay(zone).toInstant()
             val ofDay = attempts[day].orEmpty()
-            fun seconds(kind: UsageKind) = usage.filter { it.kind == kind }.sumOf { it.secondsWithin(dayStart, dayEnd) }
-            fun count(app: TargetApp) = AttemptCount(
+            fun seconds(kind: Usage) = usage.filter { it.kind == kind }.sumOf { it.secondsWithin(dayStart, dayEnd) }
+            fun count(app: App) = AttemptCount(
                 left = ofDay.count { it.screen.app == app && it.outcome == AttemptOutcome.LEFT },
                 entered = ofDay.count { it.screen.app == app && it.outcome == AttemptOutcome.ENTERED },
             )
+            val chosen = ofDay.mapNotNull { it.screen.app as? ChosenApp } + usage.mapNotNull { (it.kind as? ChosenUsage)?.app }
             DayStats(
                 day = day,
                 instagramSeconds = seconds(UsageKind.APP_INSTAGRAM),
@@ -66,6 +77,8 @@ class Statistics(private val store: FocusStore, private val zone: ZoneId) {
                 instagram = count(TargetApp.INSTAGRAM),
                 youtube = count(TargetApp.YOUTUBE),
                 blocked = ofDay.count { it.outcome == AttemptOutcome.BLOCKED },
+                chosen = chosen.distinct().map { AppDay(it, seconds(ChosenUsage(it)), count(it)) }
+                    .filter { it.seconds > 0 || it.attempts.total > 0 }.sortedByDescending { it.seconds },
             )
         }
     }
@@ -82,6 +95,9 @@ class Statistics(private val store: FocusStore, private val zone: ZoneId) {
         val opensAt = youtube.nextAt ?: now
         val nextAt = sleep.blockedUntil(opensAt, wokeAt) ?: youtube.nextAt
         val week = days(7, now)
-        return TodayStats(week.last(), week, youtube, friends, nextAt)
+        val apps = rules.chosenApps().values.map { app ->
+            AppToday(app, week.last().chosen.firstOrNull { it.app == app }?.seconds ?: 0, BudgetLimits.chosen(rules, app).daySeconds)
+        }
+        return TodayStats(week.last(), week, youtube, friends, nextAt, apps)
     }
 }
