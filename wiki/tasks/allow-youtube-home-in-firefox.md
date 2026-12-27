@@ -1,7 +1,7 @@
 ---
 title: "Open the YouTube home in the Firefox extension"
 type: task
-status: in_progress
+status: completed
 tags: [blocking]
 vertical: desktop
 priority: medium

@@ -1,7 +1,7 @@
 ---
 title: "Build the Today screen"
 type: task
-status: in_progress
+status: completed
 tags: [ui]
 vertical: ui
 priority: medium

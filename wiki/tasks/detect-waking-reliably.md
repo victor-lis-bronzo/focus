@@ -1,7 +1,7 @@
 ---
 title: "Block social media after waking on the real phone"
 type: task
-status: in_progress
+status: completed
 tags: [limits]
 vertical: limits
 priority: high
@@ -30,7 +30,7 @@ Two other cases also lose it:
 - [x] A test reproduces the events in the wrong order and fails before the fix
 - [x] A restart of the service during the night does not lose the waking
 - [x] Waking at 06:30 still ends at 08:00, and at 10:30 ends at 11:30
-- [ ] Confirmed on the real phone after a night
+- [x] Confirmed on the real phone after a night
 
 ## Edge Cases and Errors (TDD Targets)
 - [ ] Alarm dismissed without unlocking
@@ -41,6 +41,8 @@ Two other cases also lose it:
 2026-12-26: Built in 0.5.0. Whichever comes first, the screen in use or the unlock, begins the use and notices waking. The tests failed with the old logic and pass now; on the emulator, 5 h without use blocked Instagram for one hour and 3 h 20 min did not.
 
 Decided without the user: a look at the phone of less than 2 minutes during the hours of sleep does not count as use. A service that was off for 4 h while the phone was in use also starts the hour, because the two cases look the same.
+
+2026-12-27: confirmed by the user in real use on the phone. Alarm without unlock, restart and time zone change at night were not checked.
 
 ## Test Traceability
 | Expected test | Test file | State | Note |

@@ -11,7 +11,7 @@ updated: 2026-12-27
 
 # Screen detection
 
-How Focus knows which part of Instagram or YouTube is open. Feasibility is still to be proven by [[recognise-instagram-and-youtube-screens]].
+How Focus knows which part of Instagram or YouTube is open. Confirmed on the real apps on 2026-12-27 ([[recognise-instagram-and-youtube-screens]]).
 
 ## How it works
 1. Android notifies the accessibility service when a window or its content changes.

@@ -1,7 +1,7 @@
 ---
 title: "Block social media during sleep and after waking"
 type: task
-status: in_progress
+status: completed
 tags: [limits]
 vertical: limits
 priority: high
@@ -24,7 +24,7 @@ See [[sleep-window]].
 - [x] Instagram, YouTube, TikTok and Threads are blocked from 23:00 to 08:00
 - [x] First unlock after 4 h without use starts one more hour
 - [x] The later end wins: 06:30 ends at 08:00, 10:30 ends at 11:30
-- [ ] Alarms, calls, WhatsApp, maps, music, banking and browsing keep working
+- [x] Alarms, calls, WhatsApp, maps, music, banking and browsing keep working
 
 ## Edge Cases and Errors (TDD Targets)
 - [ ] Alarm dismissal alone is not counted as use
@@ -33,6 +33,8 @@ See [[sleep-window]].
 
 ## Progress
 2026-12-25: Covered by tests with a fake clock; the block was seen on the emulator. A real alarm and a real night are missing. Details in [[first-version]].
+
+2026-12-27: confirmed by the user in real use on the phone. A real night was seen. Alarm dismissal alone was not checked.
 
 ## Test Traceability
 | Expected test | Test file | State | Note |

@@ -1,7 +1,7 @@
 ---
 title: "Show how long the current visit has lasted"
 type: task
-status: in_progress
+status: completed
 tags: [ui]
 vertical: ui
 priority: medium
@@ -35,6 +35,8 @@ Requested by the user after the first day of use: seeing the time already lost a
 
 ## Progress
 2026-12-25: Built in 0.2.0. Counting is covered by `FocusEngineTest`, the strip by `VisitTimerTest`. Checked on the emulator with fake apps: YouTube search and video, Instagram direct and story, landscape, warning below the timer, another app and back, blocked screen, phone home and screen off. The timer took 0.35% of the processor. Capture reads only application windows and hides the timer, but was not run again. Not seen yet over the real Instagram and YouTube, including whether it covers something useful there.
+
+2026-12-27: confirmed by the user in real use on the phone. Screen capture was not checked again.
 
 ## Test Traceability
 | Expected test | Test file | State | Note |

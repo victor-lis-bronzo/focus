@@ -1,7 +1,7 @@
 ---
 title: "Create the Android app base and permission setup"
 type: task
-status: in_progress
+status: completed
 tags: [core]
 vertical: core
 priority: high

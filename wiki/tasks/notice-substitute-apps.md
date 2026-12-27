@@ -1,7 +1,7 @@
 ---
 title: "Notice an app that takes over the time"
 type: task
-status: planned
+status: cancelled
 tags: [limits]
 vertical: limits
 priority: medium

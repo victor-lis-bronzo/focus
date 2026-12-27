@@ -216,3 +216,8 @@ type: log
 ## [2026-12-27] wiki:increment | CI for pull requests and main
 - Every check runs on pull requests and again after the merge into main
 - Updated: [[development-setup]]
+
+## [2026-12-27] ticket:done | Open issues reviewed against the tests and real use
+- Closed as done: #1–#10, #12–#16, #18, #23–#25 and #33, with what was not checked written in each task
+- Not chosen: [[limit-all-apps-together]] (#42) and [[notice-substitute-apps]] (#43); their expected tests left the pages
+- Still open: [[lock-focus-as-device-owner]] (#11)

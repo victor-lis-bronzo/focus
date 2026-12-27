@@ -1,7 +1,7 @@
 ---
 title: "Export and restore a backup of Focus data"
 type: task
-status: in_progress
+status: completed
 tags: [core]
 vertical: core
 priority: low
@@ -21,7 +21,7 @@ Lets the user change phone or reinstall Focus without losing history. Requested 
 See [[change-delay]].
 
 ## Acceptance Criteria
-- [ ] A button exports usage, attempts, rules and pending requests to one file, in a place the user picks
+- [x] A button exports usage, attempts, rules and pending requests to one file, in a place the user picks
 - [x] The file can be restored on a new installation or another phone
 - [x] The file records its format version
 - [x] Export and restore work without internet
@@ -34,6 +34,8 @@ See [[change-delay]].
 
 ## Progress
 2026-12-25: File and restore rules are tested. The system file picker was not exercised. Details in [[first-version]].
+
+2026-12-27: confirmed by the user in real use on the phone. The system file picker works.
 
 ## Test Traceability
 | Expected test | Test file | State | Note |
