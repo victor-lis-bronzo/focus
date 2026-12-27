@@ -7,14 +7,13 @@ import android.content.pm.PackageManager
 import android.telecom.TelecomManager
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
-import dev.focus.core.AddressBar
 import dev.focus.core.ChosenApp
 import dev.focus.core.ChosenPlace
 import dev.focus.core.Detector
 import dev.focus.core.ElementNames
 import dev.focus.core.Foreground
 import dev.focus.core.Screen
-import dev.focus.core.SiteWatch
+import dev.focus.core.SiteMatcher
 import dev.focus.core.TargetApp
 import dev.focus.core.UiNode
 import java.util.concurrent.ConcurrentHashMap
@@ -41,7 +40,6 @@ class ScreenReading(
 /** Turns the windows on the phone into what the rules understand. */
 class WindowReader(private val context: Context, private val coverShowing: () -> Boolean) {
     val detector = Detector()
-    private val sites = SiteWatch()
 
     private val launchers by lazy { launchers(context) }
     private val interruptions by lazy { interruptions(context) }
@@ -94,10 +92,15 @@ class WindowReader(private val context: Context, private val coverShowing: () ->
     /** The only text Focus ever reads: the address bar. It is compared with four sites and forgotten. */
     private fun blockedSite(window: AppWindow): Screen? {
         val root = window.root ?: return null
-        val bars = ElementNames.Browser.ADDRESS_BAR.flatMap { id ->
-            root.findAccessibilityNodeInfosByViewId("${window.packageName}:id/$id").orEmpty()
+        for (id in ElementNames.Browser.ADDRESS_BAR) {
+            val bars = root.findAccessibilityNodeInfosByViewId("${window.packageName}:id/$id")
+            for (bar in bars.orEmpty()) {
+                // While the user types, the page behind is still the previous one.
+                if (bar.isFocused) continue
+                bar.text?.toString()?.let(SiteMatcher::match)?.let { return it }
+            }
         }
-        return sites.read(window.packageName, bars.map { AddressBar(it.text?.toString(), it.isFocused) })
+        return null
     }
 
     companion object {
