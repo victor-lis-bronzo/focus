@@ -1,7 +1,7 @@
 ---
 title: "Build the Rules and loosening request screens"
 type: task
-status: in_progress
+status: completed
 tags: [ui]
 vertical: ui
 priority: medium

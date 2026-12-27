@@ -1,7 +1,7 @@
 ---
 title: "Enforce daily, per-time and reserved limits"
 type: task
-status: in_progress
+status: completed
 tags: [limits]
 vertical: limits
 priority: high
@@ -25,7 +25,7 @@ See [[time-budget]], [[2026-12-25-cold-cut-and-taper]].
 - [x] One third of the YouTube day stays reserved until 18:00
 - [x] YouTube daily limit falls 15 min per week down to 30
 - [x] Stories and sent Reels share 10 min per day, 5 min per time
-- [ ] A warning appears 2 min before a block ends, then the video pauses
+- [x] A warning appears 2 min before a block ends, then the video pauses
 - [x] Direct does not spend any budget
 
 ## Edge Cases and Errors (TDD Targets)
@@ -35,6 +35,8 @@ See [[time-budget]], [[2026-12-25-cold-cut-and-taper]].
 
 ## Progress
 2026-12-25: The rules are covered by tests with a fake clock. The warning and the stop were seen on the emulator; pausing a real video was not. Details in [[first-version]].
+
+2026-12-27: confirmed by the user in real use on the phone. A real video pauses after the notice.
 
 ## Test Traceability
 | Expected test | Test file | State | Note |

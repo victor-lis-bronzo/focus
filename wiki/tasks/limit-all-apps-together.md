@@ -1,7 +1,7 @@
 ---
 title: "Limit all apps together"
 type: task
-status: planned
+status: cancelled
 tags: [limits]
 vertical: limits
 priority: low

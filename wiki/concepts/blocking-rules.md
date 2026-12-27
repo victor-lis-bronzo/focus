@@ -42,7 +42,6 @@ Since 0.5.0 the feed stops at the stories ([[stop-instagram-feed-at-stories]]); 
 - T16: Given a browser screen without an address bar, or with the address being typed When it is read Then no site is judged
 
 ## Uncertainties
-- Telling these screens apart is unproven, stories above all; FeedLock could not keep them ([[src-initial-research]]).
 - DeX must follow the same rules.
 
 ## Tasks

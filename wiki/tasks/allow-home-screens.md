@@ -1,7 +1,7 @@
 ---
 title: "Allow the Instagram and YouTube home screens"
 type: task
-status: in_progress
+status: completed
 tags: [blocking]
 vertical: blocking
 priority: high
@@ -20,17 +20,19 @@ updated: 2026-12-27
 The user could not stay on the first screen of either app, and friends' stories are opened from there. See [[2026-12-25-allow-home-screens]].
 
 ## Acceptance Criteria
-- [ ] After "Entrar mesmo assim", the Instagram feed and the YouTube home stay open
-- [ ] Friends' stories can be opened from the feed, within their time limit
-- [ ] Opening Reels or Shorts from there is blocked at once
-- [ ] Reels tab, Shorts tab and Explore stay blocked
-- [ ] Time on these screens counts in the visit timer and in the total of the app
+- [x] After "Entrar mesmo assim", the Instagram feed and the YouTube home stay open
+- [x] Friends' stories can be opened from the feed, within their time limit
+- [x] Opening Reels or Shorts from there is blocked at once
+- [x] Reels tab, Shorts tab and Explore stay blocked
+- [x] Time on these screens counts in the visit timer and in the total of the app
 
 ## Edge Cases and Errors (TDD Targets)
 - [x] App that reopens on Reels or Shorts still leads to direct or search
 
 ## Progress
 2026-12-25: Built in 0.4.0. On the emulator with fake apps, both home screens stay open after entering, a story opens from the feed, and Reels and Shorts are blocked from there. The boxes wait for the real apps.
+
+2026-12-27: confirmed by the user in real use on the phone.
 
 ## Test Traceability
 | Expected test | Test file | State | Note |

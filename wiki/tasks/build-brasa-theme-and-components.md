@@ -1,7 +1,7 @@
 ---
 title: "Build the Brasa theme and shared UI components"
 type: task
-status: in_progress
+status: completed
 tags: [ui]
 vertical: ui
 priority: high

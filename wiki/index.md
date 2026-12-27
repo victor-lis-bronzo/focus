@@ -35,35 +35,35 @@ updated: 2026-12-27
 - [[focus-screens]] — Approved screens and the Brasa theme. · status: active
 
 ## Implementation Tasks
-- [[recognise-instagram-and-youtube-screens]] — Prove that Instagram and YouTube screens can be recognised. · vertical: detection · status: planned · issue: #1
-- [[create-android-app-base]] — Create the Android app base and permission setup. · vertical: core · status: in_progress · issue: #2
-- [[block-short-videos-and-feeds]] — Block Reels, Shorts, feeds, TikTok and Threads. · vertical: blocking · status: in_progress · issue: #3
-- [[show-attempt-screen]] — Show the attempt screen before and instead of blocked apps. · vertical: blocking · status: in_progress · issue: #4
-- [[enforce-time-budgets]] — Enforce daily, per-time and reserved limits. · vertical: limits · status: in_progress · issue: #5
-- [[enforce-sleep-window]] — Block social media during sleep and after waking. · vertical: limits · status: in_progress · issue: #6
-- [[block-sites-in-phone-browsers]] — Block the same sites in the phone browsers. · vertical: blocking · status: in_progress · issue: #7
-- [[delay-rule-loosening]] — Delay loosening a rule by 24 hours. · vertical: lock · status: in_progress · issue: #8
-- [[build-settings-and-charts]] — Build the settings and usage charts. · vertical: ui · status: in_progress · issue: #9
-- [[add-basic-firefox-blocking]] — Add basic blocking to Firefox on the notebook. · vertical: desktop · status: in_progress · issue: #10
+- [[recognise-instagram-and-youtube-screens]] — Prove that Instagram and YouTube screens can be recognised. · vertical: detection · status: completed · issue: #1
+- [[create-android-app-base]] — Create the Android app base and permission setup. · vertical: core · status: completed · issue: #2
+- [[block-short-videos-and-feeds]] — Block Reels, Shorts, feeds, TikTok and Threads. · vertical: blocking · status: completed · issue: #3
+- [[show-attempt-screen]] — Show the attempt screen before and instead of blocked apps. · vertical: blocking · status: completed · issue: #4
+- [[enforce-time-budgets]] — Enforce daily, per-time and reserved limits. · vertical: limits · status: completed · issue: #5
+- [[enforce-sleep-window]] — Block social media during sleep and after waking. · vertical: limits · status: completed · issue: #6
+- [[block-sites-in-phone-browsers]] — Block the same sites in the phone browsers. · vertical: blocking · status: completed · issue: #7
+- [[delay-rule-loosening]] — Delay loosening a rule by 24 hours. · vertical: lock · status: completed · issue: #8
+- [[build-settings-and-charts]] — Build the settings and usage charts. · vertical: ui · status: completed · issue: #9
+- [[add-basic-firefox-blocking]] — Add basic blocking to Firefox on the notebook. · vertical: desktop · status: completed · issue: #10
 - [[lock-focus-as-device-owner]] — Lock Focus as device owner after the test week. · vertical: lock · status: planned · issue: #11
-- [[build-brasa-theme-and-components]] — Build the Brasa theme and shared UI components. · vertical: ui · status: in_progress · issue: #12
-- [[build-blocking-screens]] — Build the attempt, blocked and sleep screens. · vertical: ui · status: in_progress · issue: #13
-- [[build-today-screen]] — Build the Today screen. · vertical: ui · status: in_progress · issue: #14
-- [[build-rules-and-request-screens]] — Build the Rules and loosening request screens. · vertical: ui · status: in_progress · issue: #15
-- [[export-and-restore-backup]] — Export and restore a backup of Focus data. · vertical: core · status: in_progress · issue: #16
-- [[show-visit-timer]] — Show how long the current visit has lasted. · vertical: ui · status: in_progress · issue: #18
-- [[allow-home-screens]] — Allow the Instagram and YouTube home screens. · vertical: blocking · status: in_progress · issue: #23
-- [[avoid-false-short-video-blocks]] — Block Reels and Shorts only when one is really open. · vertical: detection · status: in_progress · issue: #24
-- [[allow-youtube-home-in-firefox]] — Open the YouTube home in the Firefox extension. · vertical: desktop · status: in_progress · issue: #25
+- [[build-brasa-theme-and-components]] — Build the Brasa theme and shared UI components. · vertical: ui · status: completed · issue: #12
+- [[build-blocking-screens]] — Build the attempt, blocked and sleep screens. · vertical: ui · status: completed · issue: #13
+- [[build-today-screen]] — Build the Today screen. · vertical: ui · status: completed · issue: #14
+- [[build-rules-and-request-screens]] — Build the Rules and loosening request screens. · vertical: ui · status: completed · issue: #15
+- [[export-and-restore-backup]] — Export and restore a backup of Focus data. · vertical: core · status: completed · issue: #16
+- [[show-visit-timer]] — Show how long the current visit has lasted. · vertical: ui · status: completed · issue: #18
+- [[allow-home-screens]] — Allow the Instagram and YouTube home screens. · vertical: blocking · status: completed · issue: #23
+- [[avoid-false-short-video-blocks]] — Block Reels and Shorts only when one is really open. · vertical: detection · status: completed · issue: #24
+- [[allow-youtube-home-in-firefox]] — Open the YouTube home in the Firefox extension. · vertical: desktop · status: completed · issue: #25
 - [[stop-instagram-feed-at-stories]] — Keep the stories reachable without scrolling the feed. · vertical: blocking · status: completed · issue: #32
-- [[detect-waking-reliably]] — Start the hour after waking on the real phone. · vertical: limits · status: in_progress · issue: #33
+- [[detect-waking-reliably]] — Start the hour after waking on the real phone. · vertical: limits · status: completed · issue: #33
 - [[show-time-per-app-by-day]] — Open a day in the history and see a pie chart per app. · vertical: ui · status: completed · issue: #34
 - [[choose-apps-to-limit]] — Give any installed app a daily limit. · vertical: limits · status: completed · issue: #35
 - [[build-app-choice-screens]] — Choose an app, set its limit, change it and remove it. · vertical: ui · status: completed · issue: #39
 - [[count-chosen-apps-in-statistics]] — Total, attempts and pie chart with every chosen app. · vertical: ui · status: completed · issue: #40
 - [[show-app-version]] — Small line with the version at the end of Ajustes. · vertical: ui · status: completed · issue: #41
-- [[limit-all-apps-together]] — One daily ceiling for all apps, on top of each limit. · vertical: limits · status: planned · issue: #42
-- [[notice-substitute-apps]] — Suggest a limit when an app without a rule grows. · vertical: limits · status: planned · issue: #43
+- [[limit-all-apps-together]] — One daily ceiling for all apps, on top of each limit. · vertical: limits · status: cancelled · issue: #42
+- [[notice-substitute-apps]] — Suggest a limit when an app without a rule grows. · vertical: limits · status: cancelled · issue: #43
 
 ## Syntheses
 - [[intervention-options]] — Means to reduce use, with evidence and caveats. · sources: 2

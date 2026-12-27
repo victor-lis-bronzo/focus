@@ -33,6 +33,8 @@ What was built in the night of 2026-12-25, how it was proven and what is still a
 | Emulator, Android 17, size of the S25 Ultra (384 × 832 dp), fake apps | Install from a file, denied access and its release, update keeping the permission, blocking, wait, redirect to direct and search, next Reel, incoming call, stories pause, warning, sleep, browser sites, capture, date change, reboot |
 
 ## Not confirmed
+As written at the time. Much of it was confirmed in real use on 2026-12-27; each task in `wiki/tasks/` says what is still unchecked.
+
 - Chosen apps on the real phone ([[choose-apps-to-limit]]), added in 0.7.0, above all whether a full-screen game is seen.
 - The visit timer over the real apps ([[show-visit-timer]]), added in 0.2.0.
 - Every element name of Instagram, YouTube, Chrome and Samsung Internet.

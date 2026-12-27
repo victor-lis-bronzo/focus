@@ -1,7 +1,7 @@
 ---
 title: "Block Reels, Shorts, feeds, TikTok and Threads"
 type: task
-status: in_progress
+status: completed
 tags: [blocking]
 vertical: blocking
 priority: high
@@ -21,12 +21,12 @@ Apply the always-blocked column of the blocking rules inside the official apps.
 See [[blocking-rules]].
 
 ## Acceptance Criteria
-- [ ] Reels tab and Explore cannot be used
-- [ ] Shorts cannot be used; home and search work
-- [ ] A Reel sent by a friend opens, and moving to the next is stopped
+- [x] Reels tab and Explore cannot be used
+- [x] Shorts cannot be used; home and search work
+- [x] A Reel sent by a friend opens, and moving to the next is stopped
 - [ ] YouTube does not keep playing in the background
-- [ ] TikTok and Threads cannot be opened
-- [ ] Direct and profiles keep working
+- [x] TikTok and Threads cannot be opened
+- [x] Direct and profiles keep working
 
 The feed and the YouTube home left this list with [[2026-12-25-allow-home-screens]].
 
@@ -37,6 +37,8 @@ The feed and the YouTube home left this list with [[2026-12-25-allow-home-screen
 
 ## Progress
 2026-12-25: The rules and the blocking work with a fake app. No box about the real apps can be ticked before [[recognise-instagram-and-youtube-screens]]. Details in [[first-version]].
+
+2026-12-27: confirmed by the user in real use on the phone. Background playback, picture-in-picture, split screen and DeX were not checked there.
 
 ## Test Traceability
 | Expected test | Test file | State | Note |

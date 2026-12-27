@@ -1,7 +1,7 @@
 ---
 title: "Prove that Instagram and YouTube screens can be recognised"
 type: task
-status: planned
+status: completed
 tags: [detection]
 vertical: detection
 priority: high
@@ -21,9 +21,9 @@ Throwaway prototype on the real phone. It answers whether the accessibility serv
 See [[blocking-rules]], [[2026-12-25-native-android-app]].
 
 ## Acceptance Criteria
-- [ ] Recognises in Instagram: feed, Reels tab, Explore, direct, profile, story, and a Reel opened from direct
-- [ ] Recognises in YouTube: Shorts, home, search results, and a long video
-- [ ] Detects moving from a sent Reel to the next one
+- [x] Recognises in Instagram: feed, Reels tab, Explore, direct, profile, story, and a Reel opened from direct
+- [x] Recognises in YouTube: Shorts, home, search results, and a long video
+- [x] Detects moving from a sent Reel to the next one
 - [ ] Result per screen (reliable, unreliable, impossible) is recorded in the wiki with the app versions tested
 - [ ] If stories cannot be kept, options are brought to the user before other blocking work starts
 
@@ -34,6 +34,8 @@ See [[blocking-rules]], [[2026-12-25-native-android-app]].
 
 ## Progress
 2026-12-25: Not started; it needs the user and the phone. The capture mode in Ajustes saves the structure of each screen without texts, so the names in `ElementNames.kt` can be checked. Details in [[first-version]].
+
+2026-12-27: confirmed by the user in real use on the phone. Not recorded: a result per screen with app versions. DeX not checked.
 
 ## Test Traceability
 No automated test: this task is checked on the real phone. The detector tests, on simulated structures, are in [[block-short-videos-and-feeds]].

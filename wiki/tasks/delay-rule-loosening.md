@@ -1,7 +1,7 @@
 ---
 title: "Delay loosening a rule by 24 hours"
 type: task
-status: in_progress
+status: completed
 tags: [lock]
 vertical: lock
 priority: high

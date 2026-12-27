@@ -1,7 +1,7 @@
 ---
 title: "Build the settings and usage charts"
 type: task
-status: in_progress
+status: completed
 tags: [ui]
 vertical: ui
 priority: medium

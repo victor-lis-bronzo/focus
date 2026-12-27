@@ -1,7 +1,7 @@
 ---
 title: "Build the attempt, blocked and sleep screens"
 type: task
-status: in_progress
+status: completed
 tags: [ui]
 vertical: ui
 priority: high
@@ -41,6 +41,8 @@ See [[focus-screens]].
 
 ## Progress
 2026-12-25: Compared by `ScreensTest`; three digits, landscape and large font seen on the emulator. Reduced motion relies on Compose following the system setting. DeX and a real screen reader are missing. Details in [[first-version]].
+
+2026-12-27: confirmed by the user in real use on the phone. Closed without checking DeX or a screen reader.
 
 ## Test Traceability
 | Expected test | Test file | State | Note |

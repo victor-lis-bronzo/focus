@@ -41,7 +41,6 @@ Apps chosen by the user have only a limit per day, from 15 min to 2 h, or none a
 - T7: Given a changed date or time zone When time is computed Then no extra time is granted
 - T8: Given the service restarts When time is computed Then the use of today is kept
 - T9: Given a chosen app with a limit When it is used Then notices come 10 and 2 minutes before, no pause cuts it and it opens again the next day
-- T10: Given a daily ceiling for all apps When it is reached Then every limited app is blocked until the next day
 - T11: Given a video time in progress When the user leaves for a few minutes Then the time does not start over
 
 ## Tasks
