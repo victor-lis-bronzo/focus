@@ -9,7 +9,7 @@ App para Android que bloqueia Reels e Shorts, limita vídeos longos e os apps qu
 ![Sem permissão de internet](https://img.shields.io/badge/internet-sem_permiss%C3%A3o-4a4040?style=flat-square)
 
 > [!WARNING]
-> **Versão de teste.** As regras têm testes automáticos, e o app funciona no emulador com apps falsos. O reconhecimento das telas do Instagram e do YouTube reais ainda não foi validado. Quando o Focus não reconhece uma tela, ele libera o acesso e avisa.
+> **Versão de teste.** As regras têm testes automáticos, e o app foi experimentado em um único aparelho real. Instagram e YouTube mudam as telas com frequência: quando o Focus não reconhece uma, ele libera o acesso e avisa.
 
 ## Como é
 
@@ -81,7 +81,7 @@ O passo a passo está em [Instalação](docs/instalacao.md). Para o notebook, h�
 Para rodar os testes, com o ambiente de [Instalação](docs/instalacao.md) pronto:
 
 ```bash
-./gradlew testDebugUnitTest
+./gradlew :core:test :app:testDebugUnitTest
 ```
 
 Se o Instagram ou o YouTube mudar e o bloqueio parar, o lugar a corrigir é um só: [`ElementNames.kt`](core/src/main/kotlin/dev/focus/core/ElementNames.kt).
@@ -90,7 +90,9 @@ Se o Instagram ou o YouTube mudar e o bloqueio parar, o lugar a corrigir é um s
 
 - Recomendações abaixo de um vídeo longo e a reprodução automática não são bloqueadas.
 - O Explorar é bloqueado inteiro, inclusive a busca de perfis.
-- Pausa de vídeos reais, tela dividida, DeX e a economia de bateria da Samsung ainda não foram testadas.
+- Tela dividida, DeX e a economia de bateria da Samsung ainda não foram testadas.
+- O bloqueio de sites no Chrome ainda não foi confirmado em um aparelho real.
+- No computador, a extensão só bloqueia: não tem limite de tempo, e precisa ser assinada na sua conta da Mozilla para ficar instalada.
 - A Proteção Avançada do Android impede este tipo de serviço.
 
 ## Licença

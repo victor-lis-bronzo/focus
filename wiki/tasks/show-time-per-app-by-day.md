@@ -1,7 +1,7 @@
 ---
 title: "Show the time per app when a day is opened"
 type: task
-status: in_progress
+status: done
 tags: [ui]
 vertical: ui
 priority: medium
