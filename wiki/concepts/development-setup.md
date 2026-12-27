@@ -71,4 +71,4 @@ Installing over the previous version keeps the data, as long as the signing key 
 - Android Advanced Protection off, since it blocks this kind of service ([[src-initial-research]]).
 
 ## Expected tests
-Not testable: instructions to prepare a computer; the CI workflows run the build.
+Not testable: instructions to prepare a computer, not behaviour of Focus.

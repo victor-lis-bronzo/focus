@@ -42,3 +42,4 @@ See [[change-delay]].
 | `change-delay/T3` | `core/src/test/kotlin/dev/focus/core/ChangeRequestsTest.kt` | green |  |
 | `change-delay/T4` | `core/src/test/kotlin/dev/focus/core/ChangeRequestsTest.kt` | green |  |
 | `change-delay/T5` | `core/src/test/kotlin/dev/focus/core/ChangeRequestsTest.kt` | green |  |
+| `change-delay/T7` | `core/src/test/kotlin/dev/focus/core/ChangeRequestsTest.kt` | green | |

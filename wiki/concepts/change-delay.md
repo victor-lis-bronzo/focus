@@ -24,6 +24,7 @@ Rules can be loosened, but never on impulse ([source](../../raw/2026-12-25-first
 - T4: Given a request never confirmed When its time passes Then it lapses
 - T5: Given a waiting request When the phone date is changed Then the wait is not shortened
 - T6: Given Focus is locked When the user turns it off Then it waits 72 h and needs the code held by someone else
+- T7: Given a waiting request When it is changed Then the 24 h start again
 
 ## Uncertainties
 - Who holds the code is open; needed for the lock task.

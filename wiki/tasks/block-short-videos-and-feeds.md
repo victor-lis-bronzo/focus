@@ -44,3 +44,7 @@ The feed and the YouTube home left this list with [[2026-12-25-allow-home-screen
 | `blocking-rules/T1` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green |  |
 | `blocking-rules/T4` | `core/src/test/kotlin/dev/focus/core/DetectorTest.kt` | green |  |
 | `blocking-rules/T5` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green |  |
+| `blocking-rules/T14` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green | |
+| `screen-detection/T1` | `core/src/test/kotlin/dev/focus/core/DetectorTest.kt` | green |  |
+| `screen-detection/T2` | `core/src/test/kotlin/dev/focus/core/DetectorTest.kt` | green |  |
+| `screen-detection/T4` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green |  |

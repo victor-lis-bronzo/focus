@@ -81,6 +81,7 @@ class FocusEngineTest {
         assertEquals(1, attempt().number)
     }
 
+    // Expected test: focus-screens/T17
     @Test fun `a call during the wait is not a new attempt`() {
         show(Screen.INSTAGRAM_DIRECT)
         show(Foreground.Interruption)
@@ -90,6 +91,7 @@ class FocusEngineTest {
         assertEquals(1, store.allAttempts().size)
     }
 
+    // Expected test: focus-screens/T17
     @Test fun `a call after entering does not ask again`() {
         open(Screen.INSTAGRAM_DIRECT)
         show(Foreground.Interruption)
@@ -98,6 +100,7 @@ class FocusEngineTest {
         assertNull(engine.cover)
     }
 
+    // Expected test: focus-screens/T17
     @Test fun `a quick look at another app keeps the entry but a long one does not`() {
         open(Screen.INSTAGRAM_DIRECT)
         show(Foreground.Other)
@@ -135,16 +138,29 @@ class FocusEngineTest {
 
     // Expected test: blocking-rules/T1
     @Test fun `blocked screens only let the user out`() {
+        listOf(Screen.INSTAGRAM_REELS, Screen.INSTAGRAM_EXPLORE).forEach { blocked ->
+            open(Screen.INSTAGRAM_DIRECT)
+            clock.pass(seconds(10))
+            val effects = show(blocked)
+            assertEquals(Cover.Never(blocked, 1), engine.cover)
+            assertTrue(Effect.PauseMedia in effects)
+            repeat(5) { clock.pass(seconds(1)); show(blocked) }
+            assertEquals("one appearance counts once", 1, store.allAttempts().count { it.screen == blocked })
+            assertTrue(engine.enter(clock.now).isEmpty())
+            assertEquals(Cover.Never(blocked, 1), engine.cover)
+            assertEquals(listOf(Effect.GoHome), leave())
+            clock.pass(minutes(2))
+        }
+    }
+
+    // Expected test: blocking-rules/T15
+    @Test fun `blocked screens do not make the wait longer`() {
         open(Screen.INSTAGRAM_DIRECT)
-        clock.pass(seconds(10))
-        val effects = show(Screen.INSTAGRAM_REELS)
-        assertEquals(Cover.Never(Screen.INSTAGRAM_REELS, 1), engine.cover)
-        assertTrue(Effect.PauseMedia in effects)
-        repeat(5) { clock.pass(seconds(1)); show(Screen.INSTAGRAM_REELS) }
-        assertEquals("one appearance counts once", 1, store.allAttempts().count { it.outcome == AttemptOutcome.BLOCKED })
-        assertTrue(engine.enter(clock.now).isEmpty())
-        assertEquals(Cover.Never(Screen.INSTAGRAM_REELS, 1), engine.cover)
-        assertEquals(listOf(Effect.GoHome), leave())
+        repeat(3) { show(Screen.INSTAGRAM_REELS); show(Screen.INSTAGRAM_DIRECT) }
+        assertEquals(3, store.allAttempts().count { it.outcome == AttemptOutcome.BLOCKED })
+        goHome()
+        show(Screen.INSTAGRAM_DIRECT)
+        assertEquals(2 to 10, attempt().number to attempt().waitSeconds)
     }
 
     // Expected test: blocking-rules/T5
@@ -180,6 +196,7 @@ class FocusEngineTest {
         }
     }
 
+    // Expected test: focus-screens/T18
     @Test fun `an app that reopens on Reels or Shorts still leads to direct or search`() {
         listOf(Screen.INSTAGRAM_REELS, Screen.INSTAGRAM_EXPLORE, Screen.YOUTUBE_SHORTS).forEach { screen ->
             show(screen)
@@ -248,6 +265,7 @@ class FocusEngineTest {
         assertTrue(engine.cover is Cover.Limit)
     }
 
+    // Expected test: blocking-rules/T14
     @Test fun `leaving a video pauses it`() {
         open(Screen.YOUTUBE_VIDEO)
         assertEquals(listOf(Effect.PauseMedia), show(Foreground.Launcher))
@@ -328,6 +346,7 @@ class FocusEngineTest {
         assertNull(visit())
     }
 
+    // Expected test: focus-screens/T19
     @Test fun `a new entry starts from zero but today does not`() {
         open(Screen.INSTAGRAM_DIRECT)
         use(4)
@@ -337,6 +356,7 @@ class FocusEngineTest {
         assertEquals(Visit(TargetApp.INSTAGRAM, 60, 300), visit())
     }
 
+    // Expected test: focus-screens/T19
     @Test fun `a quick look at another app continues the visit without counting the time away`() {
         open(Screen.INSTAGRAM_DIRECT)
         use(1)

@@ -28,6 +28,7 @@ Social media and YouTube are fully blocked from 23:00 to 08:00 and for one hour 
 - T6: Given the service starts again after the unlock When waking is decided Then it is still noticed
 - T7: Given chosen apps with the sleep option on and off When the night comes Then only the first closes
 - T8: Given the night When an app outside the list is opened Then it is never covered
+- T9: Given 4 hours without use When the phone is unlocked Then that first unlock is the waking
 
 ## Tasks
 - [[enforce-sleep-window]]

@@ -46,6 +46,14 @@ class WindowReaderTest {
         assertEquals(TargetApp.TIKTOK, (front(window(tiktok.packageName), limits = emptyMap()) as Foreground.Target).screen.app)
     }
 
+    // Expected test: blocking-rules/T16
+    @Test fun `a browser screen without an address bar is left alone`() {
+        val chrome = window("com.android.chrome")
+        // Android only searches a node it handed out sealed.
+        AccessibilityNodeInfo::class.java.getMethod("setSealed", Boolean::class.javaPrimitiveType).invoke(chrome.root, true)
+        assertEquals(Foreground.Other, front(chrome, limits = emptyMap()))
+    }
+
     @Test fun `a chosen app in a floating window is noticed`() {
         assertTrue(reader.read(listOf(window("com.other"), window("com.game", floating = true)), chosen).floating)
         assertFalse(reader.read(listOf(window("com.game"), window("com.other", floating = true)), chosen).floating)

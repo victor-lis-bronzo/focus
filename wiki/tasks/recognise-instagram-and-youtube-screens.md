@@ -36,8 +36,5 @@ See [[blocking-rules]], [[2026-12-25-native-android-app]].
 2026-12-25: Not started; it needs the user and the phone. The capture mode in Ajustes saves the structure of each screen without texts, so the names in `ElementNames.kt` can be checked. Details in [[first-version]].
 
 ## Test Traceability
-| Expected test | Test file | State | Note |
-|---|---|---|---|
-| `screen-detection/T1` | `core/src/test/kotlin/dev/focus/core/DetectorTest.kt` | green |  |
-| `screen-detection/T2` | `core/src/test/kotlin/dev/focus/core/DetectorTest.kt` | green |  |
-| `screen-detection/T4` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green |  |
+No automated test: this task is checked on the real phone. The detector tests, on simulated structures, are in [[block-short-videos-and-feeds]].
+

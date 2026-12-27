@@ -65,6 +65,5 @@ class TextsTest {
         assertEquals("Das 23h às 8h", Texts.sleepTimes(23 * 60, 8 * 60, 0))
     }
 
-    // Expected test: focus-screens/T15
     @Test fun `the version says the name and the build`() = assertEquals("Versão 0.6.1 (9)", Texts.version("0.6.1", 9))
 }

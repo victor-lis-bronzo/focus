@@ -87,6 +87,10 @@ One square per 10 minutes. Filled red is spent, grey is free, outlined is reserv
 - T14: Given midnight passes or the service restarts When attempts are counted Then the count is right
 - T15: Given the build When Ajustes is shown Then the version name and code are written
 - T16: Given an app without a rule grew a lot When Today is shown Then a card suggests a limit
+- T17: Given an entry or a wait in progress When a call comes or another app is looked at quickly Then it is not a new attempt
+- T18: Given the app reopened on Reels, Shorts or Explore When the user enters Then it leads to direct or search
+- T19: Given the visit timer When the user looks away quickly or enters anew Then it continues, or starts from zero
+- T20: Given a chosen app was entered When it is in use Then there is no visit timer
 
 ## Open questions
 - A daily limit that is not a multiple of 10 (75, 45) needs a half token.

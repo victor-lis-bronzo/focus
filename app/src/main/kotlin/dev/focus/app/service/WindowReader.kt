@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.telecom.TelecomManager
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
+import dev.focus.core.AddressBar
 import dev.focus.core.ChosenApp
 import dev.focus.core.ChosenPlace
 import dev.focus.core.Detector
@@ -92,15 +93,10 @@ class WindowReader(private val context: Context, private val coverShowing: () ->
     /** The only text Focus ever reads: the address bar. It is compared with four sites and forgotten. */
     private fun blockedSite(window: AppWindow): Screen? {
         val root = window.root ?: return null
-        for (id in ElementNames.Browser.ADDRESS_BAR) {
-            val bars = root.findAccessibilityNodeInfosByViewId("${window.packageName}:id/$id")
-            for (bar in bars.orEmpty()) {
-                // While the user types, the page behind is still the previous one.
-                if (bar.isFocused) continue
-                bar.text?.toString()?.let(SiteMatcher::match)?.let { return it }
-            }
+        val bars = ElementNames.Browser.ADDRESS_BAR.flatMap { id ->
+            root.findAccessibilityNodeInfosByViewId("${window.packageName}:id/$id").orEmpty()
         }
-        return null
+        return SiteMatcher.shown(bars.map { AddressBar(it.text?.toString(), it.isFocused) })
     }
 
     companion object {

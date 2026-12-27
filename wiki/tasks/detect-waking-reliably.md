@@ -47,3 +47,4 @@ Decided without the user: a look at the phone of less than 2 minutes during the 
 |---|---|---|---|
 | `sleep-window/T5` | `core/src/test/kotlin/dev/focus/core/WakeWatchTest.kt` | green |  |
 | `sleep-window/T6` | `core/src/test/kotlin/dev/focus/core/WakeWatchTest.kt` | green |  |
+| `sleep-window/T9` | `core/src/test/kotlin/dev/focus/core/SleepWindowTest.kt` | green | |

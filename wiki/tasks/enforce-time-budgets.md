@@ -49,3 +49,4 @@ See [[time-budget]], [[2026-12-25-cold-cut-and-taper]].
 | `time-budget/T7` | `core/src/test/kotlin/dev/focus/core/TrustedClockTest.kt` | green |  |
 | `time-budget/T8` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green |  |
 | `local-database/T3` | `app/src/test/kotlin/dev/focus/app/RoomStoreTest.kt` | green |  |
+| `time-budget/T11` | `core/src/test/kotlin/dev/focus/core/BudgetTest.kt` | green | |

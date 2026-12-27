@@ -6,15 +6,20 @@ import { fileURLToPath } from "node:url";
 
 export function untagged(root) {
   const tasks = join(root, "wiki/tasks");
-  return readdirSync(tasks).filter((name) => name.endsWith(".md")).sort().flatMap((name) =>
-    readFileSync(join(tasks, name), "utf8").split("\n").flatMap((line) => {
-      const [, id, file, state] = line.split("|").map((cell) => cell.replace(/`/g, "").trim());
-      if (state !== "green") return [];
+  return readdirSync(tasks).filter((name) => name.endsWith(".md")).sort().flatMap((name) => {
+    const text = readFileSync(join(tasks, name), "utf8");
+    if (/^status:\s*cancelled\b/m.test(text)) return [];
+    const table = text.split(/^## Test Traceability\s*$/m)[1]?.split(/^## /m)[0] ?? "";
+    return table.split("\n").flatMap((line) => {
+      const [, id, cell, state] = line.split("|").map((part) => part.replace(/`/g, "").trim());
+      if (state?.toLowerCase() !== "green") return [];
+      const file = cell.split("::")[0].split("#")[0].trim();
+      if (!file) return [`${name}: ${id} has no test file`];
       const path = join(root, file);
-      const named = existsSync(path) && new RegExp(`${id}(?!\\d)`).test(readFileSync(path, "utf8"));
+      const named = existsSync(path) && new RegExp(`(?<![\\w-])${id}(?!\\d)`).test(readFileSync(path, "utf8"));
       return named ? [] : [`${name}: ${id} is not named in ${file}`];
-    }),
-  );
+    });
+  });
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

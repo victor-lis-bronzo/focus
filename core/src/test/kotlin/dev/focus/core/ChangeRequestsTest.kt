@@ -56,6 +56,7 @@ class ChangeRequestsTest {
         assertEquals(RequestStatus.CANCELLED, store.requests().single().status)
     }
 
+    // Expected test: change-delay/T7
     @Test fun `changing a request restarts the wait`() {
         val first = ask(105)
         clock.pass(minutes(20 * 60))

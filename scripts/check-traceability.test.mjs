@@ -37,3 +37,30 @@ test("rows that are not green are left to the linter", () => {
   const root = repo({ "wiki/tasks/a.md": task("| `x/T1` | | pending | |") });
   assert.deepEqual(untagged(root), []);
 });
+
+test("an ID that only ends another ID does not count", () => {
+  const root = repo({ "wiki/tasks/a.md": task("| `database/T1` | `t/a.kt` | green | |"), "t/a.kt": "// local-database/T1\n" });
+  assert.deepEqual(untagged(root), ["a.md: database/T1 is not named in t/a.kt"]);
+});
+
+test("a green row without a test file is reported, not a crash", () => {
+  const root = repo({ "wiki/tasks/a.md": task("| `x/T1` | | green | |") });
+  assert.deepEqual(untagged(root), ["a.md: x/T1 has no test file"]);
+});
+
+test("states and file names are read as the linter reads them", () => {
+  const root = repo({
+    "wiki/tasks/a.md": task("| `x/T1` | `t/a.kt::name` | Green | |", "| `x/T2` | `t/a.kt#L1` | GREEN | |"),
+    "t/a.kt": "// x/T1\n",
+  });
+  assert.deepEqual(untagged(root), ["a.md: x/T2 is not named in t/a.kt"]);
+});
+
+test("only the traceability table of a task that was not cancelled is read", () => {
+  const row = "| `x/T1` | `t/a.kt` | green | |";
+  const root = repo({
+    "wiki/tasks/a.md": `## Notes\n\n${row}\n`,
+    "wiki/tasks/b.md": `---\nstatus: cancelled\n---\n${task(row)}`,
+  });
+  assert.deepEqual(untagged(root), []);
+});

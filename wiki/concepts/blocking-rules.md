@@ -37,6 +37,9 @@ Since 0.5.0 the feed stops at the stories ([[stop-instagram-feed-at-stories]]); 
 - T11: Given Firefox by day When a home page, direct, profile, search or long video is visited Then it opens
 - T12: Given a phone browser When a blocked address is read in any form Then the site is recognised
 - T13: Given a phone browser When another address is read Then it is left alone
+- T14: Given a video is playing When the user leaves it or the screen turns off Then it is paused
+- T15: Given blocked screens were hit When the next attempt starts Then they did not make its wait longer
+- T16: Given a browser screen without an address bar, or with the address being typed When it is read Then no site is judged
 
 ## Uncertainties
 - Telling these screens apart is unproven, stories above all; FeedLock could not keep them ([[src-initial-research]]).

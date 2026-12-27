@@ -69,7 +69,7 @@ What was built in the night of 2026-12-25, how it was proven and what is still a
 - While capture mode is on, 20 s without blocking can be had at will.
 
 ## Expected tests
-Not testable: a record of what was built; each behaviour is declared on its own page.
+Not testable: a record of what was built; the behaviours that must keep working are declared on the concept, entity and UI pages.
 
 ## Tasks
 - [[recognise-instagram-and-youtube-screens]]

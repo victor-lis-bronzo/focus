@@ -44,3 +44,6 @@ See [[blocking-rules]].
 |---|---|---|---|
 | `focus-screens/T13` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green |  |
 | `focus-screens/T14` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green |  |
+| `blocking-rules/T15` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green | |
+| `focus-screens/T17` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green | |
+| `focus-screens/T18` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green | |

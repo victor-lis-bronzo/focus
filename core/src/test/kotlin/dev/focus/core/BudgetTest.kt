@@ -33,6 +33,7 @@ class BudgetTest {
         assertEquals(20 * 60L, youtube.status(used, at("10:20")).availableSeconds)
     }
 
+    // Expected test: time-budget/T11
     @Test fun `leaving for a few minutes does not restart the time`() {
         val used = listOf(video(at("09:00"), minutes(12)), video(at("09:30"), minutes(5)))
         assertEquals(3 * 60L, youtube.status(used, at("09:40")).availableSeconds)

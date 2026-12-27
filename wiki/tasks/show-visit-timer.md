@@ -41,3 +41,5 @@ Requested by the user after the first day of use: seeing the time already lost a
 |---|---|---|---|
 | `focus-screens/T11` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green |  |
 | `focus-screens/T12` | `app/src/test/kotlin/dev/focus/app/VisitTimerTest.kt` | green |  |
+| `focus-screens/T19` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green | |
+| `focus-screens/T20` | `core/src/test/kotlin/dev/focus/core/ChosenAppTest.kt` | green | |

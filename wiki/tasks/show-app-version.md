@@ -31,4 +31,4 @@ Screen 9 of the proposal: https://claude.ai/artifact/HCo9urcHH7VzQDoF4Wj4Qx
 ## Test Traceability
 | Expected test | Test file | State | Note |
 |---|---|---|---|
-| `focus-screens/T15` | `app/src/test/kotlin/dev/focus/app/TextsTest.kt` | green |  |
+| `focus-screens/T15` | `app/src/test/kotlin/dev/focus/app/VersionLineTest.kt` | green |  |

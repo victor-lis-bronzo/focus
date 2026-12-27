@@ -45,6 +45,7 @@ class SleepWindowTest {
         assertEquals(at("08:00"), late.blockedUntil(at("01:00"), null))
     }
 
+    // Expected test: sleep-window/T9
     @Test fun `waking is the first unlock after four hours without use`() {
         val asleep = WakeState().used(at("02:00"))
         assertNull(asleep.unlocked(at("05:59:59")).wokeAt)

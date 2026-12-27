@@ -29,9 +29,11 @@ Skill defaults: `overview`, `entity`, `concept`, `decision`, `ui-spec`, `task`, 
 - Tasks live in `wiki/tasks/` and are synced to GitHub issues
 
 ## 5. Code and architecture conventions
-### Behaviour is done only with passing tests
-- Behaviour pages declare `## Expected tests`; tasks track them in `## Test Traceability` (RWS skill, rws-skill `c30054e`).
-- New or changed behaviour is written test first (red, then green).
+### TDD-1 — Behaviour is done only with passing tests
+- **Rule:** behaviour pages declare `## Expected tests`, tasks track them in `## Test Traceability`, and new or changed behaviour is written test first (RWS skill, rws-skill `c30054e`).
+- **Reason:** what the wiki promises stays proven.
+- **Expected test:** n/a — a way of working; its tracking is checked by the RWS lint and `scripts/check-traceability.mjs`.
+- **Origin:** RWS update, 2026-12-27
 
 ### Test conventions
 | Area | Framework | Command | Files |

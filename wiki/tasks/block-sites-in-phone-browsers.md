@@ -44,3 +44,5 @@ See [[blocking-rules]].
 | `blocking-rules/T12` | `core/src/test/kotlin/dev/focus/core/DetectorTest.kt` | green |  |
 | `blocking-rules/T13` | `core/src/test/kotlin/dev/focus/core/DetectorTest.kt` | green |  |
 | `blocking-rules/T13` | `firefox/rules.test.js` | green |  |
+| `blocking-rules/T16` | `core/src/test/kotlin/dev/focus/core/AddressBarTest.kt` | green | |
+| `blocking-rules/T16` | `app/src/test/kotlin/dev/focus/app/WindowReaderTest.kt` | green | |

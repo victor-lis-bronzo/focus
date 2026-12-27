@@ -17,6 +17,7 @@ class DatabaseContractTest {
 
     // Expected test: local-database/T1
     @Test fun `version 1 stores only these columns`() {
+        assertEquals("a new version needs its own contract here", listOf(schema.name), schema.parentFile!!.list()!!.toList())
         val entities = JSONObject(schema.readText()).getJSONObject("database").getJSONArray("entities")
         val columns = (0 until entities.length()).map(entities::getJSONObject).associate { table ->
             val fields = table.getJSONArray("fields")

@@ -51,4 +51,4 @@ The parts above exist in code since 2026-12-25; see [[first-version]].
 ## Expected tests
 - T1: Given the installed app When its permissions are read Then it asks for none, so nothing can reach the network
 - T2: Given the accessibility service When another app tries to bind it Then only Android can
-- T3: Given the blocking screen never appears When an app has to be covered Then the phone goes home
+- T3: Given the blocking screen never appears When an app has to be covered Then the rules say to send the phone home

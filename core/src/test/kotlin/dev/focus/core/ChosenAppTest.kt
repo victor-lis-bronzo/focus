@@ -121,6 +121,13 @@ class ChosenAppTest {
         val tiktok = ChosenApp("com.zhiliaoapp.musically", "TikTok")
         limit(tiktok, 30)
         assertTrue(store.rules().chosenApps().isEmpty())
+        limit(ChosenApp("com.instagram.barcelona", "Threads"), 30)
+        assertTrue(store.rules().chosenApps().isEmpty())
+        listOf(Screen.TIKTOK, Screen.THREADS).forEach {
+            show(Foreground.Target(it))
+            assertEquals(Cover.Never(it, 1), engine.cover)
+            goHome()
+        }
         store.saveRules(store.rules().with(RuleKey.BLOCK_TIKTOK, 0, DAY))
         assertEquals(listOf(tiktok), store.rules().chosenApps().values.toList())
     }
@@ -139,6 +146,14 @@ class ChosenAppTest {
         BackupRules.restore(stricter, backup, clock.now, DAY)
         assertEquals(15, stricter.rules()[AppLimit(game)])
         assertEquals(1, stricter.rules()[AppSleep(films)])
+    }
+
+    // Expected test: focus-screens/T20
+    @Test fun `a chosen app shows no visit timer`() {
+        limit(game, 45)
+        open(game)
+        use(1)
+        assertNull(engine.visit(clock.now, ZONE))
     }
 
     @Test fun `stored names lead back to the same thing`() {
