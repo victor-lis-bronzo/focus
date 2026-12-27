@@ -1,12 +1,12 @@
 ---
 title: Index
 type: index
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Index
 
-> Last updated: 2026-12-26 · 52 pages · 9 sources
+> Last updated: 2026-12-27 · 52 pages · 9 sources
 
 ## Overview
 - [[overview]] — What Focus is and its initial goals.

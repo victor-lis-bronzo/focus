@@ -134,21 +134,3 @@ object SiteMatcher {
         return sites.entries.firstOrNull { (site, _) -> host == site || host.endsWith(".$site") }?.value
     }
 }
-
-/** An address bar as found on screen. */
-data class AddressBar(val text: String?, val focused: Boolean)
-
-/** Browsers hide the address bar while the page scrolls, so the last page read in each one is remembered. */
-class SiteWatch {
-    private val seen = HashMap<String, Screen>()
-
-    /** [bars] are the address bars in the window of [browser]. Gives the blocked site it shows, if any. */
-    fun read(browser: String, bars: List<AddressBar>): Screen? {
-        if (bars.isEmpty()) return seen[browser]
-        // While the user types, the page behind is still the previous one.
-        val bar = bars.firstOrNull { !it.focused } ?: return null
-        val site = bar.text?.let(SiteMatcher::match)
-        if (site == null) seen.remove(browser) else seen[browser] = site
-        return site
-    }
-}

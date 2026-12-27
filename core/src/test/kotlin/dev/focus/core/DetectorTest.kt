@@ -106,16 +106,4 @@ class DetectorTest {
         assertEquals(Screen.WEB_INSTAGRAM, SiteMatcher.match("\u200Einstagram.com"))
         assertEquals(Screen.WEB_YOUTUBE, SiteMatcher.match("\u200Eyoutube.com\u200F"))
     }
-
-    @Test fun `a page stays known while the browser hides its address`() {
-        val watch = SiteWatch()
-        fun bar(text: String, focused: Boolean = false) = listOf(AddressBar(text, focused))
-        assertNull(watch.read("browser", emptyList()))
-        assertEquals(Screen.WEB_INSTAGRAM, watch.read("browser", bar("instagram.com")))
-        assertEquals(Screen.WEB_INSTAGRAM, watch.read("browser", emptyList()))
-        assertNull("another browser", watch.read("other", emptyList()))
-        assertNull("typing a new address", watch.read("browser", bar("instagram.com", focused = true)))
-        assertNull(watch.read("browser", bar("example.com")))
-        assertNull(watch.read("browser", emptyList()))
-    }
 }

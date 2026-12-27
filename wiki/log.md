@@ -203,3 +203,6 @@ type: log
 
 ## [2026-12-26] wiki:increment | GitHub labels synced with the tasks
 - [[show-time-per-app-by-day]] (issue #34) is closed, so done
+
+## [2026-12-27] fix | No more false blocks in browser screens without an address bar (0.7.2)
+- Updated: [[block-sites-in-phone-browsers]] (issue #7)
