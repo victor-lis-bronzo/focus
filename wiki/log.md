@@ -200,3 +200,6 @@ type: log
 
 ## [2026-12-26] fix | Empty button on the Firefox sleep screen (extension 0.2.1)
 - Updated: [[add-basic-firefox-blocking]] (issue #10)
+
+## [2026-12-26] wiki:increment | GitHub labels synced with the tasks
+- [[show-time-per-app-by-day]] (issue #34) is closed, so done
