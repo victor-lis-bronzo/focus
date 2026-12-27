@@ -33,3 +33,5 @@ See [[blocking-rules]].
 
 ## Progress
 2026-12-25: Works with a fake browser on the emulator. The name of the address bar in Chrome and Samsung Internet is a guess, and private tabs and custom tabs were not tried. Details in [[first-version]].
+
+2026-12-26, 0.7.1: on the real phone the sites opened in Samsung Internet. The name of the address bar was right, but its text begins with an invisible direction mark, so `instagram.com` did not match. The bar also leaves the screen while the page scrolls; the last page read in each browser is now remembered. The block of Instagram was confirmed on the phone; the hidden bar only in unit tests; Chrome was not tried.

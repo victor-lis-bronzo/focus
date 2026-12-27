@@ -194,3 +194,6 @@ type: log
 
 ## [2026-12-26] wiki:remove | Neutral wording for the reason to limit chosen apps
 - Updated: [[2026-12-26-limit-chosen-apps]], [[choose-apps-to-limit]] (issue #35)
+
+## [2026-12-26] fix | Sites blocked in Samsung Internet (0.7.1)
+- Updated: [[block-sites-in-phone-browsers]] (issue #7)
