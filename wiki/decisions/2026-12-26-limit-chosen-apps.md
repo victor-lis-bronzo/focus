@@ -12,7 +12,7 @@ updated: 2026-12-26
 # Let the user choose which apps have a daily limit
 
 ## Context
-Focus only saw Instagram and YouTube. Use moved to other apps, such as films and games, and was neither counted nor limited.
+Focus only saw Instagram and YouTube. Other apps were neither counted nor limited.
 
 ## Decision
 Any installed app can get a daily limit, or be always blocked. Adding or tightening applies at once; raising the limit, turning the sleep option off or removing the app waits 24 h and a second confirmation. Each app also closes during sleep and after waking unless the user chooses otherwise.
