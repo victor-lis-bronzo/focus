@@ -179,8 +179,8 @@ type: log
 
 ## [2026-12-26] test | Full-screen game counted on the real phone
 - 0.7.0 installed over 0.6.1; accessibility stayed on
-- Free Fire in full screen was recognised and its time counted
-- Still to check on the phone: Prime Video, floating window, sleep, loosening request
+- A full-screen game was recognised and its time counted
+- Still to check on the phone: a video app, floating window, sleep, loosening request
 - Updated: [[choose-apps-to-limit]] (issue #35)
 
 ## [2026-12-26] test | Phone tests of 0.7.0 approved by the user
