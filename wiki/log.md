@@ -191,3 +191,6 @@ type: log
 ## [2026-12-26] ticket:done | 0.7.0 tasks closed after the phone tests
 - Done: [[choose-apps-to-limit]] (#35), [[build-app-choice-screens]] (#39), [[count-chosen-apps-in-statistics]] (#40), [[show-app-version]] (#41)
 - Unchecked edge cases in those pages were not verified
+
+## [2026-12-26] wiki:remove | Neutral wording for the reason to limit chosen apps
+- Updated: [[2026-12-26-limit-chosen-apps]], [[choose-apps-to-limit]] (issue #35)

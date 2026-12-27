@@ -19,7 +19,7 @@ updated: 2026-12-26
 ## Context and Goal
 Suggested by the user: pick any installed app and give it a daily limit, for example 30 minutes of Amazon Prime Video or 45 of a game. Raising the limit or removing the app has to wait until the next day, as the other rules already do (#8).
 
-Only Instagram and YouTube are measured today. TikTok and Threads are always blocked, and are not measured even when released. Priority raised on 2026-12-26: use is moving to apps that Focus does not see.
+Only Instagram and YouTube are measured today. TikTok and Threads are always blocked, and are not measured even when released. Priority raised on 2026-12-26, to cover apps that Focus does not see.
 
 This task is the engine, the storage and the detection. The screens and the statistics have their own tasks.
 
