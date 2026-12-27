@@ -58,10 +58,10 @@ updated: 2026-12-26
 - [[stop-instagram-feed-at-stories]] — Keep the stories reachable without scrolling the feed. · vertical: blocking · status: done · issue: #32
 - [[detect-waking-reliably]] — Start the hour after waking on the real phone. · vertical: limits · status: in_progress · issue: #33
 - [[show-time-per-app-by-day]] — Open a day in the history and see a pie chart per app. · vertical: ui · status: in_progress · issue: #34
-- [[choose-apps-to-limit]] — Give any installed app a daily limit. · vertical: limits · status: in_progress · issue: #35
-- [[build-app-choice-screens]] — Choose an app, set its limit, change it and remove it. · vertical: ui · status: in_progress · issue: #39
-- [[count-chosen-apps-in-statistics]] — Total, attempts and pie chart with every chosen app. · vertical: ui · status: in_progress · issue: #40
-- [[show-app-version]] — Small line with the version at the end of Ajustes. · vertical: ui · status: in_progress · issue: #41
+- [[choose-apps-to-limit]] — Give any installed app a daily limit. · vertical: limits · status: done · issue: #35
+- [[build-app-choice-screens]] — Choose an app, set its limit, change it and remove it. · vertical: ui · status: done · issue: #39
+- [[count-chosen-apps-in-statistics]] — Total, attempts and pie chart with every chosen app. · vertical: ui · status: done · issue: #40
+- [[show-app-version]] — Small line with the version at the end of Ajustes. · vertical: ui · status: done · issue: #41
 - [[limit-all-apps-together]] — One daily ceiling for all apps, on top of each limit. · vertical: limits · status: planned · issue: #42
 - [[notice-substitute-apps]] — Suggest a limit when an app without a rule grows. · vertical: limits · status: planned · issue: #43
 

@@ -1,7 +1,7 @@
 ---
 title: "Choose which apps to limit"
 type: task
-status: in_progress
+status: done
 tags: [limits]
 vertical: limits
 priority: high
@@ -40,8 +40,8 @@ Proposal, with screens (approved on 2026-12-26): https://claude.ai/artifact/HCo9
 ## Edge Cases and Errors (TDD Targets)
 - [ ] App uninstalled and installed again: the limit and the time of today are kept
 - [x] Phone, Settings, clock, launcher and Focus itself cannot be added
-- [ ] Video playing in a floating window is paused, as with YouTube
-- [ ] Full-screen game: it is seen and counted on the real phone. A window without a readable root is taken as an interruption today, so its time would not count
+- [x] Video playing in a floating window is paused, as with YouTube
+- [x] Full-screen game: it is seen and counted on the real phone (Free Fire, 2026-12-26)
 - [x] The limit ends in the middle of a match: the app closes anyway
 - [x] TikTok or Threads moved from always blocked to a limit: releasing it waits 24 h, and only then a limit can be given
 

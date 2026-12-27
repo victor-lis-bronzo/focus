@@ -176,3 +176,18 @@ type: log
 ## [2026-12-26] feat | Daily limit for chosen apps, and the version in Settings
 - Updated: [[choose-apps-to-limit]], [[build-app-choice-screens]], [[count-chosen-apps-in-statistics]], [[show-app-version]], [[blocking-rules]], [[time-budget]], [[sleep-window]], [[local-database]], [[first-version]], [[focus-screens]], README.md, docs/privacidade.md
 - Built in 0.7.0; tried on the emulator, not yet on the phone
+
+## [2026-12-26] test | Full-screen game counted on the real phone
+- 0.7.0 installed over 0.6.1; accessibility stayed on
+- Free Fire in full screen was recognised and its time counted
+- Still to check on the phone: Prime Video, floating window, sleep, loosening request
+- Updated: [[choose-apps-to-limit]] (issue #35)
+
+## [2026-12-26] test | Phone tests of 0.7.0 approved by the user
+- Approved on the real phone; sleep and the block after waking could not be tested well
+- Confirming a loosening request 24 h later was not yet possible on the same day
+- Updated: [[choose-apps-to-limit]] (issue #35)
+
+## [2026-12-26] ticket:done | 0.7.0 tasks closed after the phone tests
+- Done: [[choose-apps-to-limit]] (#35), [[build-app-choice-screens]] (#39), [[count-chosen-apps-in-statistics]] (#40), [[show-app-version]] (#41)
+- Unchecked edge cases in those pages were not verified

@@ -1,7 +1,7 @@
 ---
 title: "Show the installed version in Settings"
 type: task
-status: in_progress
+status: done
 tags: [ui]
 vertical: ui
 priority: medium
