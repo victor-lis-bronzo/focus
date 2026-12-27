@@ -1,0 +1,78 @@
+# The checks shared by pull requests and main.
+name: Verify
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    name: Knowledge base and contracts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/checkout@v7
+        with:
+          repository: victor-lis-bronzo/rws-skill
+          ref: c30054e57b35049e03824723ff948d5e5ef09a8b
+          path: .rws
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: RWS lint and declared tests
+        run: |
+          node .rws/skills/rws/bin/lint-rws.js . --json > "$RUNNER_TEMP/lint.json" || true
+          jq -r '.summary, (.issues[] | "\(.level) \(.file) \(.message)")' "$RUNNER_TEMP/lint.json"
+          jq -e '[.issues[] | select(.level == "error" or (.message | test("Expected tests|Traceability")))] == []' "$RUNNER_TEMP/lint.json"
+
+      - name: Test IDs are named in the test files
+        run: node scripts/check-traceability.mjs
+
+      - name: Script and Firefox extension tests
+        run: node --test scripts/*.test.mjs firefox/*.test.js
+
+      - name: Raw sources are immutable
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changed=$(git diff --name-only --diff-filter=MD "$BASE...HEAD" -- raw/)
+          test -z "$changed" || { echo "Changed or deleted in raw/: $changed"; exit 1; }
+
+  android:
+    name: Android tests and lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: gradle/actions/wrapper-validation@v6
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Tests, lint and debug build
+        run: ./gradlew testDebugUnitTest :app:lintDebug assembleDebug
+
+      - name: Database schema contract
+        run: |
+          changed=$(git status --porcelain app/schemas)
+          test -z "$changed" || { echo "The build changed the exported schema: $changed"; git diff app/schemas; exit 1; }
+
+      - name: Keep the reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: android-reports
+          path: |
+            */build/reports
+            */build/test-results

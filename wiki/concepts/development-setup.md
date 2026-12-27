@@ -52,6 +52,16 @@ The signed file is `app/build/outputs/apk/release/app-release.apk`. Install it w
 
 Installing over the previous version keeps the data, as long as the signing key is the same.
 
+## Continuous integration
+GitHub Actions, in `.github/workflows/`. A pull request is merged only when its run is green.
+
+| Workflow | When | What |
+|---|---|---|
+| `pr.yml` | Pull request to `main` | `verify.yml` |
+| `main.yml` | Push to `main` | `verify.yml`, then the unsigned release app and the emulator app |
+
+`verify.yml` checks the contracts: RWS lint with every declared test listed in a task, test IDs in the test files, `raw/` unchanged, all tests, Android lint and the exported database schema. The linter comes from the RWS skill at a fixed commit; change it there to update.
+
 ## Emulator
 - To match an S25 Ultra: `wm size 1080x2340` and `wm density 450`.
 - `pm install --package-source 4` installs like a file opened on the phone, so accessibility starts restricted. The way out is App info, three dots, Allow restricted settings; it appears only after the denied notice.

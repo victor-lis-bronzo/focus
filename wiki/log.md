@@ -212,3 +212,7 @@ type: log
 - 73 of 76 declared tests are green; pending: ids in [[lock-focus-as-device-owner]], [[limit-all-apps-together]], [[notice-substitute-apps]]
 - Most existing tests only got their ID; new ones for what had none, among them the database columns and, moved to `core` test first, the 5 s unknown screen and the address bar choice
 - Task status `done` became `completed`; `schema/schema.md` now holds the test conventions
+
+## [2026-12-27] wiki:increment | CI for pull requests and main
+- Every check runs on pull requests and again after the merge into main
+- Updated: [[development-setup]]
