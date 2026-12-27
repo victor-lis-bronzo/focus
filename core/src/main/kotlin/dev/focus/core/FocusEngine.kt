@@ -6,7 +6,7 @@ import java.time.ZoneId
 
 /** What is in front of the user. */
 sealed interface Foreground {
-    data class Target(val screen: Screen) : Foreground
+    data class Target(val screen: Place) : Foreground
 
     /** Focus's own blocking screen. */
     data object Cover : Foreground
@@ -19,10 +19,10 @@ sealed interface Foreground {
 
 /** What has to cover the app. */
 sealed interface Cover {
-    val screen: Screen
+    val screen: Place
 
     data class Attempt(
-        override val screen: Screen,
+        override val screen: Place,
         val number: Int,
         val appSecondsToday: Long,
         val leftToday: Int,
@@ -30,16 +30,22 @@ sealed interface Cover {
         val waitEnds: Instant,
     ) : Cover
 
-    data class Never(override val screen: Screen, val number: Int) : Cover
-    data class Asleep(override val screen: Screen, val until: Instant) : Cover
-    data class Limit(override val screen: Screen, val reason: LimitReason, val nextAt: Instant?) : Cover
+    data class Never(override val screen: Place, val number: Int) : Cover
+    data class Asleep(override val screen: Place, val until: Instant) : Cover
+    data class Limit(
+        override val screen: Place,
+        val reason: LimitReason,
+        val nextAt: Instant?,
+        /** Minutes per day of a chosen app. */
+        val dayMinutes: Int? = null,
+    ) : Cover
 }
 
 /** Time in an app since "Entrar mesmo assim", and in the whole day. */
 data class Visit(val app: TargetApp, val seconds: Long, val todaySeconds: Long)
 
 sealed interface Effect {
-    data class Warn(val screen: Screen, val secondsLeft: Long) : Effect
+    data class Warn(val screen: Place, val secondsLeft: Long) : Effect
 
     /** Leave the blocked screen the app opened on, for direct or search. */
     data class SkipLanding(val app: TargetApp) : Effect
@@ -56,7 +62,7 @@ class FocusEngine(private val store: FocusStore) {
     var cover: Cover? = null
         private set
 
-    private class Session(val attemptId: Long, val screen: Screen, val startedAt: Instant, val cover: Cover.Attempt) {
+    private class Session(val attemptId: Long, val screen: Place, val startedAt: Instant, val cover: Cover.Attempt) {
         var enteredAt: Instant? = null
         var lastSeen: Instant = startedAt
         var landingSkipped = false
@@ -64,19 +70,23 @@ class FocusEngine(private val store: FocusStore) {
 
     private class OpenUsage(val id: Long, val start: Instant)
 
-    private val sessions = mutableMapOf<TargetApp, Session>()
-    private val openUsage = mutableMapOf<UsageKind, OpenUsage>()
+    private val sessions = mutableMapOf<App, Session>()
+    private val openUsage = mutableMapOf<Usage, OpenUsage>()
     private var front: Foreground = Foreground.Other
-    private var warned = false
+    /** The last notice given, and in which app. */
+    private var warned: Pair<App, Long>? = null
     private var interruptedAt: Instant? = null
-    private var leftAt: Pair<TargetApp, Instant>? = null
+    private var leftAt: Pair<App, Instant>? = null
 
     /** Whether the time has to be checked again soon even if nothing changes on screen. */
     val needsTicks: Boolean get() = front is Foreground.Target || cover != null
 
-    /** The visit going on in front of the user; none while something covers the app. Reads what [show] just saved. */
+    /**
+     * The visit going on in front of the user; none while something covers the app. Reads what [show] just saved.
+     * Chosen apps have none: a strip that never leaves would be in the way of a film or a game.
+     */
     fun visit(now: Instant, zone: ZoneId): Visit? {
-        val app = (front as? Foreground.Target)?.screen?.app ?: return null
+        val app = (front as? Foreground.Target)?.screen?.app as? TargetApp ?: return null
         val entered = sessions[app]?.enteredAt ?: return null
         val kind = appUsage(app)
         if (cover != null || kind !in openUsage) return null
@@ -129,8 +139,9 @@ class FocusEngine(private val store: FocusStore) {
         cover = null
         // The apps reopen where they were, even on Reels or Shorts. Entering always leads somewhere allowed.
         if (session.screen.access != Screen.Access.NEVER) return emptyList()
+        val app = attempt.screen.app as? TargetApp ?: return emptyList()
         session.landingSkipped = true
-        return listOf(Effect.SkipLanding(attempt.screen.app))
+        return listOf(Effect.SkipLanding(app))
     }
 
     /** "Sair". Not offered during the wait, so it is ignored then. */
@@ -155,7 +166,7 @@ class FocusEngine(private val store: FocusStore) {
         interruptedAt = null
     }
 
-    private fun onTarget(screen: Screen, now: Instant, zone: ZoneId, effects: MutableList<Effect>) {
+    private fun onTarget(screen: Place, now: Instant, zone: ZoneId, effects: MutableList<Effect>) {
         val app = screen.app
         // The app may still report itself for an instant while the phone goes home.
         leftAt?.let { (leftApp, at) -> if (leftApp == app && Duration.between(at, now) < LEAVING) return }
@@ -164,7 +175,7 @@ class FocusEngine(private val store: FocusStore) {
             .forEach { (other, session) -> giveUp(other, session, now) }
 
         val rules = store.rules()
-        val asleepUntil = SleepWindow(rules, zone).blockedUntil(now, store.wakeState().wokeAt)
+        val asleepUntil = asleepUntil(app, rules, now, zone)
         if (asleepUntil != null) {
             giveUpPending(now)
             sessions.remove(app)
@@ -175,15 +186,16 @@ class FocusEngine(private val store: FocusStore) {
             cover = null
             return
         }
-        if (screen.isWeb || app == TargetApp.TIKTOK || app == TargetApp.THREADS) return blockAlways(screen, now, zone, effects)
+        if (isBlockedWhole(screen, rules)) return blockAlways(screen, now, zone, effects)
 
         val session = enteredSession(app, now)
         if (session == null) {
             stopUsage()
-            if (app == TargetApp.YOUTUBE && pendingSession(app) == null) {
-                val status = budget(Screen.YOUTUBE_VIDEO, rules, now, zone)
+            val limited = if (app == TargetApp.YOUTUBE) Screen.YOUTUBE_VIDEO else screen as? ChosenPlace
+            if (limited != null && pendingSession(app) == null) {
+                val status = budget(limited, rules, now, zone)
                 if (status.reason != null) {
-                    return block(Cover.Limit(Screen.YOUTUBE_VIDEO, status.reason, status.nextAt), now, effects)
+                    return block(Cover.Limit(limited, status.reason, status.nextAt, dayMinutes(limited, rules)), now, effects)
                 }
             }
             cover = pendingSession(app)?.cover ?: startAttempt(screen, now, zone)
@@ -194,7 +206,7 @@ class FocusEngine(private val store: FocusStore) {
         when (screen.access) {
             Screen.Access.NEVER -> {
                 val justEntered = Duration.between(session.enteredAt, now) < LANDING_GRACE
-                if (justEntered && screen == session.screen) {
+                if (justEntered && screen == session.screen && app is TargetApp) {
                     if (!session.landingSkipped) effects += Effect.SkipLanding(app)
                     session.landingSkipped = true
                     count(setOf(appUsage(app)), now)
@@ -205,7 +217,7 @@ class FocusEngine(private val store: FocusStore) {
             Screen.Access.LIMITED -> {
                 val status = budget(screen, rules, now, zone)
                 if (status.reason != null) {
-                    block(Cover.Limit(screen, status.reason, status.nextAt), now, effects)
+                    block(Cover.Limit(screen, status.reason, status.nextAt, dayMinutes(screen, rules)), now, effects)
                 } else {
                     cover = null
                     count(setOf(appUsage(app), limitedUsage(screen)), now)
@@ -215,18 +227,27 @@ class FocusEngine(private val store: FocusStore) {
             Screen.Access.FREE -> {
                 cover = null
                 count(setOf(appUsage(app)), now)
-                if (screen.isUnknown) effects += Effect.UnknownScreen(app)
+                if (screen is Screen && screen.isUnknown) effects += Effect.UnknownScreen(screen.app)
             }
         }
     }
 
-    private fun warnNearTheEnd(screen: Screen, status: BudgetStatus, effects: MutableList<Effect>) {
-        if (status.availableSeconds > WARNING_SECONDS) {
-            warned = false
-        } else if (!warned) {
-            warned = true
-            effects += Effect.Warn(screen, status.availableSeconds)
-        }
+    /** Once for each mark passed, so a match can still be finished after the first notice. */
+    private fun warnNearTheEnd(screen: Place, status: BudgetStatus, effects: MutableList<Effect>) {
+        val marks = if (screen is ChosenPlace) CHOSEN_WARNINGS else WARNINGS
+        val passed = marks.filter { status.availableSeconds <= it }.minOrNull()
+        val last = warned?.takeIf { it.first == screen.app }?.second
+        warned = passed?.let { screen.app to it }
+        if (passed != null && (last == null || passed < last)) effects += Effect.Warn(screen, status.availableSeconds)
+    }
+
+    private fun asleepUntil(app: App, rules: RuleSet, now: Instant, zone: ZoneId): Instant? =
+        if (app is ChosenApp && (rules[AppLimit(app)] == AppLimit.NONE || rules[AppSleep(app)] == 0)) null
+        else SleepWindow(rules, zone).blockedUntil(now, store.wakeState().wokeAt)
+
+    private fun isBlockedWhole(screen: Place, rules: RuleSet) = when (screen) {
+        is ChosenPlace -> rules[AppLimit(screen.app)] == 0
+        is Screen -> screen.isWeb || screen.app == TargetApp.TIKTOK || screen.app == TargetApp.THREADS
     }
 
     private fun refreshCover(now: Instant, zone: ZoneId) {
@@ -234,7 +255,7 @@ class FocusEngine(private val store: FocusStore) {
             is Cover.Asleep -> if (now >= current.until) cover = null
             is Cover.Limit -> if (current.nextAt != null && now >= current.nextAt) cover = null
             // The night can begin while the attempt screen is up.
-            is Cover.Attempt -> SleepWindow(store.rules(), zone).blockedUntil(now, store.wakeState().wokeAt)?.let {
+            is Cover.Attempt -> asleepUntil(current.screen.app, store.rules(), now, zone)?.let {
                 giveUpPending(now)
                 sessions.remove(current.screen.app)
                 cover = Cover.Asleep(current.screen, it)
@@ -243,7 +264,7 @@ class FocusEngine(private val store: FocusStore) {
         }
     }
 
-    private fun startAttempt(screen: Screen, now: Instant, zone: ZoneId): Cover.Attempt {
+    private fun startAttempt(screen: Place, now: Instant, zone: ZoneId): Cover.Attempt {
         val attempts = attemptsToday(now, zone).filter {
             it.screen.app == screen.app && it.outcome != AttemptOutcome.BLOCKED
         }
@@ -263,7 +284,7 @@ class FocusEngine(private val store: FocusStore) {
         return cover
     }
 
-    private fun blockAlways(screen: Screen, now: Instant, zone: ZoneId, effects: MutableList<Effect>) {
+    private fun blockAlways(screen: Place, now: Instant, zone: ZoneId, effects: MutableList<Effect>) {
         val number = attemptsToday(now, zone).count { it.screen == screen && it.outcome == AttemptOutcome.BLOCKED } + 1
         block(Cover.Never(screen, number), now, effects)
     }
@@ -278,9 +299,9 @@ class FocusEngine(private val store: FocusStore) {
         effects += Effect.PauseMedia
     }
 
-    private fun pendingSession(app: TargetApp) = sessions[app]?.takeIf { it.enteredAt == null }
+    private fun pendingSession(app: App) = sessions[app]?.takeIf { it.enteredAt == null }
 
-    private fun enteredSession(app: TargetApp, now: Instant): Session? {
+    private fun enteredSession(app: App, now: Instant): Session? {
         val session = sessions[app]?.takeIf { it.enteredAt != null } ?: return null
         if (Duration.between(session.lastSeen, now) <= RETURN_GRACE) return session
         sessions.remove(app)
@@ -291,24 +312,31 @@ class FocusEngine(private val store: FocusStore) {
         sessions.filterValues { it.enteredAt == null }.forEach { (app, session) -> giveUp(app, session, now) }
     }
 
-    private fun giveUp(app: TargetApp, session: Session, now: Instant) {
+    private fun giveUp(app: App, session: Session, now: Instant) {
         store.resolveAttempt(session.attemptId, AttemptOutcome.LEFT, secondsBetween(session.startedAt, now))
         sessions.remove(app)
     }
 
-    private fun isOff(app: TargetApp, rules: RuleSet) =
-        (app == TargetApp.TIKTOK && rules[RuleKey.BLOCK_TIKTOK] == 0) ||
+    private fun dayMinutes(screen: Place, rules: RuleSet) = (screen as? ChosenPlace)?.let { rules[AppLimit(it.app)] }
+
+    private fun isOff(app: App, rules: RuleSet) =
+        (app is ChosenApp && rules[AppLimit(app)] == AppLimit.NONE) ||
+            (app == TargetApp.TIKTOK && rules[RuleKey.BLOCK_TIKTOK] == 0) ||
             (app == TargetApp.THREADS && rules[RuleKey.BLOCK_THREADS] == 0)
 
-    private fun budget(screen: Screen, rules: RuleSet, now: Instant, zone: ZoneId): BudgetStatus {
+    private fun budget(screen: Place, rules: RuleSet, now: Instant, zone: ZoneId): BudgetStatus {
         val kind = limitedUsage(screen)
         val budget = Budget(zone) { day ->
-            if (kind == UsageKind.YOUTUBE_VIDEO) BudgetLimits.youtube(rules, day) else BudgetLimits.friends(rules)
+            when (kind) {
+                is ChosenUsage -> BudgetLimits.chosen(rules, kind.app)
+                UsageKind.YOUTUBE_VIDEO -> BudgetLimits.youtube(rules, day)
+                else -> BudgetLimits.friends(rules)
+            }
         }
         return budget.status(store.usage(now.minus(LOOK_BACK), now).filter { it.kind == kind }, now)
     }
 
-    private fun count(kinds: Set<UsageKind>, now: Instant) {
+    private fun count(kinds: Set<Usage>, now: Instant) {
         openUsage.keys.retainAll(kinds)
         for (kind in kinds) {
             if (kind !in openUsage) openUsage[kind] = OpenUsage(store.addUsage(UsageSegment(kind, now, 0)), now)
@@ -338,14 +366,23 @@ class FocusEngine(private val store: FocusStore) {
         val LANDING_GRACE: Duration = Duration.ofSeconds(5)
         private val LEAVING: Duration = Duration.ofMillis(1500)
         const val WARNING_SECONDS = 120L
+        private val WARNINGS = listOf(WARNING_SECONDS)
+        private val CHOSEN_WARNINGS = listOf(WARNING_SECONDS, 600L)
 
         /** Enough for the longest day, time and pause. */
         private val LOOK_BACK: Duration = Duration.ofHours(48)
 
-        fun appUsage(app: TargetApp) = if (app == TargetApp.YOUTUBE) UsageKind.APP_YOUTUBE else UsageKind.APP_INSTAGRAM
+        fun appUsage(app: App): Usage = when (app) {
+            is ChosenApp -> ChosenUsage(app)
+            TargetApp.YOUTUBE -> UsageKind.APP_YOUTUBE
+            else -> UsageKind.APP_INSTAGRAM
+        }
 
-        fun limitedUsage(screen: Screen) =
-            if (screen.app == TargetApp.YOUTUBE) UsageKind.YOUTUBE_VIDEO else UsageKind.FRIENDS_MEDIA
+        fun limitedUsage(screen: Place): Usage = when (val app = screen.app) {
+            is ChosenApp -> ChosenUsage(app)
+            TargetApp.YOUTUBE -> UsageKind.YOUTUBE_VIDEO
+            else -> UsageKind.FRIENDS_MEDIA
+        }
     }
 }
 

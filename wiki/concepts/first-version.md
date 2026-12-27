@@ -27,11 +27,13 @@ What was built in the night of 2026-12-25, how it was proven and what is still a
 |---|---|
 | Unit tests with a fake clock | Limits, 18:00 reserve, pause, weekly cut, day change, sleep, waking at 06:30 and 10:30, waits, 24 h requests, date and zone changes, reboot |
 | Image comparison | The seven Brasa screens against the approved images, each under 4% different pixels |
+| Image comparison, 0.7.0 | The nine screens of [[src-app-choice]], each under 4%. Lines may be up to 6 dp higher or lower than in the image, 16 in Today and 24 in Day, because Android gives them another height; the words are checked apart |
 | Simulated structures with Room and the blocking screen | Detector, rules, database and cover together |
 | Screen sizes | Today and Settings at 320, 360, 384 and 412 dp, with normal and large font: no broken numbers, nothing cut or overlapping |
 | Emulator, Android 17, size of the S25 Ultra (384 × 832 dp), fake apps | Install from a file, denied access and its release, update keeping the permission, blocking, wait, redirect to direct and search, next Reel, incoming call, stories pause, warning, sleep, browser sites, capture, date change, reboot |
 
 ## Not confirmed
+- Chosen apps on the real phone ([[choose-apps-to-limit]]), added in 0.7.0, above all whether a full-screen game is seen.
 - The visit timer over the real apps ([[show-visit-timer]]), added in 0.2.0.
 - Every element name of Instagram, YouTube, Chrome and Samsung Internet.
 - Skipping Reels, Shorts or Explore with a click or a link.
@@ -57,6 +59,7 @@ What was built in the night of 2026-12-25, how it was proven and what is still a
 | Notices | A strip drawn by the service, because Android drops toasts from apps without the notification permission |
 | Capture mode | Since version 0.1.0, through `focus.captureMode` in `gradle.properties`, off until turned on in Ajustes. It stops blocking for 20 s per capture |
 | Extra pages | "Ajustes" link on Rules leads to permissions, history, backup and capture |
+| Chosen apps | No visit timer over them; TikTok and Threads need their release before they can have a limit (0.7.0) |
 
 ## Known gaps
 - Android can stop letting the service open the blocking screen, seen once on the emulator, without a known trigger; switching the service off and on brings it back. Since 0.6.0 the phone goes home after 3 s without the cover and a notice says what to do.

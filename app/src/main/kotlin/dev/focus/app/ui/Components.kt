@@ -113,6 +113,16 @@ fun MainButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
     Label(text, archivo(if (small) 26.sp else 32.sp, 900, 1.2f).copy(textAlign = TextAlign.Center), color = Brasa.ground)
 }
 
+/** The main action of a page with much to read. */
+@Composable
+fun PageButton(text: String, onClick: () -> Unit) = Box(
+    Modifier.fillMaxWidth().heightIn(min = 64.dp).clip(RoundedCornerShape(buttonShape)).background(Brasa.accent)
+        .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 16.dp),
+    contentAlignment = Alignment.Center,
+) {
+    Label(text, archivo(20.sp, 900, 1.2f).copy(textAlign = TextAlign.Center), color = Brasa.ground)
+}
+
 @Composable
 fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) = Box(
     modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onClick),

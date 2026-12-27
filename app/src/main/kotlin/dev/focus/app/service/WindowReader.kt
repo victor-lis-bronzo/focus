@@ -7,6 +7,8 @@ import android.content.pm.PackageManager
 import android.telecom.TelecomManager
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
+import dev.focus.core.ChosenApp
+import dev.focus.core.ChosenPlace
 import dev.focus.core.Detector
 import dev.focus.core.ElementNames
 import dev.focus.core.Foreground
@@ -14,13 +16,15 @@ import dev.focus.core.Screen
 import dev.focus.core.SiteMatcher
 import dev.focus.core.TargetApp
 import dev.focus.core.UiNode
+import java.util.concurrent.ConcurrentHashMap
 
 /** One application window, reduced to what is needed to decide. */
 class AppWindow(
     val packageName: String,
     val active: Boolean,
     val pictureInPicture: Boolean,
-    val root: AccessibilityNodeInfo,
+    /** Some full-screen games give none; they are known by the event that opened them. */
+    val root: AccessibilityNodeInfo?,
 )
 
 class ScreenReading(
@@ -37,16 +41,15 @@ class ScreenReading(
 class WindowReader(private val context: Context, private val coverShowing: () -> Boolean) {
     val detector = Detector()
 
-    private val launchers: Set<String> by lazy {
-        val home = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
-        context.packageManager.queryIntentActivities(home, PackageManager.ResolveInfoFlags.of(0))
-            .map { it.activityInfo.packageName }
-            // Settings registers a fallback home that is never the real one.
-            .filterTo(HashSet()) { it != "com.android.settings" }
-    }
+    private val launchers by lazy { launchers(context) }
+    private val interruptions by lazy { interruptions(context) }
 
-    private val interruptions: Set<String> by lazy {
-        INTERRUPTIONS + listOfNotNull(context.getSystemService(TelecomManager::class.java)?.defaultDialerPackage)
+    /** Which app opened each window, as Android announced it. Written on the main thread, read on the Focus thread. */
+    private val owners = ConcurrentHashMap<Int, String>()
+
+    fun opened(windowId: Int, packageName: String) {
+        if (owners.size > MANY_WINDOWS) owners.clear()
+        owners[windowId] = packageName
     }
 
     fun windows(service: AccessibilityService): List<AppWindow> {
@@ -54,28 +57,33 @@ class WindowReader(private val context: Context, private val coverShowing: () ->
         return (0 until all.size()).flatMap { all.valueAt(it) }
             .filter { it.type == AccessibilityWindowInfo.TYPE_APPLICATION }
             .mapNotNull { window ->
-                val root = window.root ?: return@mapNotNull null
-                val name = root.packageName?.toString() ?: return@mapNotNull null
+                val root = window.root
+                val name = root?.packageName?.toString() ?: owners[window.id] ?: return@mapNotNull null
                 AppWindow(name, window.isActive || window.isFocused, window.isInPictureInPictureMode, root)
             }
     }
 
-    fun read(windows: List<AppWindow>): ScreenReading {
-        val floating = windows.any { it.pictureInPicture && targetOf(it.packageName) != null }
+    /** [chosen] are the apps the user limits, by package. */
+    fun read(windows: List<AppWindow>, chosen: Map<String, ChosenApp>): ScreenReading {
+        val floating = windows.any { it.pictureInPicture && (targetOf(it.packageName) != null || it.packageName in chosen) }
+        // A window without content says nothing about most apps, and Android gives that for an instant while windows change.
+        val readable = windows.filter { it.root != null || it.packageName in chosen }
         // The window in use comes first; in split screen or DeX a target beside it still counts.
-        val visible = windows.filterNot { it.pictureInPicture }.sortedByDescending { it.active }
+        val visible = readable.filterNot { it.pictureInPicture }.sortedByDescending { it.active }
         val front = visible.firstOrNull() ?: return ScreenReading(Foreground.Interruption, floating = floating)
         if (front.packageName == context.packageName && coverShowing()) return ScreenReading(Foreground.Cover, floating = floating)
         if (front.packageName in interruptions) return ScreenReading(Foreground.Interruption, floating = floating)
         for (window in visible) {
             val app = targetOf(window.packageName)
-            if (app != null) {
-                val tree = NodeReader.read(window.root)
+            if (app != null && window.packageName !in chosen) {
+                val tree = NodeReader.read(window.root ?: continue)
                 return ScreenReading(Foreground.Target(detector.detect(app, tree)), window, app, tree, floating)
             }
             if (window.packageName in ElementNames.Packages.BROWSERS) {
                 blockedSite(window)?.let { return ScreenReading(Foreground.Target(it), floating = floating) }
             }
+            // After the sites, which stay blocked even in a browser that has a limit.
+            chosen[window.packageName]?.let { return ScreenReading(Foreground.Target(ChosenPlace(it)), floating = floating) }
         }
         val foreground = if (front.packageName in launchers) Foreground.Launcher else Foreground.Other
         return ScreenReading(foreground, floating = floating)
@@ -83,8 +91,9 @@ class WindowReader(private val context: Context, private val coverShowing: () ->
 
     /** The only text Focus ever reads: the address bar. It is compared with four sites and forgotten. */
     private fun blockedSite(window: AppWindow): Screen? {
+        val root = window.root ?: return null
         for (id in ElementNames.Browser.ADDRESS_BAR) {
-            val bars = window.root.findAccessibilityNodeInfosByViewId("${window.packageName}:id/$id")
+            val bars = root.findAccessibilityNodeInfosByViewId("${window.packageName}:id/$id")
             for (bar in bars.orEmpty()) {
                 // While the user types, the page behind is still the previous one.
                 if (bar.isFocused) continue
@@ -95,6 +104,21 @@ class WindowReader(private val context: Context, private val coverShowing: () ->
     }
 
     companion object {
+        private const val MANY_WINDOWS = 200
+
+        fun launchers(context: Context): Set<String> {
+            val home = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+            return context.packageManager.queryIntentActivities(home, PackageManager.ResolveInfoFlags.of(0))
+                .map { it.activityInfo.packageName }
+                // Settings registers a fallback home that is never the real one.
+                .filterTo(HashSet()) { it != SETTINGS }
+        }
+
+        fun interruptions(context: Context): Set<String> =
+            INTERRUPTIONS + listOfNotNull(context.getSystemService(TelecomManager::class.java)?.defaultDialerPackage)
+
+        const val SETTINGS = "com.android.settings"
+
         fun targetOf(packageName: String): TargetApp? = when (packageName) {
             ElementNames.Packages.INSTAGRAM -> TargetApp.INSTAGRAM
             ElementNames.Packages.YOUTUBE -> TargetApp.YOUTUBE

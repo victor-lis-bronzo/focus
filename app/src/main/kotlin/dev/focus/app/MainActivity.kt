@@ -21,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -31,6 +32,8 @@ import dev.focus.app.service.FocusService
 import dev.focus.app.ui.BackupScreen
 import dev.focus.app.ui.BrasaTheme
 import dev.focus.app.ui.CaptureScreen
+import dev.focus.app.ui.ChooseAppScreen
+import dev.focus.app.ui.NewLimitScreen
 import dev.focus.app.ui.HistoryScreen
 import dev.focus.app.ui.Presenters
 import dev.focus.app.ui.RequestScreen
@@ -44,11 +47,15 @@ import dev.focus.app.ui.Tab
 import dev.focus.app.ui.Texts
 import dev.focus.app.ui.TodayScreen
 import dev.focus.app.ui.TodayUi
+import dev.focus.core.AppLimit
+import dev.focus.core.AppSleep
 import dev.focus.core.BackupRules
 import dev.focus.core.ChangeRequest
+import dev.focus.core.ChosenApp
 import dev.focus.core.ClockState
 import dev.focus.core.DayStats
 import dev.focus.core.RuleKey
+import dev.focus.core.RuleSet
 import dev.focus.core.Statistics
 import dev.focus.core.TargetApp
 import kotlinx.coroutines.Dispatchers
@@ -93,7 +100,9 @@ private sealed interface Page {
     data object Today : Page
     data object Rules : Page
     data class Request(val id: Long) : Page
-    data class Rule(val keys: List<RuleKey>) : Page
+    data class Rule(val keys: List<dev.focus.core.Rule>, val title: String? = null) : Page
+    data object ChooseApp : Page
+    data class NewLimit(val app: ChosenApp) : Page
     data object Settings : Page
     data object History : Page
     data object Backup : Page
@@ -125,6 +134,7 @@ private fun FocusPages(focus: Focus, visit: Int) {
     fun open(page: Page) { stack += page }
     fun back() { if (stack.size > 1) stack.removeAt(stack.lastIndex) }
     fun tab(tab: Tab) { stack.clear(); stack += if (tab == Tab.TODAY) Page.Today else Page.Rules }
+    fun changeApp(app: ChosenApp) = open(Page.Rule(listOf(AppLimit(app), AppSleep(app)), app.label))
     fun change(block: Focus.(ClockState) -> Unit) { scope.launch { focus.withStore(block); changes++ } }
 
     BackHandler(enabled = stack.size > 1 || stack.last() != Page.Today) { if (stack.size > 1) back() else tab(Tab.TODAY) }
@@ -140,7 +150,7 @@ private fun FocusPages(focus: Focus, visit: Int) {
 
         Page.Rules -> loaded<RulesUi>(focus, visit, changes) { time ->
             Presenters.rules(store.rules(), ruleBook.waiting(time.now), time.now, time.zone)
-        }?.let { RulesScreen(it, ::tab, { id -> open(Page.Request(id)) }, { keys -> open(Page.Rule(keys)) }, { open(Page.Settings) }) }
+        }?.let { RulesScreen(it, ::tab, { id -> open(Page.Request(id)) }, { keys -> open(Page.Rule(keys)) }, { open(Page.Settings) }, ::changeApp, { open(Page.ChooseApp) }) }
 
         is Page.Request -> {
             val request = loaded<Pair<ChangeRequest?, ClockState>>(focus, page, visit, changes) { time ->
@@ -155,6 +165,7 @@ private fun FocusPages(focus: Focus, visit: Int) {
                         day = Texts.requestDay(found, time.now, time.zone),
                         time = Texts.hour(found.confirmableAt, time.zone),
                         ready = found.canConfirm(time.now),
+                        unchanged = Texts.unchanged(found),
                         onCancel = { change { ruleBook.cancel(page.id) } },
                         onConfirm = { change { ruleBook.confirm(page.id, it.now, it.now.atZone(it.zone).toLocalDate()) } },
                         onBack = ::back,
@@ -165,12 +176,37 @@ private fun FocusPages(focus: Focus, visit: Int) {
 
         is Page.Rule -> loaded<RuleEditorUi>(focus, page, visit, changes) { time ->
             val rules = store.rules()
-            RuleEditorUi(page.keys.map { RuleEditorUi.Item(it, rules.effective(it, time.now.atZone(time.zone).toLocalDate())) })
+            val items = page.keys.map { RuleEditorUi.Item(it, rules.effective(it, time.now.atZone(time.zone).toLocalDate())) }
+            if (page.title == null) RuleEditorUi(items) else RuleEditorUi(items, page.title)
         }?.let { ui ->
             RuleEditorScreen(ui, onChange = { key, value ->
                 change { ruleBook.change(key, value, it.now, it.now.atZone(it.zone).toLocalDate()) }
                 back()
             }, onBack = ::back)
+        }
+
+        Page.ChooseApp -> {
+            val installed by produceState<List<ChosenApp>?>(null, visit) { value = withContext(Dispatchers.IO) { InstalledApps.list(context) } }
+            val rules = loaded<RuleSet>(focus, visit, changes) { store.rules() }
+            ChooseAppScreen(
+                rules?.let { installed?.let { apps -> Presenters.choices(apps, it) } },
+                onAdd = { open(Page.NewLimit(it)) },
+                onChange = ::changeApp,
+                onBlocked = { open(Page.Rule(listOf(it))) },
+                onBack = ::back,
+            )
+        }
+
+        is Page.NewLimit -> loaded<RuleSet>(focus, visit) { store.rules() }?.let { rules ->
+            NewLimitScreen(
+                page.app.label,
+                Texts.sleepTimes(rules[RuleKey.SLEEP_START], rules[RuleKey.SLEEP_END], rules[RuleKey.WAKE_BLOCK]),
+                onLimit = { minutes, sleeps ->
+                    change { ruleBook.limit(page.app, minutes, sleeps, it.now, it.now.atZone(it.zone).toLocalDate()) }
+                    tab(Tab.RULES)
+                },
+                onBack = ::back,
+            )
         }
 
         Page.Settings -> {
@@ -257,6 +293,7 @@ private fun settingsNow(context: Context, running: Boolean): SettingsUi {
         batteryFree = context.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(context.packageName),
         unknown = emptyList(),
         captureAvailable = BuildConfig.CAPTURE_MODE,
+        version = Texts.version(BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
     )
 }
 

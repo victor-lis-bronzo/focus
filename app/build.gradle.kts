@@ -18,8 +18,8 @@ android {
         applicationId = "dev.focus.app"
         minSdk = 37
         targetSdk = 37
-        versionCode = 9
-        versionName = "0.6.1"
+        versionCode = 10
+        versionName = "0.7.0"
         buildConfigField("boolean", "CAPTURE_MODE", providers.gradleProperty("focus.captureMode").getOrElse("false"))
     }
 
@@ -56,7 +56,7 @@ android {
             isIncludeAndroidResources = true
             all {
                 it.maxHeapSize = "1536m"
-                it.maxParallelForks = 2
+                it.maxParallelForks = 3
                 it.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
                 it.systemProperty("focus.repo", rootDir.absolutePath)
             }

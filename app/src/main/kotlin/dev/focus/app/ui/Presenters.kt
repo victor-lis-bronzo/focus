@@ -1,10 +1,15 @@
 package dev.focus.app.ui
 
+import dev.focus.core.AppLimit
 import dev.focus.core.ChangeRequest
+import dev.focus.core.ChosenApp
+import dev.focus.core.ElementNames
 import dev.focus.core.DayStats
 import dev.focus.core.RuleKey
 import dev.focus.core.RuleSet
 import dev.focus.core.TodayStats
+import dev.focus.core.blockedBy
+import dev.focus.core.chosenApps
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -13,7 +18,11 @@ import java.time.ZoneId
 object Presenters {
     fun today(stats: TodayStats, incomplete: Set<LocalDate>, now: Instant, zone: ZoneId, warning: String?) = TodayUi(
         total = Texts.duration(stats.today.totalSeconds),
-        comparison = Texts.comparison(stats.today.totalSeconds, hasHistory = stats.week.any { it.totalSeconds > 0 }),
+        comparison = Texts.comparison(
+            stats.today.comparableSeconds,
+            hasHistory = stats.week.any { it.comparableSeconds > 0 },
+            others = stats.today.totalSeconds > stats.today.comparableSeconds,
+        ),
         limitMinutes = (stats.youtube.dayLimitSeconds / 60).toInt(),
         spentMinutes = stats.youtube.usedTodaySeconds / 60f,
         reservedMinutes = stats.youtube.reservedSeconds / 60f,
@@ -25,6 +34,13 @@ object Presenters {
         attempts = stats.today.attempts.total,
         week = bars(stats.week, incomplete),
         warning = warning,
+        apps = stats.apps.map { app ->
+            TodayUi.AppUse(
+                app.app.label,
+                Texts.appUse(app.usedSeconds, app.limitSeconds),
+                if (app.limitSeconds == 0L) 1f else (app.usedSeconds / app.limitSeconds.toFloat()).coerceAtMost(1f),
+            )
+        },
     )
 
     fun bars(days: List<DayStats>, incomplete: Set<LocalDate>) = days.mapIndexed { index, day ->
@@ -34,6 +50,26 @@ object Presenters {
             entered = day.attempts.entered,
             incomplete = day.day in incomplete,
         )
+    }
+
+    /** Every installed app, with what can be done with it. */
+    fun choices(installed: List<ChosenApp>, rules: RuleSet): List<AppChoice> {
+        val chosen = rules.chosenApps()
+        val repeated = installed.groupingBy { it.label }.eachCount().filterValues { it > 1 }.keys
+        return installed.map { app ->
+            val blocked = rules.blockedBy(app.packageName)
+            AppChoice(
+                app,
+                // Two apps can have the same name; the package tells them apart.
+                detail = app.packageName.takeIf { app.label in repeated },
+                status = when {
+                    app.packageName == ElementNames.Packages.INSTAGRAM || app.packageName == ElementNames.Packages.YOUTUBE -> AppChoice.Status.OwnRules
+                    blocked != null -> AppChoice.Status.Blocked(blocked)
+                    app.packageName in chosen -> AppChoice.Status.Limited(Texts.limit(rules[AppLimit(app)]))
+                    else -> AppChoice.Status.Free
+                },
+            )
+        }
     }
 
     fun rules(rules: RuleSet, requests: List<ChangeRequest>, now: Instant, zone: ZoneId): RulesUi {
@@ -64,6 +100,10 @@ object Presenters {
                     listOf(RuleKey.FRIENDS_DAILY, RuleKey.FRIENDS_PER_TIME, RuleKey.FRIENDS_PAUSE),
                 ),
             ),
+            apps = rules.chosenApps().values.map { app ->
+                val limit = rules[AppLimit(app)]
+                RulesUi.AppRule(app, if (limit == 0) Texts.limit(limit) else "${Texts.limit(limit)} por dia")
+            },
             sleep = listOf(
                 RulesUi.Rule(
                     "Bloqueio",

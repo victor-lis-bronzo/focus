@@ -6,7 +6,7 @@ tags: [data]
 sources: [raw/2026-12-25-first-version-rules.md, raw/2026-12-25-grill-technical.md]
 related: ["[[architecture]]", "[[time-budget]]", "[[change-delay]]", "[[export-and-restore-backup]]"]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Local database
@@ -49,6 +49,7 @@ erDiagram
 | Usage block | `kind` is YouTube video, stories and sent Reels, or time in each app. Daily totals are calculated, not stored twice |
 | Rule | Current limits, hours and blocked targets |
 | Change request | Only loosening creates one. Status is waiting, confirmed, cancelled or expired. The time to confirm is calculated |
+| Chosen apps | No table of their own: keys are made from the package name (`APP:`, `APP_LIMIT:`, `APP_SLEEP:`), and the name shown is a single value (`app_label:`) |
 | Other tables | Incomplete days, unknown screens by app version, and single values such as the trusted clock and the last waking |
 
 ## Rules of the data

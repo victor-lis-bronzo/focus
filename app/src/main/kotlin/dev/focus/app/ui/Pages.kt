@@ -24,19 +24,22 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.focus.app.capture.CaptureMode
 import dev.focus.app.capture.CaptureTarget
+import dev.focus.core.AppLimit
 import dev.focus.core.AttemptCount
 import dev.focus.core.Baseline
 import dev.focus.core.DayStats
-import dev.focus.core.RuleKey
+import dev.focus.core.ChosenApp
+import dev.focus.core.Rule
 import java.time.LocalDate
 
-/** Pages reached from Rules. They follow the Brasa theme but have no approved image. */
+/** Pages reached from Rules. */
 @Composable
-private fun Page(title: String, onBack: () -> Unit, bottom: @Composable ColumnScope.() -> Unit = {}, scroll: ScrollState = rememberScrollState(), content: @Composable ColumnScope.() -> Unit) {
+internal fun Page(title: String, onBack: () -> Unit, bottom: @Composable ColumnScope.() -> Unit = {}, scroll: ScrollState = rememberScrollState(), content: @Composable ColumnScope.() -> Unit) {
     val insets = WindowInsets.safeDrawing.asPaddingValues()
     Column(Modifier.fillMaxSize().background(Brasa.ground), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(
@@ -49,7 +52,7 @@ private fun Page(title: String, onBack: () -> Unit, bottom: @Composable ColumnSc
             content()
         }
         Column(
-            Modifier.widthIn(max = 640.dp).padding(start = 20.dp, end = 20.dp, bottom = insets.calculateBottomPadding() + 8.dp),
+            Modifier.widthIn(max = 640.dp).padding(start = 20.dp, end = 20.dp, bottom = maxOf(insets.calculateBottomPadding() + 8.dp, 16.dp)),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             bottom()
@@ -58,15 +61,15 @@ private fun Page(title: String, onBack: () -> Unit, bottom: @Composable ColumnSc
     }
 }
 
-data class RuleEditorUi(val rules: List<Item>) {
-    data class Item(val key: RuleKey, val current: Int)
+data class RuleEditorUi(val rules: List<Item>, val title: String = "Mudar regra") {
+    data class Item(val key: Rule, val current: Int)
 }
 
 @Composable
-fun RuleEditorScreen(ui: RuleEditorUi, onChange: (RuleKey, Int) -> Unit, onBack: () -> Unit) {
-    var chosen by remember { mutableStateOf<Pair<RuleKey, Int>?>(null) }
+fun RuleEditorScreen(ui: RuleEditorUi, onChange: (Rule, Int) -> Unit, onBack: () -> Unit) {
+    var chosen by remember { mutableStateOf<Pair<Rule, Int>?>(null) }
     Page(
-        title = "Mudar regra",
+        title = ui.title,
         onBack = onBack,
         bottom = {
             chosen?.let { (key, value) ->
@@ -76,31 +79,39 @@ fun RuleEditorScreen(ui: RuleEditorUi, onChange: (RuleKey, Int) -> Unit, onBack:
                     if (looser) "Afrouxar leva 24h e precisa de uma segunda confirmação." else "Apertar vale na hora. Para voltar atrás, são 24h.",
                     Type.note, Modifier.padding(top = 12.dp),
                 )
-                MainButton(if (looser) "Pedir a mudança" else "Apertar agora", { onChange(key, value) }, small = true)
+                PageButton(if (looser) "Pedir a mudança" else "Apertar agora") { onChange(key, value) }
             }
         },
     ) {
         ui.rules.forEach { item ->
             Column {
-                Heading(Texts.rule(item.key), Type.section)
+                Heading(Texts.editorHeading(item.key), Type.section)
                 Label("Agora: ${Texts.value(item.key, item.current)}", Type.text, Modifier.padding(vertical = 4.dp), color = Brasa.muted)
-                item.key.choices.filter { it != item.current }.forEach { value ->
-                    val selected = chosen == item.key to value
-                    ValueRow(
-                        Texts.value(item.key, value),
-                        when {
-                            selected -> "escolhido"
-                            item.key.isLooser(value, than = item.current) -> "24h"
-                            else -> "na hora"
-                        },
-                        onClick = { chosen = item.key to value },
-                        valueColor = if (selected) Brasa.accentText else Brasa.muted,
-                    )
+                item.key.choices.filter { it != item.current && it != AppLimit.NONE }.forEach { value ->
+                    ChangeRow(item, value, chosen == item.key to value) { chosen = item.key to value }
                 }
+            }
+        }
+        ui.rules.filter { it.key is AppLimit }.forEach { item ->
+            Column {
+                Heading("Lista", Type.section)
+                ChangeRow(item, AppLimit.NONE, chosen == item.key to AppLimit.NONE) { chosen = item.key to AppLimit.NONE }
             }
         }
     }
 }
+
+@Composable
+private fun ChangeRow(item: RuleEditorUi.Item, value: Int, selected: Boolean, onClick: () -> Unit) = ValueRow(
+    Texts.option(item.key, value),
+    when {
+        selected -> "escolhido"
+        item.key.isLooser(value, than = item.current) -> "24h"
+        else -> "na hora"
+    },
+    onClick = onClick,
+    valueColor = if (selected) Brasa.accentText else Brasa.muted,
+)
 
 data class SettingsUi(
     val serviceOn: Boolean,
@@ -108,6 +119,7 @@ data class SettingsUi(
     val batteryFree: Boolean,
     val unknown: List<String>,
     val captureAvailable: Boolean,
+    val version: String,
 ) {
     val ready get() = serviceOn && serviceRunning && batteryFree
 }
@@ -122,7 +134,10 @@ fun SettingsScreen(
     onBackup: () -> Unit,
     onCapture: () -> Unit,
     onBack: () -> Unit,
-) = Page("Ajustes", onBack) {
+) = Page(
+    "Ajustes", onBack,
+    bottom = { Label(ui.version, Type.note.copy(textAlign = TextAlign.Center), Modifier.fillMaxWidth().padding(top = 8.dp), color = Brasa.muted) },
+) {
     Column {
         Heading("Permissões", Type.section)
         ValueRow(
@@ -229,20 +244,25 @@ fun HistoryScreen(days: List<DayStats>, incomplete: Set<LocalDate>, onBack: () -
         // Days before Focus have no record and would lower the average.
         val used = shown.dropWhile { it.totalSeconds == 0L && it.attempts.total == 0 && it.blocked == 0 }
         if (used.isEmpty()) {
-            FocusCard { Label("Ainda não há registros. Eles aparecem quando você abrir o Instagram ou o YouTube.", Type.text) }
+            FocusCard { Label("Ainda não há registros. Eles aparecem quando você abrir um app com regra.", Type.text) }
             return@Page
         }
         val count = used.size
+        val chosen = used.flatMap { it.chosen }.groupBy { it.app }.entries.sortedByDescending { (_, days) -> days.sumOf { it.seconds } }.map { it.key }
         Column {
             Heading(if (count == 1) "Tempo" else "Tempo, média de $count dias", Type.section)
             TimeRow("Instagram", used.sumOf { it.instagramSeconds } / count, Baseline.instagram.seconds)
             TimeRow("YouTube", used.sumOf { it.youtubeSeconds } / count, Baseline.youtube.seconds)
-            TimeRow("Total", used.sumOf { it.totalSeconds } / count, Baseline.total.seconds)
+            chosen.forEach { app -> ValueRow(app.label, Texts.duration(used.sumOf { it.of(app)?.seconds ?: 0 } / count)) }
+            // With other apps in it, the total has nothing to be compared with.
+            if (chosen.isEmpty()) TimeRow("Total", used.sumOf { it.totalSeconds } / count, Baseline.total.seconds)
+            else ValueRow("Total", Texts.duration(used.sumOf { it.totalSeconds } / count))
         }
         Column {
             Heading("Tentativas no período", Type.section)
             AttemptsRow("Instagram", used.map { it.instagram }.reduce { a, b -> a + b })
             AttemptsRow("YouTube", used.map { it.youtube }.reduce { a, b -> a + b })
+            chosen.forEach { app -> AttemptsRow(app.label, used.mapNotNull { it.of(app)?.attempts }.reduce { a, b -> a + b }) }
             ValueRow("Sem entrada", "${used.sumOf { it.blocked }}")
         }
         if (period == Period.TODAY) {
@@ -269,11 +289,15 @@ fun DayScreen(day: DayStats, incomplete: Boolean, onBack: () -> Unit) = Page(Tex
     AppsCard(day)
     Column {
         Heading("Tentativas", Type.section)
-        AttemptsRow("Instagram", day.instagram)
-        AttemptsRow("YouTube", day.youtube)
+        val own = listOf(Triple("Instagram", day.instagramSeconds, day.instagram), Triple("YouTube", day.youtubeSeconds, day.youtube))
+        // In the same order as the times above.
+        (own + day.chosen.map { Triple(it.app.label, it.seconds, it.attempts) }).sortedByDescending { it.second }
+            .forEach { (name, _, attempts) -> AttemptsRow(name, attempts) }
         ValueRow("Sem entrada", "${day.blocked}")
     }
 }
+
+private fun DayStats.of(app: ChosenApp) = chosen.firstOrNull { it.app == app }
 
 /** Thirty columns do not fit on a phone, so the month is drawn by week, named by its first day. */
 private fun weeks(days: List<DayStats>, incomplete: Set<LocalDate>) =
