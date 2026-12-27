@@ -11,7 +11,7 @@ implements: []
 sources: []
 related: ["[[focus-screens]]", "[[time-budget]]", "[[first-version]]"]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Show how long the current visit has lasted
@@ -35,3 +35,9 @@ Requested by the user after the first day of use: seeing the time already lost a
 
 ## Progress
 2026-12-25: Built in 0.2.0. Counting is covered by `FocusEngineTest`, the strip by `VisitTimerTest`. Checked on the emulator with fake apps: YouTube search and video, Instagram direct and story, landscape, warning below the timer, another app and back, blocked screen, phone home and screen off. The timer took 0.35% of the processor. Capture reads only application windows and hides the timer, but was not run again. Not seen yet over the real Instagram and YouTube, including whether it covers something useful there.
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `focus-screens/T11` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green |  |
+| `focus-screens/T12` | `app/src/test/kotlin/dev/focus/app/VisitTimerTest.kt` | green |  |

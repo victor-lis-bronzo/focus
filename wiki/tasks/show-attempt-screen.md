@@ -11,7 +11,7 @@ implements: []
 sources: [raw/2026-12-25-first-version-rules.md]
 related: ["[[focus-screens]]", "[[blocking-rules]]"]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Show the attempt screen before and instead of blocked apps
@@ -38,3 +38,9 @@ See [[blocking-rules]].
 2026-12-25: Checked on the emulator with a fake app. An alarm above the screen was not tried; an incoming call was. Details in [[first-version]].
 
 2026-12-25, 0.2.1: "Entrar mesmo assim" sometimes ended in the blocked screen. While the attempt screen closed, Android could report no app window for an instant; Focus took that as leaving and stopped heading to direct or search, and the 5 s ran out on the feed. `LandingSkip` now waits out the whole 5 s and gives up sooner only on the phone home, an allowed screen, another limited app or a block. On the emulator with fake apps, 0.2.0 failed in 3 of 6 entries from the feed; 0.2.1 in none of 18 from the feed, none of 8 from the YouTube home and none of 10 with another app shown for an instant. Going home right after entering does not bring the app back. Not checked on the real apps.
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `focus-screens/T13` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green |  |
+| `focus-screens/T14` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green |  |

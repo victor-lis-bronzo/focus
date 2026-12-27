@@ -8,6 +8,7 @@ class SleepWindowTest {
     private val sleep = SleepWindow(RuleSet(programStart = DAY), ZONE)
     private val next = DAY.plusDays(1)
 
+    // Expected test: sleep-window/T1
     @Test fun `blocks from eleven to eight`() {
         assertNull(sleep.blockedUntil(at("22:59:59"), null))
         assertEquals(at("08:00", next), sleep.blockedUntil(at("23:00"), null))
@@ -16,11 +17,13 @@ class SleepWindowTest {
         assertNull(sleep.blockedUntil(at("08:00", next), null))
     }
 
+    // Expected test: sleep-window/T2
     @Test fun `waking at six thirty ends at eight`() {
         assertEquals(at("08:00"), sleep.blockedUntil(at("06:30"), at("06:30")))
         assertNull(sleep.blockedUntil(at("08:00"), at("06:30")))
     }
 
+    // Expected test: sleep-window/T2
     @Test fun `waking at ten thirty ends at eleven thirty`() {
         assertEquals(at("11:30"), sleep.blockedUntil(at("10:30"), at("10:30")))
         assertEquals(at("11:30"), sleep.blockedUntil(at("11:29:59"), at("10:30")))

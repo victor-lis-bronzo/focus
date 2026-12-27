@@ -37,3 +37,10 @@ See [[blocking-rules]].
 2026-12-26, 0.7.1: on the real phone the sites opened in Samsung Internet. The name of the address bar was right, but its text begins with an invisible direction mark, so `instagram.com` did not match. The bar also leaves the screen while the page scrolls; the last page read in each browser is now remembered. The block of Instagram was confirmed on the phone; the hidden bar only in unit tests; Chrome was not tried.
 
 2026-12-27, 0.7.2: remembering the last page blocked every screen of the browser without an address bar after a blocked site, such as a web app installed from the browser. Reproduced on the emulator with the fake browser and removed: a screen without the bar is not judged. The invisible mark fix stays. A page reopened with the bar hidden passes until the bar is shown. A blocked site installed as a web app has no address bar and is never blocked. Browsers outside Chrome and Samsung Internet are not blocked.
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `blocking-rules/T12` | `core/src/test/kotlin/dev/focus/core/DetectorTest.kt` | green |  |
+| `blocking-rules/T13` | `core/src/test/kotlin/dev/focus/core/DetectorTest.kt` | green |  |
+| `blocking-rules/T13` | `firefox/rules.test.js` | green |  |

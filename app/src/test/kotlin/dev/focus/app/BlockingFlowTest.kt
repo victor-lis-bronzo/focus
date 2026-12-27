@@ -95,6 +95,7 @@ class BlockingFlowTest {
 
     private fun attempts() = focus.store.attempts(Instant.EPOCH, at("23:59"))
 
+    // Expected test: focus-screens/T2
     @Test fun `opening Instagram waits, then lets the user choose`() {
         appShows(feed)
         cover()

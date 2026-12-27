@@ -1,7 +1,7 @@
 ---
 title: "Show the time per app when a day is opened"
 type: task
-status: done
+status: completed
 tags: [ui]
 vertical: ui
 priority: medium
@@ -11,7 +11,7 @@ implements: []
 sources: []
 related: ["[[focus-screens]]", "[[local-database]]"]
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Show the time per app when a day is opened
@@ -39,3 +39,8 @@ Focus already stores the time in Instagram and YouTube separately, so past days 
 Only Instagram and YouTube are measured. Every app on the phone would need Android's usage access permission.
 
 2026-12-26: Confirmed on the real phone with 0.6.0. The attempts broke in the middle of a line with larger numbers; since 0.6.1, given up and entered have a line each.
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `focus-screens/T9` | `app/src/test/kotlin/dev/focus/app/HistoryScreenTest.kt` | green |  |

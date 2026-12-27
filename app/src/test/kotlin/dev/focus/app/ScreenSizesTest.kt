@@ -61,6 +61,7 @@ abstract class ScreenSizes(private val size: String, private val fontScale: Floa
 
     @Test fun firstDayOfToday() = check("today-first") { Today(0, 0, 0, 0) }
 
+    // Expected test: focus-screens/T6
     @Test fun longNumbersOnToday() {
         check("today-long") { Today(128, 134, 5 * 3600L + 59 * 60, 90 * 60L) }
     }

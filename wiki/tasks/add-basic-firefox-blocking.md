@@ -11,7 +11,7 @@ implements: []
 sources: [raw/2026-12-25-first-version-rules.md]
 related: ["[[blocking-rules]]", "[[sleep-window]]"]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Add basic blocking to Firefox on the notebook
@@ -36,3 +36,8 @@ See [[blocking-rules]], [[sleep-window]].
 2026-12-25, extension 0.2.0: Loaded in a separate Firefox 158 with the real sites, signed out. Results in [[allow-youtube-home-in-firefox]]. Direct, search and private windows were not opened there.
 
 2026-12-26, extension 0.2.1: installed by the user in their Firefox. The screens without a button showed an empty red bar; fixed.
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `blocking-rules/T10` | `firefox/rules.test.js` | green |  |

@@ -22,6 +22,7 @@ class FeedPanelTest {
     private val windows = Shadow.extract<ShadowWindowManagerImpl>(context.getSystemService(WindowManager::class.java))
     private val panel = FeedPanel(context)
 
+    // Expected test: blocking-rules/T8
     @Test fun `one panel moves with the stories and is removed`() {
         panel.show(Rect(0, 630, 1080, 2150))
         val first = windows.views.single()

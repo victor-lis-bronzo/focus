@@ -40,6 +40,7 @@ class BackupTest {
 
     private fun file(store: dev.focus.core.FocusStore) = BackupFile.write(BackupRules.export(store, now), now)
 
+    // Expected test: local-database/T4
     @Test fun `a new phone gets history, rules and requests`() {
         val restored = roomStore()
         BackupRules.restore(restored, BackupFile.read(file(full())), now, today)
@@ -51,6 +52,7 @@ class BackupTest {
         assertEquals(RuleKey.FRIENDS_DAILY, request.key)
     }
 
+    // Expected test: local-database/T4
     @Test fun `restoring twice adds nothing`() {
         val restored = roomStore()
         val backup = BackupFile.read(file(full()))
@@ -60,6 +62,7 @@ class BackupTest {
         assertEquals(1, RuleBook(restored).waiting(now).size)
     }
 
+    // Expected test: local-database/T5
     @Test fun `an old backup neither loosens a rule nor clears today`() {
         val old = file(roomStore())
         val current = roomStore().apply {
@@ -110,6 +113,7 @@ class BackupTest {
         assertEquals(10, BackupFile.read(old).rules[RuleKey.YOUTUBE_PER_TIME])
     }
 
+    // Expected test: local-database/T6
     @Test fun `bad files are refused`() {
         val good = file(full())
         listOf(

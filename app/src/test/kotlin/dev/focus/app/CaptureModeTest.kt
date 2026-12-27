@@ -43,6 +43,7 @@ class CaptureModeTest {
     }
 
     /** Every place where Android can put text carries a secret, names included. */
+    // Expected test: screen-detection/T7
     @Test fun `no text of any kind reaches the file`() {
         val root = node("com.instagram.android:id/message_list", "androidx.recyclerview.widget.RecyclerView", "SEGREDO1")
         val tree = NodeReader.read(root).let { read ->
@@ -63,6 +64,7 @@ class CaptureModeTest {
         assertEquals(setOf("format", "screen", "app_version", "recognised_as", "tree"), JSONObject(saved).keys().asSequence().toSet())
     }
 
+    // Expected test: screen-detection/T7
     @Test fun `texts of a real layout stay out`() {
         val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
         val layout = FrameLayout(activity)

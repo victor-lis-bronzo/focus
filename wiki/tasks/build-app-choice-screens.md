@@ -1,7 +1,7 @@
 ---
 title: "Build the screens to choose and limit apps"
 type: task
-status: done
+status: completed
 tags: [ui]
 vertical: ui
 priority: high
@@ -11,7 +11,7 @@ implements: []
 sources: [raw/2026-12-26-app-choice.md]
 related: ["[[focus-screens]]", "[[change-delay]]"]
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Build the screens to choose and limit apps
@@ -36,3 +36,8 @@ Proposal, screens 1 to 5 and 7 (approved on 2026-12-26): https://claude.ai/artif
 - [x] Two apps with the same name
 - [x] Very long app name, large system font and a 320 dp phone
 - [ ] Chosen app no longer installed
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `focus-screens/T5` | `app/src/test/kotlin/dev/focus/app/ScreensTest.kt` | green |  |

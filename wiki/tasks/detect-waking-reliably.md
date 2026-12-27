@@ -11,7 +11,7 @@ implements: []
 sources: []
 related: ["[[sleep-window]]"]
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Block social media after waking on the real phone
@@ -41,3 +41,9 @@ Two other cases also lose it:
 2026-12-26: Built in 0.5.0. Whichever comes first, the screen in use or the unlock, begins the use and notices waking. The tests failed with the old logic and pass now; on the emulator, 5 h without use blocked Instagram for one hour and 3 h 20 min did not.
 
 Decided without the user: a look at the phone of less than 2 minutes during the hours of sleep does not count as use. A service that was off for 4 h while the phone was in use also starts the hour, because the two cases look the same.
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `sleep-window/T5` | `core/src/test/kotlin/dev/focus/core/WakeWatchTest.kt` | green |  |
+| `sleep-window/T6` | `core/src/test/kotlin/dev/focus/core/WakeWatchTest.kt` | green |  |

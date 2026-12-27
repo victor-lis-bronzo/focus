@@ -55,13 +55,13 @@ updated: 2026-12-27
 - [[allow-home-screens]] — Allow the Instagram and YouTube home screens. · vertical: blocking · status: in_progress · issue: #23
 - [[avoid-false-short-video-blocks]] — Block Reels and Shorts only when one is really open. · vertical: detection · status: in_progress · issue: #24
 - [[allow-youtube-home-in-firefox]] — Open the YouTube home in the Firefox extension. · vertical: desktop · status: in_progress · issue: #25
-- [[stop-instagram-feed-at-stories]] — Keep the stories reachable without scrolling the feed. · vertical: blocking · status: done · issue: #32
+- [[stop-instagram-feed-at-stories]] — Keep the stories reachable without scrolling the feed. · vertical: blocking · status: completed · issue: #32
 - [[detect-waking-reliably]] — Start the hour after waking on the real phone. · vertical: limits · status: in_progress · issue: #33
-- [[show-time-per-app-by-day]] — Open a day in the history and see a pie chart per app. · vertical: ui · status: done · issue: #34
-- [[choose-apps-to-limit]] — Give any installed app a daily limit. · vertical: limits · status: done · issue: #35
-- [[build-app-choice-screens]] — Choose an app, set its limit, change it and remove it. · vertical: ui · status: done · issue: #39
-- [[count-chosen-apps-in-statistics]] — Total, attempts and pie chart with every chosen app. · vertical: ui · status: done · issue: #40
-- [[show-app-version]] — Small line with the version at the end of Ajustes. · vertical: ui · status: done · issue: #41
+- [[show-time-per-app-by-day]] — Open a day in the history and see a pie chart per app. · vertical: ui · status: completed · issue: #34
+- [[choose-apps-to-limit]] — Give any installed app a daily limit. · vertical: limits · status: completed · issue: #35
+- [[build-app-choice-screens]] — Choose an app, set its limit, change it and remove it. · vertical: ui · status: completed · issue: #39
+- [[count-chosen-apps-in-statistics]] — Total, attempts and pie chart with every chosen app. · vertical: ui · status: completed · issue: #40
+- [[show-app-version]] — Small line with the version at the end of Ajustes. · vertical: ui · status: completed · issue: #41
 - [[limit-all-apps-together]] — One daily ceiling for all apps, on top of each limit. · vertical: limits · status: planned · issue: #42
 - [[notice-substitute-apps]] — Suggest a limit when an app without a rule grows. · vertical: limits · status: planned · issue: #43
 

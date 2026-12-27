@@ -1,7 +1,7 @@
 ---
 title: "Stop the Instagram feed at the stories"
 type: task
-status: done
+status: completed
 tags: [blocking]
 vertical: blocking
 priority: high
@@ -11,7 +11,7 @@ implements: []
 sources: []
 related: ["[[blocking-rules]]", "[[screen-detection]]", "[[2026-12-25-allow-home-screens]]"]
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Stop the Instagram feed at the stories
@@ -44,3 +44,10 @@ If the parts of the feed are not recognised, nothing is covered. The name of the
 Fixed in 0.6.0: the panel goes down to the end of the screen and leaves a hole only for the bar. If the tabs hide while scrolling, which makes the feed an unknown screen, the panel stays and the list returns to the top. Both cases seen on the emulator with a fake floating bar; that the real tabs hide is inferred from the report.
 
 2026-12-26: The user confirmed 0.6.0 on the real Instagram: the feed can no longer be seen, nor Reels.
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `blocking-rules/T8` | `core/src/test/kotlin/dev/focus/core/FeedStopTest.kt` | green |  |
+| `blocking-rules/T8` | `app/src/test/kotlin/dev/focus/app/FeedPanelTest.kt` | green |  |
+| `blocking-rules/T9` | `core/src/test/kotlin/dev/focus/core/FeedStopTest.kt` | green |  |

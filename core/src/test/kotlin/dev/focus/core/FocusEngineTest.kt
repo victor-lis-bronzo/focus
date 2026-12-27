@@ -38,6 +38,7 @@ class FocusEngineTest {
         clock.pass(minutes(2))
     }
 
+    // Expected test: focus-screens/T13
     @Test fun `the wait grows five seconds per attempt up to sixty`() {
         assertEquals(listOf(5, 10, 15, 55, 60, 60, 60), listOf(1, 2, 3, 11, 12, 13, 200).map(::waitSeconds))
         val waits = (1..14).map {
@@ -117,6 +118,7 @@ class FocusEngineTest {
         assertEquals(600L, store.allUsage().filter { it.kind == UsageKind.YOUTUBE_VIDEO }.sumOf { it.seconds })
     }
 
+    // Expected test: focus-screens/T14
     @Test fun `counting starts again at midnight and survives a restart`() {
         store.saveRules(store.rules().with(RuleKey.SLEEP_START, 2 * 60, DAY))
         clock.now = at("23:58")
@@ -131,6 +133,7 @@ class FocusEngineTest {
         assertEquals(1, attempt().number)
     }
 
+    // Expected test: blocking-rules/T1
     @Test fun `blocked screens only let the user out`() {
         open(Screen.INSTAGRAM_DIRECT)
         clock.pass(seconds(10))
@@ -144,6 +147,7 @@ class FocusEngineTest {
         assertEquals(listOf(Effect.GoHome), leave())
     }
 
+    // Expected test: blocking-rules/T5
     @Test fun `TikTok, Threads and sites never open`() {
         listOf(Screen.TIKTOK, Screen.THREADS, Screen.WEB_YOUTUBE, Screen.WEB_INSTAGRAM).forEach {
             show(it)
@@ -152,6 +156,7 @@ class FocusEngineTest {
         }
     }
 
+    // Expected test: blocking-rules/T2
     @Test fun `the home screens stay open after entering and count as time in the app`() {
         for ((screen, app) in listOf(Screen.INSTAGRAM_FEED to UsageKind.APP_INSTAGRAM, Screen.YOUTUBE_HOME to UsageKind.APP_YOUTUBE)) {
             show(screen)
@@ -165,6 +170,7 @@ class FocusEngineTest {
         assertTrue(store.allAttempts().none { it.outcome == AttemptOutcome.BLOCKED })
     }
 
+    // Expected test: blocking-rules/T3
     @Test fun `opening Reels or Shorts from the home screen is blocked at once`() {
         listOf(Screen.INSTAGRAM_FEED to Screen.INSTAGRAM_REELS, Screen.YOUTUBE_HOME to Screen.YOUTUBE_SHORTS).forEach { (home, short) ->
             open(home)
@@ -194,6 +200,7 @@ class FocusEngineTest {
         assertEquals(Cover.Never(Screen.INSTAGRAM_REELS, 1), engine.cover)
     }
 
+    // Expected test: time-budget/T6
     @Test fun `a video is warned two minutes before, then stopped`() {
         open(Screen.YOUTUBE_VIDEO)
         assertTrue(use(17).isEmpty())
@@ -217,6 +224,7 @@ class FocusEngineTest {
         assertTrue(engine.cover is Cover.Limit)
     }
 
+    // Expected test: time-budget/T5
     @Test fun `stories spend their time and direct does not`() {
         open(Screen.INSTAGRAM_DIRECT)
         use(30)
@@ -230,6 +238,7 @@ class FocusEngineTest {
         assertEquals(35 * 60L, store.allUsage().filter { it.kind == UsageKind.APP_INSTAGRAM }.sumOf { it.seconds })
     }
 
+    // Expected test: time-budget/T8
     @Test fun `use so far is kept when the service restarts`() {
         open(Screen.YOUTUBE_VIDEO)
         use(15)
@@ -246,6 +255,7 @@ class FocusEngineTest {
         assertEquals(listOf(Effect.PauseMedia), engine.screenOff(clock.now, ZONE))
     }
 
+    // Expected test: sleep-window/T3
     @Test fun `sleep closes an app that is already open, direct included`() {
         clock.now = at("22:50")
         open(Screen.INSTAGRAM_DIRECT)
@@ -260,6 +270,7 @@ class FocusEngineTest {
         assertNull(engine.cover)
     }
 
+    // Expected test: sleep-window/T4
     @Test fun `the hour after waking blocks everything social`() {
         store.saveWakeState(WakeState().used(at("02:00")).unlocked(at("10:30")))
         clock.now = at("10:45")
@@ -270,12 +281,14 @@ class FocusEngineTest {
         }
     }
 
+    // Expected test: screen-detection/T4
     @Test fun `an unknown screen is allowed and reported`() {
         open(Screen.INSTAGRAM_UNKNOWN)
         assertNull(engine.cover)
         assertTrue(Effect.UnknownScreen(TargetApp.INSTAGRAM) in show(Screen.INSTAGRAM_UNKNOWN))
     }
 
+    // Expected test: sleep-window/T8
     @Test fun `other apps are never covered`() {
         clock.now = at("23:30")
         show(Foreground.Other)
@@ -283,6 +296,7 @@ class FocusEngineTest {
         assertTrue(store.allAttempts().isEmpty())
     }
 
+    // Expected test: focus-screens/T8
     @Test fun `statistics add up what happened`() {
         open(Screen.YOUTUBE_VIDEO)
         use(10)
@@ -299,6 +313,7 @@ class FocusEngineTest {
 
     private fun visit() = engine.visit(clock.now, ZONE)
 
+    // Expected test: focus-screens/T11
     @Test fun `the visit counts from the entry and shows only over the app`() {
         show(Screen.YOUTUBE_SEARCH)
         assertNull("not during the wait", visit())

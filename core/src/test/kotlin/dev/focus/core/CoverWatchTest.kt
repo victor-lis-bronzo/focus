@@ -8,6 +8,7 @@ class CoverWatchTest {
     private val watch = CoverWatch()
     private val start = at("10:00")
 
+    // Expected test: architecture/T3
     @Test fun `a cover that never comes sends the phone home, again and again`() {
         assertFalse(watch.gaveUp(true, start))
         assertFalse(watch.gaveUp(true, start.plusSeconds(2)))

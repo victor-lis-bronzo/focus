@@ -27,6 +27,7 @@ import java.time.ZoneId
 
 @RunWith(RobolectricTestRunner::class)
 class RoomStoreTest {
+    // Expected test: local-database/T2
     @Test fun `everything is still there after the app closes`() {
         val first = openDatabase("restart.db")
         val store = roomStore(first)
@@ -76,6 +77,7 @@ class RoomStoreTest {
         assertEquals(0, store.usage(at("09:11"), at("09:30")).size)
     }
 
+    // Expected test: local-database/T3
     @Test fun `the clock survives a restart of the app and of the phone`() {
         val store = roomStore()
         val start = at("14:00").toEpochMilli()
@@ -90,6 +92,7 @@ class RoomStoreTest {
         assertEquals(start + 120_000, PhoneClock(store) { reading }.now().trustedMillis)
     }
 
+    // Expected test: screen-detection/T6
     @Test fun `an unknown screen is reported once per version`() {
         val store = roomStore()
         assertTrue(store.recordUnknown(TargetApp.INSTAGRAM, "459.1", at("09:00")))

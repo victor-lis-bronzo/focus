@@ -11,7 +11,7 @@ implements: []
 sources: [raw/2026-12-25-first-version-rules.md]
 related: ["[[focus-screens]]", "[[time-budget]]", "[[blocking-rules]]"]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Build the settings and usage charts
@@ -33,3 +33,8 @@ See [[time-budget]], [[blocking-rules]].
 
 ## Progress
 2026-12-25: Built and compiled; the calculations are tested. The history page has no approved image and was not compared with one. Details in [[first-version]].
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `focus-screens/T8` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green |  |

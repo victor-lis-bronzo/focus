@@ -6,7 +6,7 @@ tags: [architecture]
 sources: [raw/2026-12-25-first-version-rules.md, raw/2026-12-25-grill-technical.md]
 related: ["[[screen-detection]]", "[[local-database]]", "[[2026-12-25-native-android-app]]", "[[development-setup]]"]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Architecture
@@ -47,3 +47,8 @@ The parts above exist in code since 2026-12-25; see [[first-version]].
 6. [[export-and-restore-backup]], one week of real use, then [[lock-focus-as-device-owner]].
 
 [[add-basic-firefox-blocking]] is independent and can enter at any point.
+
+## Expected tests
+- T1: Given the installed app When its permissions are read Then it asks for none, so nothing can reach the network
+- T2: Given the accessibility service When another app tries to bind it Then only Android can
+- T3: Given the blocking screen never appears When an app has to be covered Then the phone goes home

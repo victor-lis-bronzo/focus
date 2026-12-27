@@ -6,6 +6,7 @@ const { reasonToBlock } = require("./rules.js");
 const day = new Date(2027, 0, 4, 14, 0);
 const at = (hour, minute = 0) => new Date(2027, 0, 4, hour, minute);
 
+// Expected test: blocking-rules/T10
 test("blocks short videos and Explore by day", () => {
   const cases = {
     "https://www.instagram.com/reels/": "reels",
@@ -19,6 +20,7 @@ test("blocks short videos and Explore by day", () => {
   for (const [url, reason] of Object.entries(cases)) assert.equal(reasonToBlock(url, day), reason, url);
 });
 
+// Expected test: blocking-rules/T11
 test("home pages, direct, profiles, search and long videos work by day", () => {
   for (const url of [
     "https://www.instagram.com/",
@@ -35,6 +37,7 @@ test("home pages, direct, profiles, search and long videos work by day", () => {
   ]) assert.equal(reasonToBlock(url, day), null, url);
 });
 
+// Expected test: sleep-window/T1
 test("everything social is closed from 23h to 8h", () => {
   const direct = "https://www.instagram.com/direct/inbox/";
   assert.equal(reasonToBlock(direct, at(22, 59)), null);
@@ -45,6 +48,7 @@ test("everything social is closed from 23h to 8h", () => {
     assert.equal(reasonToBlock(url, at(3)), "sleep", url);
 });
 
+// Expected test: blocking-rules/T13
 test("other sites are never touched", () => {
   for (const url of ["https://example.com/", "https://notyoutube.com/", "https://youtube.com.example.org/shorts/", "about:blank", "x"])
     assert.equal(reasonToBlock(url, at(3)), null, url);

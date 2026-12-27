@@ -11,7 +11,7 @@ implements: []
 sources: [raw/2026-12-25-brasa-theme.md]
 related: ["[[focus-screens]]"]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Build the attempt, blocked and sleep screens
@@ -41,3 +41,9 @@ See [[focus-screens]].
 
 ## Progress
 2026-12-25: Compared by `ScreensTest`; three digits, landscape and large font seen on the emulator. Reduced motion relies on Compose following the system setting. DeX and a real screen reader are missing. Details in [[first-version]].
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `focus-screens/T1` | `app/src/test/kotlin/dev/focus/app/ScreensTest.kt` | green |  |
+| `focus-screens/T2` | `app/src/test/kotlin/dev/focus/app/BlockingFlowTest.kt` | green |  |

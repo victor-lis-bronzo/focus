@@ -39,6 +39,7 @@ class VisitTimerTest {
         assertTrue(windows.views.isEmpty())
     }
 
+    // Expected test: focus-screens/T12
     @Test fun `it takes no touches and stays silent in the screen reader`() {
         show(5, 60)
         val view = windows.views.single()

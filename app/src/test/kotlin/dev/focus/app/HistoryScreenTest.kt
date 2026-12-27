@@ -32,6 +32,7 @@ class HistoryScreenTest {
         BrasaTheme { HistoryScreen(days, emptySet()) { left++ } }
     }
 
+    // Expected test: focus-screens/T9
     @Test fun `a day opens with the time per app and goes back to the same period`() {
         open()
         compose.onNodeWithText("30 dias").performClick()

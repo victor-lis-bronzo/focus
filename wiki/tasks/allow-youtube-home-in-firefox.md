@@ -7,11 +7,11 @@ vertical: desktop
 priority: medium
 depends_on: ["[[add-basic-firefox-blocking]]"]
 github_issue: 25
-implements: ["[[2026-12-25-allow-home-screens]]"]
+implements: []
 sources: []
-related: ["[[blocking-rules]]", "[[screen-detection]]"]
+related: ["[[blocking-rules]]", "[[screen-detection]]", "[[2026-12-25-allow-home-screens]]"]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Open the YouTube home in the Firefox extension
@@ -30,3 +30,8 @@ The extension blocks the address of the YouTube home by rule, so YouTube closes 
 
 ## Progress
 2026-12-25: Done in the extension 0.2.0. Checked in a separate Firefox 158, headless and signed out, with the real sites: both home pages and a long video open; Shorts, Reels, Explore and TikTok are blocked; a Short opened without a reload is blocked; at 02:35 everything is blocked. Not checked in the user's own Firefox.
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `blocking-rules/T11` | `firefox/rules.test.js` | green |  |

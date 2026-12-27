@@ -1,7 +1,7 @@
 ---
 title: Schema
 type: schema
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Focus project schema
@@ -29,6 +29,20 @@ Skill defaults: `overview`, `entity`, `concept`, `decision`, `ui-spec`, `task`, 
 - Tasks live in `wiki/tasks/` and are synced to GitHub issues
 
 ## 5. Code and architecture conventions
-<!-- Filled in after the first /grill -->
+### Behaviour is done only with passing tests
+- Behaviour pages declare `## Expected tests`; tasks track them in `## Test Traceability` (RWS skill, rws-skill `c30054e`).
+- New or changed behaviour is written test first (red, then green).
+
+### Test conventions
+| Area | Framework | Command | Files |
+|---|---|---|---|
+| Rules | JUnit 4 | `./gradlew :core:test` | `core/src/test/` |
+| App | JUnit 4, Robolectric | `./gradlew :app:testDebugUnitTest` | `app/src/test/` |
+| Firefox extension | `node:test` | `node --test firefox/` | `firefox/*.test.js` |
+| Scripts | `node:test` | `node --test scripts/` | `scripts/*.test.mjs` |
+
+- The test ID goes in a `// Expected test: <slug>/T1` comment above the test, since JVM test names cannot hold `/`.
+- `node scripts/check-traceability.mjs` fails when a `green` row's file does not name its ID.
+- Builds need JDK 21 ([[development-setup]]).
 
 ## 6. Other rules

@@ -11,7 +11,7 @@ implements: []
 sources: [raw/2026-12-25-first-version-rules.md, raw/2026-12-25-grill-technical.md]
 related: ["[[2026-12-25-lock-after-test-week]]", "[[change-delay]]"]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Lock Focus as device owner after the test week
@@ -34,3 +34,8 @@ See [[2026-12-25-lock-after-test-week]], [[change-delay]].
 - [ ] What a computer with USB debugging can still undo is tested and documented
 - [ ] Phone reset by recovery mode is documented as a remaining route
 - [ ] Code is not stored in plain text
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `change-delay/T6` |  | pending |  |

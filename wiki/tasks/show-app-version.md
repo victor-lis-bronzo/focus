@@ -1,7 +1,7 @@
 ---
 title: "Show the installed version in Settings"
 type: task
-status: done
+status: completed
 tags: [ui]
 vertical: ui
 priority: medium
@@ -11,7 +11,7 @@ implements: []
 sources: [raw/2026-12-26-app-choice.md]
 related: ["[[build-settings-and-charts]]", "[[development-setup]]"]
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Show the installed version in Settings
@@ -27,3 +27,8 @@ Screen 9 of the proposal: https://claude.ai/artifact/HCo9urcHH7VzQDoF4Wj4Qx
 
 ## Edge Cases and Errors (TDD Targets)
 - [x] Large system font and a 320 dp phone
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `focus-screens/T15` | `app/src/test/kotlin/dev/focus/app/TextsTest.kt` | green |  |

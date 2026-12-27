@@ -11,7 +11,7 @@ implements: []
 sources: [raw/2026-12-26-app-choice.md]
 related: ["[[2026-12-26-limit-chosen-apps]]"]
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Limit all apps together
@@ -28,3 +28,8 @@ Proposal B of the approved screens. With one limit per app, each new app adds ti
 ## Edge Cases and Open Points
 - [ ] An app still has time of its own but the ceiling is over
 - [ ] Instagram direct, which has no limit today: does it close with the ceiling?
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `time-budget/T10` |  | pending |  |

@@ -11,7 +11,7 @@ implements: []
 sources: [raw/2026-12-25-brasa-theme.md]
 related: ["[[focus-screens]]"]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Build the Brasa theme and shared UI components
@@ -37,3 +37,9 @@ See [[focus-screens]].
 
 ## Progress
 2026-12-25: Compared with the approved images by `ScreensTest`. Details in [[first-version]].
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `focus-screens/T6` | `app/src/test/kotlin/dev/focus/app/ScreenSizesTest.kt` | green |  |
+| `focus-screens/T7` | `app/src/test/kotlin/dev/focus/app/IconTest.kt` | green |  |

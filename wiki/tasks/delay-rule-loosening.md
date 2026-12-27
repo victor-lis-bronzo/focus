@@ -11,7 +11,7 @@ implements: []
 sources: [raw/2026-12-25-first-version-rules.md]
 related: ["[[change-delay]]"]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Delay loosening a rule by 24 hours
@@ -33,3 +33,12 @@ See [[change-delay]].
 
 ## Progress
 2026-12-25: Covered by tests, including a date change followed by a reboot. Details in [[first-version]].
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `change-delay/T1` | `core/src/test/kotlin/dev/focus/core/ChangeRequestsTest.kt` | green |  |
+| `change-delay/T2` | `core/src/test/kotlin/dev/focus/core/ChangeRequestsTest.kt` | green |  |
+| `change-delay/T3` | `core/src/test/kotlin/dev/focus/core/ChangeRequestsTest.kt` | green |  |
+| `change-delay/T4` | `core/src/test/kotlin/dev/focus/core/ChangeRequestsTest.kt` | green |  |
+| `change-delay/T5` | `core/src/test/kotlin/dev/focus/core/ChangeRequestsTest.kt` | green |  |

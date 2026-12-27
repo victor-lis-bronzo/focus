@@ -6,7 +6,7 @@ tags: [data]
 sources: [raw/2026-12-25-first-version-rules.md, raw/2026-12-25-grill-technical.md]
 related: ["[[architecture]]", "[[time-budget]]", "[[change-delay]]", "[[export-and-restore-backup]]"]
 created: 2026-12-25
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Local database
@@ -56,3 +56,11 @@ erDiagram
 - Time is also measured with the phone's internal running clock, so changing the date gives no extra time.
 - No message, video title, web address or contact is stored.
 - Database changes between versions need a migration; history is never dropped.
+
+## Expected tests
+- T1: Given the database schema When its columns are listed Then none can hold a message, title, web address or contact
+- T2: Given stored data When the app closes and opens again Then it is all there
+- T3: Given the trusted clock When the app or the phone restarts Then it survives
+- T4: Given a backup When it is restored on a new phone Then history, rules and requests come back, once
+- T5: Given an old backup When it is restored Then no rule is loosened and today is not cleared
+- T6: Given a bad file When it is restored Then it is refused

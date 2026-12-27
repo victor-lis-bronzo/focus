@@ -9,6 +9,7 @@ class RuleSetTest {
     private val rules = RuleSet(programStart = DAY)
     private fun RuleSet.youtube(day: Long) = effective(RuleKey.YOUTUBE_DAILY, DAY.plusDays(day))
 
+    // Expected test: time-budget/T4
     @Test fun `YouTube loses fifteen minutes a week down to thirty`() {
         assertEquals(listOf(90, 90, 75, 75, 60, 45, 30, 30, 30), listOf(0L, 6, 7, 13, 14, 21, 28, 35, 350).map { rules.youtube(it) })
     }

@@ -6,7 +6,7 @@ tags: [architecture, detection]
 sources: []
 related: ["[[architecture]]", "[[screen-detection]]", "[[local-database]]", "[[recognise-instagram-and-youtube-screens]]"]
 created: 2026-12-25
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # First version
@@ -67,6 +67,9 @@ What was built in the night of 2026-12-25, how it was proven and what is still a
 - Explorar is blocked whole, so profiles are reached from direct.
 - A Reel link opened from another app counts as Reels, not as sent by a friend.
 - While capture mode is on, 20 s without blocking can be had at will.
+
+## Expected tests
+Not testable: a record of what was built; each behaviour is declared on its own page.
 
 ## Tasks
 - [[recognise-instagram-and-youtube-screens]]

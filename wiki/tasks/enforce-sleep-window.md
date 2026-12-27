@@ -11,7 +11,7 @@ implements: []
 sources: [raw/2026-12-25-first-version-rules.md]
 related: ["[[sleep-window]]"]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Block social media during sleep and after waking
@@ -33,3 +33,13 @@ See [[sleep-window]].
 
 ## Progress
 2026-12-25: Covered by tests with a fake clock; the block was seen on the emulator. A real alarm and a real night are missing. Details in [[first-version]].
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `sleep-window/T1` | `core/src/test/kotlin/dev/focus/core/SleepWindowTest.kt` | green |  |
+| `sleep-window/T1` | `firefox/rules.test.js` | green |  |
+| `sleep-window/T2` | `core/src/test/kotlin/dev/focus/core/SleepWindowTest.kt` | green |  |
+| `sleep-window/T3` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green |  |
+| `sleep-window/T4` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green |  |
+| `sleep-window/T8` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green |  |

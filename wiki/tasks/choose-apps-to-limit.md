@@ -1,7 +1,7 @@
 ---
 title: "Choose which apps to limit"
 type: task
-status: done
+status: completed
 tags: [limits]
 vertical: limits
 priority: high
@@ -11,7 +11,7 @@ implements: []
 sources: [raw/2026-12-26-app-choice.md]
 related: ["[[time-budget]]", "[[change-delay]]", "[[blocking-rules]]", "[[build-app-choice-screens]]", "[[count-chosen-apps-in-statistics]]"]
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Choose which apps to limit
@@ -54,3 +54,11 @@ Proposal, with screens (approved on 2026-12-26): https://claude.ai/artifact/HCo9
 
 ## Known gap
 The same service opened in the browser, on a TV or on a computer is not limited.
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `blocking-rules/T6` | `core/src/test/kotlin/dev/focus/core/ChosenAppTest.kt` | green |  |
+| `blocking-rules/T7` | `core/src/test/kotlin/dev/focus/core/ChosenAppTest.kt` | green |  |
+| `sleep-window/T7` | `core/src/test/kotlin/dev/focus/core/ChosenAppTest.kt` | green |  |
+| `time-budget/T9` | `core/src/test/kotlin/dev/focus/core/ChosenAppTest.kt` | green |  |

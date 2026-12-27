@@ -23,6 +23,7 @@ class TrustedClockTest {
         assertEquals(start + 2 * hour, back.trustedMillis)
     }
 
+    // Expected test: time-budget/T7
     @Test fun `a new date does not refill the YouTube day`() {
         val used = listOf(UsageSegment(UsageKind.YOUTUBE_VIDEO, at("13:40"), 20 * 60))
         val budget = Budget(ZONE) { BudgetLimits.youtube(RuleSet(DAY), it) }
@@ -52,6 +53,7 @@ class TrustedClockTest {
         assertEquals("small differences are left alone", start, TrustedClock.advance(first, reading(0, 0, network = 5_000)).trustedMillis)
     }
 
+    // Expected test: time-budget/T7
     @Test fun `a new time zone is adopted after a day`() {
         val tokyo = ZoneId.of("Asia/Tokyo")
         val arrived = TrustedClock.advance(first, reading(hour, hour, zone = tokyo))

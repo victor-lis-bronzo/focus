@@ -31,6 +31,7 @@ import dev.focus.core.LandingSkip
 import dev.focus.core.Screen
 import dev.focus.core.SleepWindow
 import dev.focus.core.TargetApp
+import dev.focus.core.UnknownWatch
 import dev.focus.core.UiNode
 import dev.focus.core.Visit
 import dev.focus.core.WakeWatch
@@ -62,7 +63,7 @@ class FocusService : AccessibilityService() {
     private var evaluationPending = false
     private val landing = LandingSkip()
     private val coverWatch = CoverWatch()
-    private var unknownSince: Instant? = null
+    private val unknownWatch = UnknownWatch()
     private val waking by lazy { WakeWatch(focus.store) }
     private var receiverOn = false
 
@@ -335,15 +336,9 @@ class FocusService : AccessibilityService() {
         }
     }
 
-    /** Half-loaded screens are unknown for a moment, so only one that stays is reported, once per app version. */
+    /** Once per app version. */
     private fun reportUnknown(effects: List<Effect>, now: Instant) {
-        val app = effects.filterIsInstance<Effect.UnknownScreen>().firstOrNull()?.app
-        if (app == null) {
-            unknownSince = null
-            return
-        }
-        val since = unknownSince ?: now.also { unknownSince = it }
-        if (Duration.between(since, now) < UNKNOWN_FOR) return
+        val app = unknownWatch.report(effects, now) ?: return
         if (focus.store.recordUnknown(app, version(app), now)) notice(Texts.unknownScreen(app))
     }
 
@@ -402,7 +397,6 @@ class FocusService : AccessibilityService() {
         const val TICK_MILLIS = 1_000L
         const val SCROLL_MILLIS = 300L
         val HOME_TAP_EVERY: Duration = Duration.ofMillis(1500)
-        val UNKNOWN_FOR: Duration = Duration.ofSeconds(5)
         val SERVICE_GAP: Duration = Duration.ofMinutes(30)
     }
 }

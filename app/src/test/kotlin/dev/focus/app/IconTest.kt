@@ -48,11 +48,13 @@ class IconTest {
         assertTrue(painted > 0)
     }
 
+    // Expected test: focus-screens/T7
     @Test fun `no launcher shape cuts the eye`() {
         assertInsideSafeCircle(icon.foreground.layer().also { it.save("foreground") })
         assertInsideSafeCircle(icon.monochrome!!.layer().also { it.save("monochrome") })
     }
 
+    // Expected test: focus-screens/T7
     @Test fun `one colour still shows the pupil`() {
         val eye = icon.monochrome!!.layer()
         fun alpha(x: Int, y: Int) = Color.alpha(eye.getPixel(x * 4, y * 4))

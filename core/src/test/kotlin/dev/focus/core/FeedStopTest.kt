@@ -17,6 +17,7 @@ class FeedStopTest {
     private fun window(vararg children: UiNode) = node(height = 2340, children = children)
     private fun list(vararg children: UiNode) = node("list", 300, 1850, scrollable = true, className = "RecyclerView", children = children)
 
+    // Expected test: blocking-rules/T8
     @Test fun `covers from the stories to the bottom bar`() {
         val stories = node("reels_tray_container", 300, 330)
         assertEquals(FeedStop.Step.Cover(630, 2150), FeedStop.step(window(list(stories, post), tabs)))
@@ -62,6 +63,7 @@ class FeedStopTest {
         assertEquals(FeedStop.Step.ScrollBack, FeedStop.step(window(filters, list(photos, carousel), tabs)))
     }
 
+    // Expected test: blocking-rules/T9
     @Test fun `a feed scrolled past the stories goes back`() {
         assertEquals(FeedStop.Step.ScrollBack, FeedStop.step(window(list(post), tabs)))
     }
