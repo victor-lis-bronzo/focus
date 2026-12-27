@@ -197,3 +197,6 @@ type: log
 
 ## [2026-12-26] fix | Sites blocked in Samsung Internet (0.7.1)
 - Updated: [[block-sites-in-phone-browsers]] (issue #7)
+
+## [2026-12-26] fix | Empty button on the Firefox sleep screen (extension 0.2.1)
+- Updated: [[add-basic-firefox-blocking]] (issue #10)

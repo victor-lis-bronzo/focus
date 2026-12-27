@@ -34,3 +34,5 @@ See [[blocking-rules]], [[sleep-window]].
 2026-12-25: The rules pass in Node. The extension was not loaded in Firefox. A permanent install needs signing by Mozilla with an account of the user. Details in [[first-version]].
 
 2026-12-25, extension 0.2.0: Loaded in a separate Firefox 158 with the real sites, signed out. Results in [[allow-youtube-home-in-firefox]]. Direct, search and private windows were not opened there.
+
+2026-12-26, extension 0.2.1: installed by the user in their Firefox. The screens without a button showed an empty red bar; fixed.
