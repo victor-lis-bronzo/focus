@@ -7,11 +7,11 @@ vertical: blocking
 priority: high
 depends_on: ["[[block-short-videos-and-feeds]]"]
 github_issue: 23
-implements: ["[[2026-12-25-allow-home-screens]]"]
+implements: []
 sources: []
-related: ["[[blocking-rules]]", "[[screen-detection]]"]
+related: ["[[blocking-rules]]", "[[screen-detection]]", "[[2026-12-25-allow-home-screens]]"]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Allow the Instagram and YouTube home screens
@@ -31,3 +31,9 @@ The user could not stay on the first screen of either app, and friends' stories 
 
 ## Progress
 2026-12-25: Built in 0.4.0. On the emulator with fake apps, both home screens stay open after entering, a story opens from the feed, and Reels and Shorts are blocked from there. The boxes wait for the real apps.
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `blocking-rules/T2` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green |  |
+| `blocking-rules/T3` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green |  |

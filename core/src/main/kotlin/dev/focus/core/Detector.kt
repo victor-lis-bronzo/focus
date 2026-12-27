@@ -110,6 +110,9 @@ class Detector {
     }
 }
 
+/** An address bar as found on screen. */
+data class AddressBar(val text: String?, val focused: Boolean)
+
 /** Recognises the blocked sites from a browser address. The address itself is never kept. */
 object SiteMatcher {
     private val sites = mapOf(
@@ -123,6 +126,9 @@ object SiteMatcher {
         "threads.net" to Screen.WEB_THREADS,
         "threads.com" to Screen.WEB_THREADS,
     )
+
+    /** The blocked site the window shows. While the user types, the page behind is still the previous one. */
+    fun shown(bars: List<AddressBar>): Screen? = bars.firstNotNullOfOrNull { bar -> bar.text?.takeUnless { bar.focused }?.let(::match) }
 
     fun match(address: String): Screen? {
         // Samsung Internet puts an invisible direction mark before the address.

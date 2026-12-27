@@ -6,7 +6,7 @@ tags: [ui, theme]
 sources: [raw/2026-12-25-first-version-rules.md, raw/2026-12-25-brasa-theme.md, raw/2026-12-25-bored-eye.md, raw/2026-12-26-app-choice.md]
 related: ["[[blocking-rules]]", "[[time-budget]]", "[[sleep-window]]", "[[change-delay]]", "[[show-attempt-screen]]", "[[build-settings-and-charts]]"]
 created: 2026-12-25
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Focus screens and Brasa theme
@@ -69,6 +69,28 @@ One square per 10 minutes. Filled red is spent, grey is free, outlined is reserv
 ## Accessibility
 - Colour is never the only sign: spent, free and reserved also differ by fill and outline, and minutes are written.
 - With reduced motion, the wait level changes without animation.
+
+## Expected tests
+- T1: Given the attempt, blocked and sleep screens When rendered Then they match the approved images
+- T2: Given the attempt wait When it is running Then there is no way out, and afterwards the user chooses
+- T3: Given the Today screen When rendered Then it matches the approved image
+- T4: Given the Rules and request screens When rendered Then they match the approved images
+- T5: Given the screens that choose and limit apps When rendered Then they match the approved images
+- T6: Given phones from 320 to 412 dp with large font When screens are laid out Then nothing is cut or overlaps
+- T7: Given any launcher shape When the icon is drawn Then the eye is not cut and one colour still shows the pupil
+- T8: Given what happened in a day When statistics are read Then time and attempts add up
+- T9: Given a day in the history When it is tapped Then the time per app opens
+- T10: Given chosen apps with use When the day is read Then total, attempts and chart include each one
+- T11: Given an entry When time passes Then the visit counts from it and shows only over the app
+- T12: Given the visit strip When it is shown Then it takes no touches
+- T13: Given attempts in a day When another begins Then the wait is 5 s longer, up to 60 s
+- T14: Given midnight passes or the service restarts When attempts are counted Then the count is right
+- T15: Given the build When Ajustes is shown Then the version name and code are written
+- T16: Given an app without a rule grew a lot When Today is shown Then a card suggests a limit
+- T17: Given an entry When a call comes or another app is looked at quickly, or given a wait When a call comes Then it is not a new attempt
+- T18: Given the app reopened on Reels, Shorts or Explore When the user enters Then it leads to direct or search
+- T19: Given the visit timer When the user looks away quickly or enters anew Then it continues, or starts from zero
+- T20: Given a chosen app was entered When it is in use Then there is no visit timer
 
 ## Open questions
 - A daily limit that is not a multiple of 10 (75, 45) needs a half token.

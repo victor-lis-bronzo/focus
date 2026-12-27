@@ -23,6 +23,7 @@ class BudgetTest {
         assertNull(status.nextAt)
     }
 
+    // Expected test: time-budget/T1
     @Test fun `twenty minutes in a row start a sixty minute pause`() {
         val used = listOf(video(at("09:00"), minutes(20)))
         val status = youtube.status(used, at("09:20"))
@@ -32,11 +33,13 @@ class BudgetTest {
         assertEquals(20 * 60L, youtube.status(used, at("10:20")).availableSeconds)
     }
 
+    // Expected test: time-budget/T11
     @Test fun `leaving for a few minutes does not restart the time`() {
         val used = listOf(video(at("09:00"), minutes(12)), video(at("09:30"), minutes(5)))
         assertEquals(3 * 60L, youtube.status(used, at("09:40")).availableSeconds)
     }
 
+    // Expected test: time-budget/T2
     @Test fun `one third stays reserved until six in the evening`() {
         val used = listOf("08:00", "10:00", "12:00").map { video(at(it), minutes(20)) }
         val before = youtube.status(used, at("17:59:59"))
@@ -47,6 +50,7 @@ class BudgetTest {
         assertEquals(0L, after.reservedSeconds)
     }
 
+    // Expected test: time-budget/T3
     @Test fun `ninety minutes end the day`() {
         val used = listOf("08:00", "10:00", "12:00", "18:00").map { video(at(it), minutes(20)) } + video(at("20:00"), minutes(10))
         val status = youtube.status(used, at("21:30"))
@@ -54,6 +58,7 @@ class BudgetTest {
         assertEquals(at("00:00", DAY.plusDays(1)), status.nextAt)
     }
 
+    // Expected test: time-budget/T3
     @Test fun `unused time does not carry over to the next day`() {
         val tomorrow = youtube.status(listOf(video(at("09:00"), minutes(5))), at("09:00", DAY.plusDays(1)))
         assertEquals(0L, tomorrow.usedTodaySeconds)
@@ -69,6 +74,7 @@ class BudgetTest {
         assertEquals(at("01:10", DAY.plusDays(1)), status.nextAt)
     }
 
+    // Expected test: time-budget/T5
     @Test fun `stories and sent Reels have five minutes per time and ten per day`() {
         val first = listOf(story(at("09:00"), minutes(5)))
         assertEquals(LimitReason.PAUSE, friends.status(first, at("09:05")).reason)

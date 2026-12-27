@@ -11,7 +11,7 @@ implements: []
 sources: [raw/2026-12-25-grill-technical.md]
 related: ["[[change-delay]]", "[[2026-12-25-native-android-app]]"]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Export and restore a backup of Focus data
@@ -34,3 +34,10 @@ See [[change-delay]].
 
 ## Progress
 2026-12-25: File and restore rules are tested. The system file picker was not exercised. Details in [[first-version]].
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `local-database/T4` | `app/src/test/kotlin/dev/focus/app/BackupTest.kt` | green |  |
+| `local-database/T5` | `app/src/test/kotlin/dev/focus/app/BackupTest.kt` | green |  |
+| `local-database/T6` | `app/src/test/kotlin/dev/focus/app/BackupTest.kt` | green |  |

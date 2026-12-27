@@ -12,7 +12,14 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.text.TextLayoutResult
+import dev.focus.app.capture.CaptureTarget
 import dev.focus.app.ui.AttemptScreen
+import dev.focus.app.ui.BackupScreen
+import dev.focus.app.ui.CaptureScreen
+import dev.focus.app.ui.BlockedScreen
+import dev.focus.app.ui.RequestScreen
+import dev.focus.app.ui.RuleEditorScreen
+import dev.focus.app.ui.RuleEditorUi
 import dev.focus.app.ui.BrasaTheme
 import dev.focus.app.ui.ChooseAppScreen
 import dev.focus.app.ui.DayScreen
@@ -27,8 +34,10 @@ import dev.focus.app.ui.Texts
 import dev.focus.app.ui.TodayScreen
 import dev.focus.core.AppDay
 import dev.focus.core.AppLimit
+import dev.focus.core.AppSleep
 import dev.focus.core.AttemptCount
 import dev.focus.core.BudgetStatus
+import dev.focus.core.ChangeRequest
 import dev.focus.core.ChosenApp
 import dev.focus.core.DayStats
 import dev.focus.core.LimitReason
@@ -46,6 +55,7 @@ import java.io.File
 import java.time.LocalDate
 import java.time.ZoneId
 
+// Expected test: focus-screens/T6
 /** The approved images are 390 dp wide. Other phones, such as the S25 Ultra with 384 dp, must not break the layout. */
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 abstract class ScreenSizes(private val size: String, private val fontScale: Float) {
@@ -97,6 +107,22 @@ abstract class ScreenSizes(private val size: String, private val fontScale: Floa
     }
 
     @Test fun sleepWithEye() = check("sleep", atLeast = 5, roomDp = 12) { SleepScreen("Agora são 23h42", "10h45") {} }
+
+    @Test fun blocked() = check("blocked", atLeast = 3) { BlockedScreen("Instagram · Reels", "Aqui não tem entrada.", "Já é a 128ª vez hoje que você bate nesta porta.") {} }
+
+    @Test fun request() = check("request", atLeast = 5, roomDp = 16) {
+        val waiting = ChangeRequest(AppLimit(apps[0]), 90, 120, today.atTime(23, 59).atZone(zone).toInstant(), id = 1)
+        val now = today.atTime(23, 59).atZone(zone).toInstant()
+        RequestScreen(Texts.requestSummary(waiting), Texts.requestDay(waiting, now, zone), Texts.hour(waiting.confirmableAt, zone), false, Texts.unchanged(waiting), {}, {}, {})
+    }
+
+    @Test fun ruleEditor() = check("rule-editor") {
+        RuleEditorScreen(RuleEditorUi(listOf(RuleEditorUi.Item(AppLimit(apps[0]), 30), RuleEditorUi.Item(AppSleep(apps[0]), 1)), apps[0].label), { _, _ -> }, {})
+    }
+
+    @Test fun backup() = check("backup", atLeast = 5) { BackupScreen("Não deu para ler o arquivo.", {}, {}, {}) }
+
+    @Test fun capture() = check("capture") { CaptureScreen(true, setOf(CaptureTarget.entries.first()), {}, {}, {}) }
 
     private fun day(instagram: Long, youtube: Long) = DayStats(today, instagram, youtube, AttemptCount(12, 3), AttemptCount(4, 10), 7)
 

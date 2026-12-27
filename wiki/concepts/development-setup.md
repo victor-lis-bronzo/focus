@@ -6,7 +6,7 @@ tags: [setup]
 sources: [raw/2026-12-25-grill-updates-and-setup.md, raw/2026-12-25-grill-technical.md]
 related: ["[[architecture]]", "[[create-android-app-base]]"]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Development setup
@@ -69,3 +69,6 @@ Installing over the previous version keeps the data, as long as the signing key 
 - Focus excluded from Samsung battery saving.
 - Accessibility permission given by the user on the phone.
 - Android Advanced Protection off, since it blocks this kind of service ([[src-initial-research]]).
+
+## Expected tests
+Not testable: instructions to prepare a computer, not behaviour of Focus.

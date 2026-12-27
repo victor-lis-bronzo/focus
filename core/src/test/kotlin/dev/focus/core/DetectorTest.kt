@@ -22,6 +22,7 @@ class DetectorTest {
     private fun youtube(vararg nodes: UiNode) = detector.detect(TargetApp.YOUTUBE, node("root", *nodes))
     private fun bar(selected: Int) = node("pivot_bar", node(null, *Array(5) { node(null, selected = it == selected) }))
 
+    // Expected test: screen-detection/T1
     @Test fun `tells the Instagram tabs apart`() {
         assertEquals(Screen.INSTAGRAM_FEED, instagram(tabs("feed_tab")))
         assertEquals(Screen.INSTAGRAM_REELS, instagram(tabs("clips_tab")))
@@ -30,12 +31,14 @@ class DetectorTest {
         assertEquals(Screen.INSTAGRAM_PROFILE, instagram(tabs("profile_tab")))
     }
 
+    // Expected test: screen-detection/T1
     @Test fun `a profile or direct opened over the feed is not the feed`() {
         assertEquals(Screen.INSTAGRAM_PROFILE, instagram(node("profile_header_container"), tabs("feed_tab")))
         assertEquals(Screen.INSTAGRAM_DIRECT, instagram(node("message_list"), tabs("feed_tab")))
         assertEquals(Screen.INSTAGRAM_STORY, instagram(node("reel_viewer_root")))
     }
 
+    // Expected test: blocking-rules/T4
     @Test fun `a Reel opened from direct is from a friend until the user moves on`() {
         instagram(node("message_list"))
         assertEquals("a half-loaded frame keeps the origin", Screen.INSTAGRAM_UNKNOWN, instagram(node("loading")))
@@ -58,6 +61,7 @@ class DetectorTest {
         assertEquals(Screen.INSTAGRAM_REELS, instagram(reel, tabs("clips_tab")))
     }
 
+    // Expected test: screen-detection/T2
     @Test fun `tells the YouTube screens apart`() {
         assertEquals(Screen.YOUTUBE_HOME, youtube(bar(0)))
         assertEquals(Screen.YOUTUBE_SHORTS, youtube(bar(1)))
@@ -67,6 +71,7 @@ class DetectorTest {
         assertEquals(Screen.YOUTUBE_VIDEO, youtube(node("watch_player"), bar(0)))
     }
 
+    // Expected test: screen-detection/T3
     @Test fun `a row of Shorts on another page is not Shorts`() {
         val card = node("reel_player_page_container", node("reel_progress_bar", width = 45, height = 1), width = 45, height = 35)
         val row = node("reel_recycler", card, card, height = 35)
@@ -77,6 +82,7 @@ class DetectorTest {
         assertEquals("tall, but made of small ones", Screen.YOUTUBE_HOME, youtube(grid, bar(0)))
     }
 
+    // Expected test: screen-detection/T3
     @Test fun `a Reel playing inside the feed or a conversation is not Reels`() {
         val reel = node("clips_video_container", height = 62)
         assertEquals(Screen.INSTAGRAM_FEED, instagram(reel, tabs("feed_tab")))
@@ -89,6 +95,7 @@ class DetectorTest {
         assertEquals(Screen.YOUTUBE_UNKNOWN, youtube(node("something_new")))
     }
 
+    // Expected test: blocking-rules/T12
     @Test fun `recognises blocked sites in any address form`() {
         assertEquals(Screen.WEB_YOUTUBE, SiteMatcher.match("m.youtube.com/watch?v=x"))
         assertEquals(Screen.WEB_YOUTUBE, SiteMatcher.match("https://youtu.be/abc"))
@@ -97,11 +104,13 @@ class DetectorTest {
         assertEquals(Screen.WEB_THREADS, SiteMatcher.match("threads.com/@someone"))
     }
 
+    // Expected test: blocking-rules/T13
     @Test fun `leaves other sites alone`() {
         listOf("example.com", "notyoutube.com", "youtube.com.example.org", "example.com/youtube.com", "como sair do instagram.com", "")
             .forEach { assertNull(it, SiteMatcher.match(it)) }
     }
 
+    // Expected test: blocking-rules/T12
     @Test fun `an invisible mark before the address does not hide the site`() {
         assertEquals(Screen.WEB_INSTAGRAM, SiteMatcher.match("\u200Einstagram.com"))
         assertEquals(Screen.WEB_YOUTUBE, SiteMatcher.match("\u200Eyoutube.com\u200F"))

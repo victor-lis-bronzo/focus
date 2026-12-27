@@ -15,6 +15,7 @@ class WakeWatchTest {
         watch.screenOff(at(time, day), night = false)
     }
 
+    // Expected test: sleep-window/T6
     @Test fun `a screen event before the unlock does not hide waking`() {
         sleepAt("01:00")
         watch.inUse(at("08:30", next))
@@ -32,12 +33,14 @@ class WakeWatchTest {
         assertEquals(at("08:30", next), wokeAt)
     }
 
+    // Expected test: sleep-window/T6
     @Test fun `a service that starts again after the unlock still notices waking`() {
         sleepAt("01:00")
         WakeWatch(store).inUse(at("08:30", next))
         assertEquals(at("08:30", next), wokeAt)
     }
 
+    // Expected test: sleep-window/T5
     @Test fun `a look at the phone during the night is not waking`() {
         sleepAt("01:00")
         watch.inUse(at("05:30", next))

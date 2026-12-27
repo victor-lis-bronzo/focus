@@ -11,7 +11,7 @@ implements: []
 sources: [raw/2026-12-25-first-version-rules.md]
 related: ["[[time-budget]]", "[[2026-12-25-cold-cut-and-taper]]"]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Enforce daily, per-time and reserved limits
@@ -35,3 +35,18 @@ See [[time-budget]], [[2026-12-25-cold-cut-and-taper]].
 
 ## Progress
 2026-12-25: The rules are covered by tests with a fake clock. The warning and the stop were seen on the emulator; pausing a real video was not. Details in [[first-version]].
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `time-budget/T1` | `core/src/test/kotlin/dev/focus/core/BudgetTest.kt` | green |  |
+| `time-budget/T2` | `core/src/test/kotlin/dev/focus/core/BudgetTest.kt` | green |  |
+| `time-budget/T3` | `core/src/test/kotlin/dev/focus/core/BudgetTest.kt` | green |  |
+| `time-budget/T4` | `core/src/test/kotlin/dev/focus/core/RuleSetTest.kt` | green |  |
+| `time-budget/T5` | `core/src/test/kotlin/dev/focus/core/BudgetTest.kt` | green |  |
+| `time-budget/T5` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green |  |
+| `time-budget/T6` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green |  |
+| `time-budget/T7` | `core/src/test/kotlin/dev/focus/core/TrustedClockTest.kt` | green |  |
+| `time-budget/T8` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green |  |
+| `local-database/T3` | `app/src/test/kotlin/dev/focus/app/RoomStoreTest.kt` | green |  |
+| `time-budget/T11` | `core/src/test/kotlin/dev/focus/core/BudgetTest.kt` | green | |

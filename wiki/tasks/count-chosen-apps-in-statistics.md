@@ -1,7 +1,7 @@
 ---
 title: "Count the chosen apps in Today and the history"
 type: task
-status: done
+status: completed
 tags: [ui]
 vertical: ui
 priority: high
@@ -11,7 +11,7 @@ implements: []
 sources: [raw/2026-12-26-app-choice.md]
 related: ["[[show-time-per-app-by-day]]", "[[build-today-screen]]", "[[focus-screens]]"]
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Count the chosen apps in Today and the history
@@ -36,3 +36,9 @@ Proposal, screens 6 and 8 (approved on 2026-12-26): https://claude.ai/artifact/H
 - [x] App removed from the list: its past days stay in the history
 - [x] Shares add up to 100% with any number of apps
 - [x] Days stored before the update
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `focus-screens/T10` | `core/src/test/kotlin/dev/focus/core/ChosenAppTest.kt` | green |  |
+| `focus-screens/T10` | `app/src/test/kotlin/dev/focus/app/ScreensTest.kt` | green |  |

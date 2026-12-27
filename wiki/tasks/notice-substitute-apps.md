@@ -11,7 +11,7 @@ implements: []
 sources: [raw/2026-12-26-app-choice.md]
 related: ["[[2026-12-26-limit-chosen-apps]]"]
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Notice an app that takes over the time
@@ -27,3 +27,8 @@ Proposal C of the approved screens. When Instagram and YouTube go down, the time
 ## Edge Cases and Open Points
 - [ ] Measuring every app: from the screen events Focus already receives, or from Android's usage access permission
 - [ ] What is kept about apps without a rule, and for how long
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `focus-screens/T16` |  | pending |  |

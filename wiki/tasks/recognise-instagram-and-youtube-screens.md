@@ -11,7 +11,7 @@ implements: []
 sources: [raw/2026-12-25-first-version-rules.md]
 related: ["[[blocking-rules]]", "[[2026-12-25-native-android-app]]"]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Prove that Instagram and YouTube screens can be recognised
@@ -34,3 +34,7 @@ See [[blocking-rules]], [[2026-12-25-native-android-app]].
 
 ## Progress
 2026-12-25: Not started; it needs the user and the phone. The capture mode in Ajustes saves the structure of each screen without texts, so the names in `ElementNames.kt` can be checked. Details in [[first-version]].
+
+## Test Traceability
+No automated test: this task is checked on the real phone. The detector tests, on simulated structures, are in [[block-short-videos-and-feeds]].
+

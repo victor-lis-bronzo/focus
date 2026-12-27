@@ -17,12 +17,14 @@ class ChangeRequestsTest {
     private fun youtube() = store.rules().effective(RuleKey.YOUTUBE_DAILY, today)
     private fun ask(value: Int) = (change(RuleKey.YOUTUBE_DAILY, value) as ChangeResult.Waiting).request
 
+    // Expected test: change-delay/T1
     @Test fun `tightening applies at once`() {
         assertEquals(ChangeResult.Applied, change(RuleKey.YOUTUBE_DAILY, 60))
         assertEquals(60, youtube())
         assertTrue(book.waiting(clock.now).isEmpty())
     }
 
+    // Expected test: change-delay/T2
     @Test fun `loosening waits twenty four hours and a second confirmation`() {
         val request = ask(120)
         assertEquals(at("14:14", DAY.plusDays(1)), request.confirmableAt)
@@ -36,6 +38,7 @@ class ChangeRequestsTest {
         assertFalse("a request is used once", confirm(request.id))
     }
 
+    // Expected test: change-delay/T4
     @Test fun `an unanswered request lapses`() {
         val request = ask(120)
         clock.pass(minutes(48 * 60))
@@ -44,6 +47,7 @@ class ChangeRequestsTest {
         assertEquals(RequestStatus.EXPIRED, store.requests().single().status)
     }
 
+    // Expected test: change-delay/T3
     @Test fun `a request can be cancelled at any time`() {
         val request = ask(120)
         book.cancel(request.id)
@@ -52,6 +56,7 @@ class ChangeRequestsTest {
         assertEquals(RequestStatus.CANCELLED, store.requests().single().status)
     }
 
+    // Expected test: change-delay/T7
     @Test fun `changing a request restarts the wait`() {
         val first = ask(105)
         clock.pass(minutes(20 * 60))
@@ -69,6 +74,7 @@ class ChangeRequestsTest {
         assertTrue(book.waiting(clock.now).isEmpty())
     }
 
+    // Expected test: change-delay/T5
     @Test fun `changing the phone date does not shorten the wait`() {
         val start: Instant = clock.now
         var state = TrustedClock.advance(null, ClockReading(start.toEpochMilli(), 1_000, 1, ZONE))

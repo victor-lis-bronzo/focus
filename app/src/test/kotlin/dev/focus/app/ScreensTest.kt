@@ -82,8 +82,10 @@ class ScreensTest {
         AttemptScreen(Texts.appWithArticle(attempt.screen.app), attempt.number, Texts.attemptDetail(attempt), left, attempt.waitSeconds, {}, {})
 
     /** The approved design has no wait. This one joins its top with the wait approved before. */
+    // Expected test: focus-screens/T1
     @Test fun attemptWaiting() = matches("attempt-waiting", "app/src/test/resources/screens") { Attempt(36) }
 
+    // Expected test: focus-screens/T1
     @Test fun attemptAfter() = matches("attempt-after", EYE) { Attempt(0) }
 
     /** Games and films open with the phone on its side. */
@@ -97,19 +99,23 @@ class ScreensTest {
         File(out, "attempt-side.png").outputStream().use { compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
+    // Expected test: focus-screens/T1
     @Test fun blocked() = matches("blocked") {
         val cover = Cover.Never(Screen.INSTAGRAM_REELS, 4)
         BlockedScreen(Texts.blockedHeading(cover.screen), "Aqui não tem entrada.", Texts.blockedDetail(cover)) {}
     }
 
+    // Expected test: focus-screens/T1
     @Test fun sleep() = matches("sleep", EYE) { SleepScreen(Texts.nowIs(at("23:40"), zone), Texts.hour(at("08:00"), zone)) {} }
 
+    // Expected test: focus-screens/T4
     @Config(qualifiers = "w390dp-h864dp-xhdpi")
     @Test fun rules() = matches("rules", CHOICE) {
         val rules = RuleSet(today).with(AppLimit(films), 30, today)
         RulesScreen(Presenters.rules(rules, emptyList(), at("10:00"), zone), {}, {}, {}, {}, {}, {})
     }
 
+    // Expected test: focus-screens/T5
     @Config(qualifiers = "w390dp-h910dp-xhdpi")
     @Test fun chooseApp() = matches("choose-app", CHOICE) {
         val installed = listOf(
@@ -119,8 +125,10 @@ class ScreensTest {
         ChooseAppScreen(Presenters.choices(installed, RuleSet(today).with(AppLimit(films), 30, today)), {}, {}, {}, {})
     }
 
+    // Expected test: focus-screens/T5
     @Test fun newLimit() = matches("new-limit", CHOICE) { NewLimitScreen("Free Fire", Texts.sleepTimes(23 * 60, 8 * 60, 60), { _, _ -> }, {}) }
 
+    // Expected test: focus-screens/T5
     @Config(qualifiers = "w390dp-h880dp-xhdpi")
     @Test fun changeLimit() = matches("change-limit", CHOICE, { compose.onNodeWithText("1 hora").performClick() }) {
         RuleEditorScreen(RuleEditorUi(listOf(RuleEditorUi.Item(AppLimit(films), 30), RuleEditorUi.Item(AppSleep(films), 1)), "Prime Video"), { _, _ -> }, {})
@@ -139,6 +147,7 @@ class ScreensTest {
         BlockedScreen(Texts.limitHeading(cover.screen), Texts.limitTitle(cover.reason), Texts.limitDetail(cover, at("14:00"), zone)) {}
     }
 
+    // Expected test: focus-screens/T10
     @Config(qualifiers = "w390dp-h950dp-xhdpi")
     @Test fun dayWithChosenApps() = matches("day", CHOICE, shift = 48) {
         val day = DayStats(
@@ -175,6 +184,7 @@ class ScreensTest {
         assertEquals("Reels, Shorts, Explorar, TikTok e Threads. Vale também nos navegadores.", ui.alwaysBlocked)
     }
 
+    // Expected test: focus-screens/T4
     @Test fun looseningRequest() = matches("loosening-request") {
         val now = at("10:00")
         RequestScreen(
@@ -183,6 +193,7 @@ class ScreensTest {
         )
     }
 
+    // Expected test: focus-screens/T3
     @Test fun todayScreen() = matches("today") {
         val counts = listOf(14 to 27, 14 to 24, 15 to 21, 14 to 16, 14 to 13, 14 to 10, 13 to 8)
         val week = counts.mapIndexed { index, (left, entered) ->

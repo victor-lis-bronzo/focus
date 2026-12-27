@@ -11,7 +11,7 @@ implements: []
 sources: [raw/2026-12-25-first-version-rules.md]
 related: ["[[blocking-rules]]"]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Block Reels, Shorts, feeds, TikTok and Threads
@@ -37,3 +37,14 @@ The feed and the YouTube home left this list with [[2026-12-25-allow-home-screen
 
 ## Progress
 2026-12-25: The rules and the blocking work with a fake app. No box about the real apps can be ticked before [[recognise-instagram-and-youtube-screens]]. Details in [[first-version]].
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `blocking-rules/T1` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green |  |
+| `blocking-rules/T4` | `core/src/test/kotlin/dev/focus/core/DetectorTest.kt` | green |  |
+| `blocking-rules/T5` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green |  |
+| `blocking-rules/T14` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green | |
+| `screen-detection/T1` | `core/src/test/kotlin/dev/focus/core/DetectorTest.kt` | green |  |
+| `screen-detection/T2` | `core/src/test/kotlin/dev/focus/core/DetectorTest.kt` | green |  |
+| `screen-detection/T4` | `core/src/test/kotlin/dev/focus/core/FocusEngineTest.kt` | green |  |

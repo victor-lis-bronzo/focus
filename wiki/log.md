@@ -206,3 +206,9 @@ type: log
 
 ## [2026-12-27] fix | No more false blocks in browser screens without an address bar (0.7.2)
 - Updated: [[block-sites-in-phone-browsers]] (issue #7)
+
+## [2026-12-27] wiki:increment | Expected tests and traceability (RWS with TDD)
+- Declared expected tests in the behaviour pages and added `## Test Traceability` to every task
+- 73 of 76 declared tests are green; pending: ids in [[lock-focus-as-device-owner]], [[limit-all-apps-together]], [[notice-substitute-apps]]
+- Most existing tests only got their ID; new ones for what had none, among them the database columns and, moved to `core` test first, the 5 s unknown screen and the address bar choice
+- Task status `done` became `completed`; `schema/schema.md` now holds the test conventions

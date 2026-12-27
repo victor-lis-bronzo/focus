@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.telecom.TelecomManager
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
+import dev.focus.core.AddressBar
 import dev.focus.core.ChosenApp
 import dev.focus.core.ChosenPlace
 import dev.focus.core.Detector
@@ -38,7 +39,11 @@ class ScreenReading(
 )
 
 /** Turns the windows on the phone into what the rules understand. */
-class WindowReader(private val context: Context, private val coverShowing: () -> Boolean) {
+class WindowReader(
+    private val context: Context,
+    private val addressBars: (AppWindow) -> List<AddressBar> = ::addressBarsOnScreen,
+    private val coverShowing: () -> Boolean,
+) {
     val detector = Detector()
 
     private val launchers by lazy { launchers(context) }
@@ -89,22 +94,18 @@ class WindowReader(private val context: Context, private val coverShowing: () ->
         return ScreenReading(foreground, floating = floating)
     }
 
-    /** The only text Focus ever reads: the address bar. It is compared with four sites and forgotten. */
-    private fun blockedSite(window: AppWindow): Screen? {
-        val root = window.root ?: return null
-        for (id in ElementNames.Browser.ADDRESS_BAR) {
-            val bars = root.findAccessibilityNodeInfosByViewId("${window.packageName}:id/$id")
-            for (bar in bars.orEmpty()) {
-                // While the user types, the page behind is still the previous one.
-                if (bar.isFocused) continue
-                bar.text?.toString()?.let(SiteMatcher::match)?.let { return it }
-            }
-        }
-        return null
-    }
+    private fun blockedSite(window: AppWindow): Screen? = SiteMatcher.shown(addressBars(window))
 
     companion object {
         private const val MANY_WINDOWS = 200
+
+        /** The only text Focus ever reads: the address bar. It is compared with the blocked sites and forgotten. */
+        fun addressBarsOnScreen(window: AppWindow): List<AddressBar> {
+            val root = window.root ?: return emptyList()
+            return ElementNames.Browser.ADDRESS_BAR
+                .flatMap { id -> root.findAccessibilityNodeInfosByViewId("${window.packageName}:id/$id").orEmpty() }
+                .map { AddressBar(it.text?.toString(), it.isFocused) }
+        }
 
         fun launchers(context: Context): Set<String> {
             val home = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)

@@ -11,7 +11,7 @@ implements: []
 sources: [raw/2026-12-25-brasa-theme.md]
 related: ["[[focus-screens]]"]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Build the Rules and loosening request screens
@@ -36,3 +36,8 @@ See [[focus-screens]].
 
 ## Progress
 2026-12-25: Compared by `ScreensTest`. An "Ajustes" link was added beside the title. Details in [[first-version]].
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `focus-screens/T4` | `app/src/test/kotlin/dev/focus/app/ScreensTest.kt` | green |  |

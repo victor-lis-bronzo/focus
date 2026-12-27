@@ -11,7 +11,7 @@ implements: []
 sources: [raw/2026-12-25-brasa-theme.md]
 related: ["[[focus-screens]]"]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 # Build the Today screen
@@ -36,3 +36,8 @@ See [[focus-screens]].
 
 ## Progress
 2026-12-25: Compared by `ScreensTest`. Details in [[first-version]].
+
+## Test Traceability
+| Expected test | Test file | State | Note |
+|---|---|---|---|
+| `focus-screens/T3` | `app/src/test/kotlin/dev/focus/app/ScreensTest.kt` | green |  |
