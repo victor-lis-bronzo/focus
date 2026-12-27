@@ -1,7 +1,7 @@
 ---
 title: "Count the chosen apps in Today and the history"
 type: task
-status: in_progress
+status: done
 tags: [ui]
 vertical: ui
 priority: high

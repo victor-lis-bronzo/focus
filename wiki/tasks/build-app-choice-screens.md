@@ -1,7 +1,7 @@
 ---
 title: "Build the screens to choose and limit apps"
 type: task
-status: in_progress
+status: done
 tags: [ui]
 vertical: ui
 priority: high
