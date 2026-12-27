@@ -39,7 +39,11 @@ class ScreenReading(
 )
 
 /** Turns the windows on the phone into what the rules understand. */
-class WindowReader(private val context: Context, private val coverShowing: () -> Boolean) {
+class WindowReader(
+    private val context: Context,
+    private val addressBars: (AppWindow) -> List<AddressBar> = ::addressBarsOnScreen,
+    private val coverShowing: () -> Boolean,
+) {
     val detector = Detector()
 
     private val launchers by lazy { launchers(context) }
@@ -90,17 +94,18 @@ class WindowReader(private val context: Context, private val coverShowing: () ->
         return ScreenReading(foreground, floating = floating)
     }
 
-    /** The only text Focus ever reads: the address bar. It is compared with four sites and forgotten. */
-    private fun blockedSite(window: AppWindow): Screen? {
-        val root = window.root ?: return null
-        val bars = ElementNames.Browser.ADDRESS_BAR.flatMap { id ->
-            root.findAccessibilityNodeInfosByViewId("${window.packageName}:id/$id").orEmpty()
-        }
-        return SiteMatcher.shown(bars.map { AddressBar(it.text?.toString(), it.isFocused) })
-    }
+    private fun blockedSite(window: AppWindow): Screen? = SiteMatcher.shown(addressBars(window))
 
     companion object {
         private const val MANY_WINDOWS = 200
+
+        /** The only text Focus ever reads: the address bar. It is compared with the blocked sites and forgotten. */
+        fun addressBarsOnScreen(window: AppWindow): List<AddressBar> {
+            val root = window.root ?: return emptyList()
+            return ElementNames.Browser.ADDRESS_BAR
+                .flatMap { id -> root.findAccessibilityNodeInfosByViewId("${window.packageName}:id/$id").orEmpty() }
+                .map { AddressBar(it.text?.toString(), it.isFocused) }
+        }
 
         fun launchers(context: Context): Set<String> {
             val home = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)

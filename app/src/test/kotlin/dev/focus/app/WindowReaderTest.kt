@@ -5,6 +5,8 @@ import android.view.accessibility.AccessibilityNodeInfo
 import androidx.test.core.app.ApplicationProvider
 import dev.focus.app.service.AppWindow
 import dev.focus.app.service.WindowReader
+import dev.focus.core.AddressBar
+import dev.focus.core.Screen
 import dev.focus.core.ChosenApp
 import dev.focus.core.ChosenPlace
 import dev.focus.core.Foreground
@@ -47,11 +49,16 @@ class WindowReaderTest {
     }
 
     // Expected test: blocking-rules/T16
-    @Test fun `a browser screen without an address bar is left alone`() {
-        val chrome = window("com.android.chrome")
-        // Android only searches a node it handed out sealed.
-        AccessibilityNodeInfo::class.java.getMethod("setSealed", Boolean::class.javaPrimitiveType).invoke(chrome.root, true)
-        assertEquals(Foreground.Other, front(chrome, limits = emptyMap()))
+    @Test fun `a screen without a bar, or with it being typed, is not judged by the page read before`() {
+        var bars = listOf(AddressBar("instagram.com", focused = false))
+        val browser = WindowReader(ApplicationProvider.getApplicationContext<Application>(), { bars }) { false }
+        fun seen() = browser.read(listOf(window("com.android.chrome")), emptyMap()).foreground
+
+        assertEquals(Foreground.Target(Screen.WEB_INSTAGRAM), seen())
+        bars = emptyList()
+        assertEquals(Foreground.Other, seen())
+        bars = listOf(AddressBar("instagram.com", focused = true))
+        assertEquals(Foreground.Other, seen())
     }
 
     @Test fun `a chosen app in a floating window is noticed`() {

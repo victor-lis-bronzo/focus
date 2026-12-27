@@ -12,7 +12,10 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.text.TextLayoutResult
+import dev.focus.app.capture.CaptureTarget
 import dev.focus.app.ui.AttemptScreen
+import dev.focus.app.ui.BackupScreen
+import dev.focus.app.ui.CaptureScreen
 import dev.focus.app.ui.BlockedScreen
 import dev.focus.app.ui.RequestScreen
 import dev.focus.app.ui.RuleEditorScreen
@@ -116,6 +119,10 @@ abstract class ScreenSizes(private val size: String, private val fontScale: Floa
     @Test fun ruleEditor() = check("rule-editor") {
         RuleEditorScreen(RuleEditorUi(listOf(RuleEditorUi.Item(AppLimit(apps[0]), 30), RuleEditorUi.Item(AppSleep(apps[0]), 1)), apps[0].label), { _, _ -> }, {})
     }
+
+    @Test fun backup() = check("backup", atLeast = 5) { BackupScreen("Não deu para ler o arquivo.", {}, {}, {}) }
+
+    @Test fun capture() = check("capture") { CaptureScreen(true, setOf(CaptureTarget.entries.first()), {}, {}, {}) }
 
     private fun day(instagram: Long, youtube: Long) = DayStats(today, instagram, youtube, AttemptCount(12, 3), AttemptCount(4, 10), 7)
 
