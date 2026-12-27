@@ -11,6 +11,8 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import dev.focus.app.block.BlockingActivity
 import dev.focus.core.AttemptOutcome
+import dev.focus.core.ChosenApp
+import dev.focus.core.ChosenPlace
 import dev.focus.core.ClockReading
 import dev.focus.core.Cover
 import dev.focus.core.Detector
@@ -141,6 +143,25 @@ class BlockingFlowTest {
         cover()
         compose.waitUntil(5_000) { compose.onAllNodesWithText("Agora é pausa.").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Você usou um bloco inteiro. O próximo abre às 10h05.").assertIsDisplayed()
+    }
+
+    @Test fun `a chosen app asks before opening and closes at its limit`() {
+        val game = ChosenApp("com.game", "Free Fire")
+        val time = focus.time()
+        focus.ruleBook.limit(game, 15, true, time.now, DAY)
+        report(Foreground.Target(ChosenPlace(game)))
+        cover()
+        compose.onNodeWithContentDescription("1ª vez hoje").assertIsDisplayed()
+        pass(5)
+        focus.engine.enter(focus.time().now)
+        report(Foreground.Target(ChosenPlace(game)))
+        assertNull(focus.cover.value)
+        pass(15 * 60)
+        report(Foreground.Target(ChosenPlace(game)))
+        cover()
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("Limite do Free Fire").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Acabou por hoje.").assertIsDisplayed()
+        compose.onNodeWithText("Sair").assertIsDisplayed()
     }
 
     @Test fun `one cover replacing another keeps counting as a cover`() {

@@ -1,10 +1,16 @@
 package dev.focus.app.ui
 
+import dev.focus.core.App
+import dev.focus.core.AppLimit
+import dev.focus.core.AppSleep
 import dev.focus.core.AttemptCount
 import dev.focus.core.Baseline
 import dev.focus.core.ChangeRequest
+import dev.focus.core.ChosenApp
 import dev.focus.core.Cover
 import dev.focus.core.LimitReason
+import dev.focus.core.Place
+import dev.focus.core.Rule
 import dev.focus.core.RuleKey
 import dev.focus.core.Screen
 import dev.focus.core.TargetApp
@@ -28,6 +34,8 @@ object Texts {
         return if (hours == 0L) "%d:%02d".format(minutes, rest) else "%d:%02d:%02d".format(hours, minutes, rest)
     }
 
+    fun version(name: String, code: Int) = "Versão $name ($code)"
+
     fun today(seconds: Long) = "hoje ${duration(seconds)}"
 
     fun hour(at: Instant, zone: ZoneId): String = at.atZone(zone).let { clock(it.hour * 60 + it.minute) }
@@ -38,9 +46,10 @@ object Texts {
     fun nowIs(now: Instant, zone: ZoneId): String =
         if (now.atZone(zone).hour in 0..1) "Agora é ${hour(now, zone)}" else "Agora são ${hour(now, zone)}"
 
-    fun appWithArticle(app: TargetApp) = "o ${name(app)}"
+    fun appWithArticle(app: App) = "o ${name(app)}"
 
-    fun name(app: TargetApp) = when (app) {
+    fun name(app: App) = when (app) {
+        is ChosenApp -> app.label
         TargetApp.INSTAGRAM -> "Instagram"
         TargetApp.YOUTUBE -> "YouTube"
         TargetApp.TIKTOK -> "TikTok"
@@ -57,11 +66,11 @@ object Texts {
         return if (cover.leftToday == 0) spent else "$spent Em ${cover.leftToday} das outras vezes, você desistiu aqui."
     }
 
-    fun blockedHeading(screen: Screen) = when (screen) {
+    fun blockedHeading(screen: Place) = when (screen) {
         Screen.INSTAGRAM_REELS -> "Isso é Reels"
         Screen.INSTAGRAM_EXPLORE -> "Isso é o Explorar"
         Screen.YOUTUBE_SHORTS -> "Isso é Shorts"
-        else -> if (screen.isWeb) "Isso é o ${name(screen.app)} no navegador" else "Isso é o ${name(screen.app)}"
+        else -> if (screen is Screen && screen.isWeb) "Isso é o ${name(screen.app)} no navegador" else "Isso é o ${name(screen.app)}"
     }
 
     fun blockedDetail(cover: Cover.Never): String {
@@ -74,8 +83,10 @@ object Texts {
         }
     }
 
-    fun limitHeading(screen: Screen) =
-        if (screen.app == TargetApp.YOUTUBE) "Limite do YouTube" else "Limite de stories e Reels de amigos"
+    fun limitHeading(screen: Place) = when (val app = screen.app) {
+        TargetApp.INSTAGRAM -> "Limite de stories e Reels de amigos"
+        else -> "Limite do ${name(app)}"
+    }
 
     fun limitTitle(reason: LimitReason) = when (reason) {
         LimitReason.PAUSE -> "Agora é pausa."
@@ -88,23 +99,41 @@ object Texts {
         return when (cover.reason) {
             LimitReason.PAUSE -> "Você usou um bloco inteiro. O próximo abre $next."
             LimitReason.RESERVED -> "Um terço do dia fica guardado para depois das 18h."
-            LimitReason.DAY -> if (next == null) "O limite por dia é zero." else "O tempo de hoje foi todo usado. Abre de novo $next."
+            LimitReason.DAY -> if (next == null) "O limite por dia é zero." else "${usedUp(cover.dayMinutes)} Abre de novo $next."
         }
     }
 
-    fun warning(screen: Screen, seconds: Long): String {
+    private fun usedUp(minutes: Int?) = when {
+        minutes == null -> "O tempo de hoje foi todo usado."
+        minutes < 60 -> "Os $minutes minutos de hoje foram todos usados."
+        minutes < 120 -> "A ${hours(minutes)} de hoje foi toda usada."
+        else -> "As ${hours(minutes)} de hoje foram todas usadas."
+    }
+
+    /** What happens when the request is not confirmed. */
+    fun unchanged(request: ChangeRequest) =
+        if (request.key is AppLimit) "continua ${if (request.oldValue > 0) "em " else ""}${limit(request.oldValue)}." else "nada muda."
+
+    fun warning(screen: Place, seconds: Long): String {
+        val chosen = screen.app as? ChosenApp
         val what = if (screen.app == TargetApp.YOUTUBE) "de YouTube" else "de stories e Reels"
         val minutes = (seconds + 59) / 60
-        return if (minutes == 1L) "Falta 1 min $what neste bloco." else "Faltam $minutes min $what neste bloco."
+        val left = if (minutes == 1L) "Falta 1 min" else "Faltam $minutes min"
+        if (chosen != null) return "$left de ${chosen.label} hoje."
+        return "$left $what neste bloco."
     }
 
     /** Whole numbers that add up to 100. A part that exists never shows as 0%, nor as 100% beside another. */
-    fun percents(first: Long, second: Long): Pair<Int, Int> {
-        val total = first + second
-        if (total == 0L) return 0 to 0
-        var share = ((first * 100 + total / 2) / total).toInt()
-        if (first > 0 && second > 0) share = share.coerceIn(1, 99)
-        return share to 100 - share
+    fun percents(parts: List<Long>): List<Int> {
+        val total = parts.sum()
+        if (total == 0L) return parts.map { 0 }
+        val shares = parts.map { if (it == 0L) 0 else maxOf(1, (it * 100 / total).toInt()) }.toMutableList()
+        // What rounding took goes to the parts that lost the most; what the small ones gained comes from the largest.
+        val byLoss = parts.indices.filter { parts[it] > 0 }.sortedByDescending { parts[it] * 100.0 / total - shares[it] }
+        var missing = 100 - shares.sum()
+        for (index in byLoss) if (missing > 0) { shares[index]++; missing-- }
+        while (missing < 0) { shares[shares.indices.maxBy { shares[it] }]--; missing++ }
+        return shares
     }
 
     /** Short uses must not look like none. */
@@ -120,7 +149,13 @@ object Texts {
     fun captureSaved(label: String) = "Capturado: $label."
     fun captureMissed(app: TargetApp) = "Nada foi salvo: o ${name(app)} não estava aberto."
 
-    fun comparison(totalSeconds: Long, hasHistory: Boolean): String {
+    /** [totalSeconds] of Instagram and YouTube, the only apps with a known past. [others] says that there is more in the total. */
+    fun comparison(totalSeconds: Long, hasHistory: Boolean, others: Boolean = false): String {
+        val difference = difference(totalSeconds, hasHistory)
+        return if (others) "Instagram e YouTube: ${duration(totalSeconds)}, ${difference.replaceFirstChar(Char::lowercase)}" else difference
+    }
+
+    private fun difference(totalSeconds: Long, hasHistory: Boolean): String {
         if (totalSeconds == 0L && !hasHistory) return "Antes do Focus, eram ${duration(Baseline.total.seconds)} por dia"
         val difference = totalSeconds / 60 * 60 - Baseline.total.seconds
         return when {
@@ -165,7 +200,9 @@ object Texts {
     fun attempts(count: AttemptCount) = 
         "${count.left} ${if (count.left == 1) "desistência" else "desistências"}, ${count.entered} ${if (count.entered == 1) "entrada" else "entradas"}"
 
-    fun rule(key: RuleKey) = when (key) {
+    fun rule(key: Rule) = when (key) {
+        is AppLimit -> "${key.app.label} por dia"
+        is AppSleep -> "${key.app.label} no sono"
         RuleKey.YOUTUBE_DAILY -> "YouTube por dia"
         RuleKey.YOUTUBE_PER_TIME -> "YouTube por vez"
         RuleKey.YOUTUBE_PAUSE -> "Pausa depois de um bloco de YouTube"
@@ -180,11 +217,51 @@ object Texts {
         RuleKey.BLOCK_THREADS -> "Threads"
     }
 
-    fun value(key: RuleKey, value: Int): String = when (key) {
+    fun value(key: Rule, value: Int): String = when (key) {
+        is AppLimit -> limit(value)
+        is AppSleep -> if (value == 1) "fecha junto" else "não fecha"
         RuleKey.SLEEP_START, RuleKey.SLEEP_END -> clock(value)
         RuleKey.BLOCK_TIKTOK, RuleKey.BLOCK_THREADS -> if (value == 1) "bloqueado" else "liberado"
         RuleKey.WAKE_BLOCK -> if (value == 60) "1 hora" else if (value > 60) duration(value * 60L) else "$value min"
         else -> "$value min"
+    }
+
+    /** Heading of a rule and names of its options, on the page that changes it. */
+    fun editorHeading(key: Rule) = when (key) {
+        is AppLimit -> "Limite por dia"
+        is AppSleep -> "Sono"
+        is RuleKey -> rule(key)
+    }
+
+    fun option(key: Rule, value: Int) = when {
+        key is AppLimit && value == AppLimit.NONE -> "Tirar o ${key.app.label}"
+        key is AppLimit -> limit(value).replaceFirstChar(Char::uppercase)
+        key is AppSleep -> if (value == 1) "Fechar junto no sono" else "Não fechar no sono"
+        else -> value(key, value)
+    }
+
+    fun limit(minutes: Int) = when (minutes) {
+        AppLimit.NONE -> "sem limite"
+        0 -> "sempre bloqueado"
+        else -> hours(minutes)
+    }
+
+    /** 45 min, 1 hora, 1h30, 2 horas. */
+    fun hours(minutes: Int) = when {
+        minutes < 60 -> "$minutes min"
+        minutes % 60 > 0 -> duration(minutes * 60L)
+        minutes == 60 -> "1 hora"
+        else -> "${minutes / 60} horas"
+    }
+
+    /** "Das 23h às 8h e 1 hora depois de acordar" */
+    fun sleepTimes(start: Int, end: Int, wake: Int) =
+        "Das ${clock(start)} às ${clock(end)}" + if (wake > 0) " e ${value(RuleKey.WAKE_BLOCK, wake)} depois de acordar" else ""
+
+    fun appUse(usedSeconds: Long, limitSeconds: Long) = when {
+        limitSeconds == 0L -> "sempre bloqueado"
+        usedSeconds >= limitSeconds -> "acabou por hoje"
+        else -> "${usedSeconds / 60} de ${limitSeconds / 60} min"
     }
 
     /** "Você pediu 120 min de YouTube por dia, em vez de 90." */
@@ -192,15 +269,24 @@ object Texts {
         if (request.key == RuleKey.YOUTUBE_DAILY) {
             return "Você pediu ${request.newValue} min de YouTube por dia, em vez de ${request.oldValue}."
         }
+        val key = request.key
+        if (key is AppLimit) {
+            if (request.newValue == AppLimit.NONE) return "Você pediu para tirar o ${key.app.label} da lista."
+            return "Você pediu ${limit(request.newValue)} de ${key.app.label} por dia, em vez de ${limit(request.oldValue)}."
+        }
+        if (key is AppSleep) return "Você pediu para o ${key.app.label} não fechar no sono."
         return "Você pediu ${rule(request.key).replaceFirstChar(Char::lowercase)}: ${value(request.key, request.newValue)}, " +
             "em vez de ${value(request.key, request.oldValue)}."
     }
 
     fun requestLine(request: ChangeRequest, now: Instant, zone: ZoneId): String {
-        val change = if (request.key == RuleKey.YOUTUBE_DAILY) {
-            "YouTube de ${request.oldValue} para ${request.newValue} min"
-        } else {
-            "${rule(request.key)} de ${value(request.key, request.oldValue)} para ${value(request.key, request.newValue)}"
+        val key = request.key
+        val change = when {
+            key == RuleKey.YOUTUBE_DAILY -> "YouTube de ${request.oldValue} para ${request.newValue} min"
+            key is AppLimit && request.newValue == AppLimit.NONE -> "Tirar o ${key.app.label} da lista"
+            key is AppLimit -> "${key.app.label} de ${limit(request.oldValue)} para ${limit(request.newValue)}"
+            key is AppSleep -> "${key.app.label} aberto no sono"
+            else -> "${rule(key)} de ${value(key, request.oldValue)} para ${value(key, request.newValue)}"
         }
         return if (request.canConfirm(now)) "$change." else "$change, só ${requestDay(request, now, zone).lowercase()} ${hour(request.confirmableAt, zone)}."
     }

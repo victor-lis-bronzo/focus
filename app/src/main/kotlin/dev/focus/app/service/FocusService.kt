@@ -34,6 +34,7 @@ import dev.focus.core.TargetApp
 import dev.focus.core.UiNode
 import dev.focus.core.Visit
 import dev.focus.core.WakeWatch
+import dev.focus.core.chosenApps
 import java.time.Duration
 import java.time.Instant
 
@@ -112,6 +113,7 @@ class FocusService : AccessibilityService() {
         val name = event.packageName?.toString()
         val content = type == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED || type == AccessibilityEvent.TYPE_VIEW_SCROLLED
         if (content && (name == null || !isWatched(name))) return
+        if (type == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED && name != null) reader.opened(event.windowId, name)
         if (type == AccessibilityEvent.TYPE_VIEW_SCROLLED && name == ElementNames.Packages.INSTAGRAM) {
             val from = event.fromIndex
             val id = NodeReader.elementName(event.source?.viewIdResourceName)
@@ -175,7 +177,7 @@ class FocusService : AccessibilityService() {
             return
         }
         waking.inUse(time.now)
-        val reading = reader.read(reader.windows(this))
+        val reading = reader.read(reader.windows(this), focus.store.rules().chosenApps())
         if (BuildConfig.CAPTURE_MODE && captureInProgress(reading, time.now)) {
             carryOut(focus.engine.show(Foreground.Other, time.now, time.zone))
             leaveFeed()
@@ -315,8 +317,7 @@ class FocusService : AccessibilityService() {
     }
 
     private fun click(window: AppWindow, id: String): Boolean {
-        val node = window.root.findAccessibilityNodeInfosByViewId("${window.packageName}:id/$id").orEmpty()
-            .firstOrNull { it.isVisibleToUser }
+        val node = window.root?.findAccessibilityNodeInfosByViewId("${window.packageName}:id/$id")?.firstOrNull { it.isVisibleToUser }
         val clickable = generateSequence(node) { it.parent }.take(4).firstOrNull { it.isClickable } ?: return false
         return clickable.performAction(AccessibilityNodeInfo.ACTION_CLICK)
     }
@@ -355,7 +356,7 @@ class FocusService : AccessibilityService() {
         if (tree == null || screen == null || reading.target != armed.target.app) {
             notice(Texts.captureMissed(armed.target.app))
         } else {
-            focus.capture.save(armed.target, version(armed.target.app), screen.name, tree)
+            focus.capture.save(armed.target, version(armed.target.app), screen.key, tree)
             notice(Texts.captureSaved(armed.target.label))
         }
         return true

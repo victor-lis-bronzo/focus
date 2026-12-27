@@ -11,6 +11,8 @@ A permissão de acessibilidade é ampla: ela permite que um app leia a tela. Por
 
 O contador de visita mostra só o tempo e não lê nada a mais. O endereço do navegador é comparado com os sites bloqueados e descartado.
 
+Dos apps que você escolher limitar, o Focus só percebe que estão abertos: não lê o conteúdo. Ele guarda o nome, o limite e o tempo de uso. A lista de apps instalados aparece na tela de escolha e não é guardada.
+
 ## Onde ficam os dados
 
 - No armazenamento do app, no celular. O backup automático do Android está desligado.

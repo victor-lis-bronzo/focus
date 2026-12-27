@@ -1,9 +1,10 @@
 package dev.focus.core
 
-enum class TargetApp { INSTAGRAM, YOUTUBE, TIKTOK, THREADS }
+/** The apps Focus knows from inside. */
+enum class TargetApp : App { INSTAGRAM, YOUTUBE, TIKTOK, THREADS }
 
 /** Every screen the rules can tell apart. */
-enum class Screen(val app: TargetApp, val access: Access) {
+enum class Screen(override val app: TargetApp, override val access: Access) : Place {
     INSTAGRAM_FEED(TargetApp.INSTAGRAM, Access.FREE),
     INSTAGRAM_REELS(TargetApp.INSTAGRAM, Access.NEVER),
     INSTAGRAM_EXPLORE(TargetApp.INSTAGRAM, Access.NEVER),
@@ -30,6 +31,7 @@ enum class Screen(val app: TargetApp, val access: Access) {
 
     enum class Access { NEVER, LIMITED, FREE }
 
+    override val key get() = name
     val isWeb get() = name.startsWith("WEB_")
     val isUnknown get() = name.endsWith("_UNKNOWN")
 }

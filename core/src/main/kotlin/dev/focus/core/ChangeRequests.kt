@@ -7,7 +7,7 @@ import java.time.LocalDate
 enum class RequestStatus { WAITING, CONFIRMED, CANCELLED, EXPIRED }
 
 data class ChangeRequest(
-    val key: RuleKey,
+    val key: Rule,
     val oldValue: Int,
     val newValue: Int,
     val requestedAt: Instant,
@@ -36,13 +36,13 @@ sealed interface ChangeResult {
 /** The only way to change a rule. Tightening applies now; loosening waits 24 h and a second confirmation. */
 class RuleBook(private val store: FocusStore) {
 
-    fun change(key: RuleKey, newValue: Int, now: Instant, today: LocalDate): ChangeResult = store.transaction {
+    fun change(key: Rule, newValue: Int, now: Instant, today: LocalDate): ChangeResult = store.transaction {
         require(newValue in key.choices) { "$newValue is not a choice for $key" }
         val rules = store.rules()
         val current = rules.effective(key, today)
         if (newValue == current) return@transaction ChangeResult.Unchanged
         // A new decision about the same rule replaces the old one, so the wait starts again.
-        waiting(now).filter { it.key == key }.forEach { store.setRequestStatus(it.id, RequestStatus.CANCELLED) }
+        cancelFor(now, key)
         if (key.isLooser(newValue, than = current)) {
             val request = ChangeRequest(key, current, newValue, now)
             ChangeResult.Waiting(request.copy(id = store.addRequest(request)))
@@ -51,6 +51,19 @@ class RuleBook(private val store: FocusStore) {
             ChangeResult.Applied
         }
     }
+
+    /** Starts limiting an app that had no limit. That only tightens, so the sleep option can be chosen freely here. */
+    fun limit(app: ChosenApp, minutes: Int, sleeps: Boolean, now: Instant, today: LocalDate) = store.transaction {
+        val limit = AppLimit(app)
+        require(minutes in limit.choices && minutes != AppLimit.NONE) { "$minutes is not a limit" }
+        val rules = store.rules()
+        if (rules[limit] != AppLimit.NONE) return@transaction
+        cancelFor(now, limit, AppSleep(app))
+        store.saveRules(rules.with(limit, minutes, today).with(AppSleep(app), if (sleeps) 1 else 0, today))
+    }
+
+    private fun cancelFor(now: Instant, vararg keys: Rule) =
+        waiting(now).filter { it.key in keys }.forEach { store.setRequestStatus(it.id, RequestStatus.CANCELLED) }
 
     fun waiting(now: Instant): List<ChangeRequest> {
         val open = store.requests().filter { it.status == RequestStatus.WAITING }
@@ -70,6 +83,8 @@ class RuleBook(private val store: FocusStore) {
         val request = waiting(now).firstOrNull { it.id == id && it.canConfirm(now) } ?: return@transaction false
         store.saveRules(store.rules().with(request.key, request.newValue, today))
         store.setRequestStatus(id, RequestStatus.CONFIRMED)
+        val key = request.key
+        if (key is AppLimit && request.newValue == AppLimit.NONE) cancelFor(now, AppSleep(key.app))
         true
     }
 }

@@ -158,3 +158,36 @@ type: log
 ## [2026-12-26] fix | Attempt rows with large numbers
 - Updated: [[show-time-per-app-by-day]], [[stop-instagram-feed-at-stories]] (done), [[first-version]]
 - Built in 0.6.1; the feed panel and the pie chart were confirmed by the user on the phone
+
+## [2026-12-26] ticket:new | Choosing the apps, and the version in Settings
+- Created: [[build-app-choice-screens]] (issue #39, vertical: ui), [[count-chosen-apps-in-statistics]] (issue #40, vertical: ui), [[show-app-version]] (issue #41, vertical: ui)
+- Updated: [[choose-apps-to-limit]] (issue #35, now high priority; screens and statistics moved to their own tasks), [[focus-screens]], [[time-budget]], [[change-delay]]
+- Screens proposed in https://claude.ai/artifact/HCo9urcHH7VzQDoF4Wj4Qx, waiting for the user's approval; nothing built yet
+
+## [2026-12-26] wiki:increment | Sleep as an option of each chosen app
+- Updated: [[choose-apps-to-limit]] (issue #35), [[build-app-choice-screens]] (issue #39), [[sleep-window]]
+- Decided by the user: each chosen app can close during sleep and after waking or not; on by default
+
+## [2026-12-26] raw-source:add | App choice screens approved
+- Created: [[src-app-choice]], [[2026-12-26-limit-chosen-apps]], [[limit-all-apps-together]], [[notice-substitute-apps]]
+- Updated: [[focus-screens]], [[choose-apps-to-limit]], [[build-app-choice-screens]], [[count-chosen-apps-in-statistics]], [[show-app-version]]
+- Approved by the user, who asked to document first and then build
+
+## [2026-12-26] feat | Daily limit for chosen apps, and the version in Settings
+- Updated: [[choose-apps-to-limit]], [[build-app-choice-screens]], [[count-chosen-apps-in-statistics]], [[show-app-version]], [[blocking-rules]], [[time-budget]], [[sleep-window]], [[local-database]], [[first-version]], [[focus-screens]], README.md, docs/privacidade.md
+- Built in 0.7.0; tried on the emulator, not yet on the phone
+
+## [2026-12-26] test | Full-screen game counted on the real phone
+- 0.7.0 installed over 0.6.1; accessibility stayed on
+- Free Fire in full screen was recognised and its time counted
+- Still to check on the phone: Prime Video, floating window, sleep, loosening request
+- Updated: [[choose-apps-to-limit]] (issue #35)
+
+## [2026-12-26] test | Phone tests of 0.7.0 approved by the user
+- Approved on the real phone; sleep and the block after waking could not be tested well
+- Confirming a loosening request 24 h later was not yet possible on the same day
+- Updated: [[choose-apps-to-limit]] (issue #35)
+
+## [2026-12-26] ticket:done | 0.7.0 tasks closed after the phone tests
+- Done: [[choose-apps-to-limit]] (#35), [[build-app-choice-screens]] (#39), [[count-chosen-apps-in-statistics]] (#40), [[show-app-version]] (#41)
+- Unchecked edge cases in those pages were not verified

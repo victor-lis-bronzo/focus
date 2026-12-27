@@ -14,17 +14,25 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.text.TextLayoutResult
 import dev.focus.app.ui.AttemptScreen
 import dev.focus.app.ui.BrasaTheme
+import dev.focus.app.ui.ChooseAppScreen
 import dev.focus.app.ui.DayScreen
 import dev.focus.app.ui.HistoryScreen
+import dev.focus.app.ui.NewLimitScreen
 import dev.focus.app.ui.Presenters
+import dev.focus.app.ui.RulesScreen
 import dev.focus.app.ui.SettingsScreen
 import dev.focus.app.ui.SettingsUi
 import dev.focus.app.ui.SleepScreen
+import dev.focus.app.ui.Texts
 import dev.focus.app.ui.TodayScreen
+import dev.focus.core.AppDay
+import dev.focus.core.AppLimit
 import dev.focus.core.AttemptCount
 import dev.focus.core.BudgetStatus
+import dev.focus.core.ChosenApp
 import dev.focus.core.DayStats
 import dev.focus.core.LimitReason
+import dev.focus.core.RuleSet
 import dev.focus.core.TodayStats
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -39,9 +47,8 @@ import java.time.LocalDate
 import java.time.ZoneId
 
 /** The approved images are 390 dp wide. Other phones, such as the S25 Ultra with 384 dp, must not break the layout. */
-@RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-class ScreenSizesTest(private val size: String, private val fontScale: Float) {
+abstract class ScreenSizes(private val size: String, private val fontScale: Float) {
     init {
         RuntimeEnvironment.setQualifiers(size)
         RuntimeEnvironment.setFontScale(fontScale)
@@ -59,8 +66,27 @@ class ScreenSizesTest(private val size: String, private val fontScale: Float) {
     }
 
     @Test fun settingsWithoutPermissions() = check("settings") {
-        SettingsScreen(SettingsUi(false, false, false, emptyList(), true), {}, {}, {}, {}, {}, {}, {})
+        SettingsScreen(SettingsUi(false, false, false, emptyList(), true, "Versão 0.6.1 (9)"), {}, {}, {}, {}, {}, {}, {})
     }
+
+    private val apps = listOf(ChosenApp("com.films", "Amazon Prime Video"), ChosenApp("com.game", "Free Fire MAX"), ChosenApp("com.other", "Free Fire MAX"))
+
+    @Test fun chooseApp() = check("choose-app") {
+        ChooseAppScreen(Presenters.choices(apps, RuleSet(today).with(AppLimit(apps[0]), 90, today)), {}, {}, {}, {})
+    }
+
+    @Test fun newLimit() = check("new-limit") { NewLimitScreen("Amazon Prime Video", Texts.sleepTimes(23 * 60 + 30, 8 * 60 + 15, 60), { _, _ -> }, {}) }
+
+    @Test fun rulesWithApps() = check("rules-apps") {
+        val rules = apps.fold(RuleSet(today)) { rules, app -> rules.with(AppLimit(app), 0, today) }
+        RulesScreen(Presenters.rules(rules, emptyList(), today.atTime(9, 0).atZone(zone).toInstant(), zone), {}, {}, {}, {}, {}, {})
+    }
+
+    private val manyApps = (1..5).map { AppDay(ChosenApp("com.app$it", "Aplicativo número $it"), 5000L - it * 900, AttemptCount(10 + it, 3)) }
+
+    @Test fun dayWithManyApps() = check("day-many") { DayScreen(day(5 * 3600L, 3 * 3600L).copy(chosen = manyApps), true) {} }
+
+    @Test fun historyWithManyApps() = check("history-many") { HistoryScreen(listOf(day(5 * 3600L, 3 * 3600L).copy(chosen = manyApps)), emptySet()) {} }
 
     @Test fun attemptWaitingWithEye() = check("attempt-waiting", atLeast = 3, roomDp = 12) {
         AttemptScreen("o Instagram", 128, "Já foram 134 minutos nele. Em 119 das outras vezes, você desistiu aqui.", 60, 60, {}, {})
@@ -128,12 +154,22 @@ class ScreenSizesTest(private val size: String, private val fontScale: Float) {
     }
 
     private class Drawn(val text: String, val layout: TextLayoutResult, val box: Rect)
+}
 
+private val SIZES = listOf("w320dp-h640dp-xhdpi", "w360dp-h780dp-xxhdpi", "w384dp-h832dp-450dpi", "w412dp-h915dp-xhdpi")
+private fun sizes(fontScale: Float) = SIZES.map { arrayOf<Any>(it, fontScale) }
+
+/** Two classes, so that they can run at the same time. */
+@RunWith(ParameterizedRobolectricTestRunner::class)
+class ScreenSizesTest(size: String, fontScale: Float) : ScreenSizes(size, fontScale) {
     companion object {
-        @JvmStatic
-        @ParameterizedRobolectricTestRunner.Parameters(name = "{0}, font {1}")
-        fun sizes() = listOf("w320dp-h640dp-xhdpi", "w360dp-h780dp-xxhdpi", "w384dp-h832dp-450dpi", "w412dp-h915dp-xhdpi").flatMap { size ->
-            listOf(1f, 1.3f).map { arrayOf<Any>(size, it) }
-        }
+        @JvmStatic @ParameterizedRobolectricTestRunner.Parameters(name = "{0}, font {1}") fun parameters() = sizes(1f)
+    }
+}
+
+@RunWith(ParameterizedRobolectricTestRunner::class)
+class ScreenSizesLargeFontTest(size: String, fontScale: Float) : ScreenSizes(size, fontScale) {
+    companion object {
+        @JvmStatic @ParameterizedRobolectricTestRunner.Parameters(name = "{0}, font {1}") fun parameters() = sizes(1.3f)
     }
 }

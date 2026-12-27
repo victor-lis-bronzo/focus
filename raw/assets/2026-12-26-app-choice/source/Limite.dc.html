@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Limite do Free Fire</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#f6f1ef}a:hover{color:#ffffff}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 844px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; background: #100e0e; color: #f6f1ef; font-family: Archivo, Arial, sans-serif; ">
+<div style="padding: 36px 20px 20px; display: flex; flex-direction: column; gap: 20px">
+<h1 style="margin: 0; font-size: 40px; line-height: 1; font-weight: 900; letter-spacing: -1.5px; font-stretch: 88%">Free Fire</h1>
+<section><h2 style="margin: 0 0 12px; font-size: 20px; line-height: 1.1; font-weight: 800">Quanto por dia?</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ options }}" as="o" hint-placeholder-count="6"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="height: 72px; border-radius: 12px; border: 2px solid {{ o.border }}; background: {{ o.bg }}; color: {{ o.ink }}; font: 800 20px Archivo, Arial, sans-serif; cursor: pointer">{{ o.label }}</button></sc-for>
+</div>
+<button type="button" onClick="{{ never.pick }}" aria-pressed="{{ never.on }}" style="margin-top: 8px; width: 100%; height: 56px; border-radius: 12px; border: 2px solid {{ never.border }}; background: {{ never.bg }}; color: {{ never.ink }}; font: 800 17px Archivo, Arial, sans-serif; cursor: pointer">Sempre bloqueado</button></section><section><h2 style="margin: 0; font-size: 20px; line-height: 1.1; font-weight: 800">Sono</h2>
+<button type="button" role="switch" aria-checked="{{ sleep }}" onClick="{{ toggleSleep }}" style="width: 100%; min-height: 72px; padding: 10px 0; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 16px; background: transparent; border: 0; border-bottom: 1px solid #4a4040; color: #f6f1ef; font: 400 17px Archivo, Arial, sans-serif; text-align: left; cursor: pointer"><span style="display: flex; flex-direction: column; gap: 4px; line-height: 1.3"><span>Fechar junto no sono</span><span style="font-size: 15px; color: #c4b8b4">{{ sleepText }}</span></span><span aria-hidden="true" style="flex: none; width: 52px; height: 32px; box-sizing: border-box; padding: 4px; border-radius: 16px; display: flex; justify-content: {{ knob }}; background: {{ track }}"><span style="width: 24px; height: 24px; border-radius: 12px; background: #f6f1ef"></span></span></button></section><div style="font-size: 15px; line-height: 1.4; color: #c4b8b4">O Focus pede uma espera antes de abrir e avisa quando faltarem 10 e 2 minutos. Quando acaba, fecha, mesmo no meio de uma partida.</div>
+</div>
+<div style="padding: 0 20px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 15px; line-height: 1.4; color: #f6f1ef">Vale a partir de agora. Para afrouxar depois, são 24h.</div>
+<a href="Hoje.dc.html" style="display: flex; align-items: center; justify-content: center; height: 64px; background: #e2402f; color: #100e0e; font-size: 20px; font-weight: 900; text-decoration: none; border-radius: 12px">{{ action }}</a>
+<a href="Escolher.dc.html" style="display: flex; align-items: center; justify-content: center; height: 48px; color: #f6f1ef; font-size: 16px; font-weight: 500; text-underline-offset: 4px">Voltar</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { min: 45, sleep: true };
+renderVals() {
+const look = (v) => ({
+  on: this.state.min === v,
+  bg: this.state.min === v ? '#e2402f' : '#292323',
+  border: this.state.min === v ? '#e2402f' : '#4a4040',
+  ink: this.state.min === v ? '#100e0e' : '#f6f1ef',
+  pick: () => this.setState({ min: v }),
+});
+const names = { 15: '15 min', 30: '30 min', 45: '45 min', 60: '1 hora', 90: '1h30', 120: '2 horas' };
+return {
+  options: [15, 30, 45, 60, 90, 120].map((v) => ({ label: names[v], ...look(v) })),
+  never: look(0),
+  sleep: this.state.sleep,
+  toggleSleep: () => this.setState({ sleep: !this.state.sleep }),
+  sleepText: this.state.sleep ? 'Das 23h às 8h e 1 hora depois de acordar' : 'Abre a qualquer hora, dentro do limite',
+  knob: this.state.sleep ? 'flex-end' : 'flex-start',
+  track: this.state.sleep ? '#e2402f' : '#4a4040',
+  action: this.state.min === 0 ? 'Bloquear agora' : 'Limitar a ' + names[this.state.min],
+};
+}
+}
+</script>
+</body>
+</html>

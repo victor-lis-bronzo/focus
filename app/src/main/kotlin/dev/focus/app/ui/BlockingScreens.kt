@@ -47,7 +47,7 @@ private enum class Eye { OPEN, CLOSED }
 /**
  * Frame of the full-screen interruptions: a line at the top, the message in the middle, the way out fixed at the
  * bottom. When the window is small or the font is large, only the message scrolls. With the [eye], the message
- * stays right below the line at the top.
+ * stays right below the line at the top, or beside the eye when the phone lies on its side.
  */
 @Composable
 private fun Interruption(
@@ -59,6 +59,7 @@ private fun Interruption(
 ) = CompositionLocalProvider(LocalInk provides Brasa.white) {
     BoxWithConstraints(Modifier.fillMaxSize().background(Brasa.ground)) {
         val scale = (maxHeight / 844.dp).coerceIn(0.35f, 1f)
+        val beside = eye != null && maxHeight < 480.dp
         if (level > 0f) {
             Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().fillMaxHeight(level).background(Brasa.surface))
         }
@@ -75,6 +76,13 @@ private fun Interruption(
                     verticalArrangement = if (eye == null) Arrangement.SpaceBetween else Arrangement.Top,
                 ) {
                     Label(heading, if (eye == null) Type.heading else archivo(20.sp, 600, 1.09f))
+                    if (eye != null && beside) {
+                        Row(Modifier.padding(top = 16.dp), Arrangement.spacedBy(28.dp)) {
+                            BoredEye(200.dp * scale, Modifier.padding(top = 8.dp), eye == Eye.OPEN)
+                            Column(Modifier.weight(1f), content = { message(scale) })
+                        }
+                        return@Column
+                    }
                     if (eye != null) {
                         BoredEye(200.dp * scale, Modifier.padding(top = 56.dp * scale, bottom = 44.dp * scale), eye == Eye.OPEN)
                     }
@@ -189,6 +197,7 @@ fun RequestScreen(
     day: String,
     time: String,
     ready: Boolean,
+    unchanged: String,
     onCancel: () -> Unit,
     onConfirm: () -> Unit,
     onBack: () -> Unit,
@@ -208,9 +217,9 @@ fun RequestScreen(
         }
         Label(
             if (ready) {
-                "O prazo passou. Se ainda quiser, confirme. Se você não confirmar, nada muda."
+                "O prazo passou. Se ainda quiser, confirme. Se você não confirmar, $unchanged"
             } else {
-                "Nessa hora o Focus pergunta de novo. Se você não confirmar, nada muda."
+                "Nessa hora o Focus pergunta de novo. Se você não confirmar, $unchanged"
             },
             Type.body, Modifier.padding(top = 20.dp * scale),
         )
