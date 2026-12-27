@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Focus",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Bloqueia Reels, Shorts e as redes no horário de sono.",
   "permissions": ["webNavigation", "alarms", "tabs"],
   "host_permissions": [
